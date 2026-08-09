@@ -21,8 +21,8 @@
   <n en="Littlefoot" t="リットレフート" />
   <n en="Bigfoot" t="ビグフット" />
   <n en="Snorter" t="スノーター" />
-  <n en="Snuffler" t="スヌッフレル" />
-  <n en="Snuffle" t="スヌッフレ" />
+  <n en="Snuffler" t="スナッフラー" />
+  <n en="Snuffle" t="スナッフル" />
   <n en="Snuggle" t="スナゲル" />
   <n en="Snuggy" t="スヌグジ" />
   <n en="Snuffly" t="スヌッフリ" />
@@ -33,7 +33,7 @@
   <n en="Shoopy" t="シューピ" />
   <n en="Smoopy" t="スムーピ" />
   <n en="Droopy" t="ドルーピー" />
-  <n en="Buttercup" t="バッターカップ" />
+  <n en="Buttercup" t="バターカップ" />
   <n en="Bessie" t="ベシー" />
   <n en="Pinky" t="ピンキー" />
   <n en="Slinker" t="スリンカー" />
@@ -80,7 +80,7 @@
   <n en="Dumdum" t="ドゥムドゥム" />
   <n en="Jane" t="ジェイン" />
   <n en="Gummy" t="ガミー" />
-  <n en="Chomper" t="チョムペル" />
+  <n en="Chomper" t="チョンパー" />
   <n en="Jesus" t="ヘスス" />
   <n en="Yawner" t="ヨーナー" />
   <n en="Farter" t="ファルテル" />
@@ -305,11 +305,11 @@
   <n en="Buster" t="バスター" />
   <n en="Butch" t="ブッチ" />
   <n en="Butkus" t="バトクス" />
-  <n en="Butter" t="バッター" />
+  <n en="Butter" t="バター" />
   <n en="Butterball" t="バッターボール" />
-  <n en="Buttermilk" t="バッターミルク" />
+  <n en="Buttermilk" t="バターミルク" />
   <n en="Butterscotch" t="バッタースコッチ" />
-  <n en="Butts" t="バトス" />
+  <n en="Butts" t="バッツ" />
   <n en="Buzz" t="バズ" />
   <n en="Buzzard" t="バザード" />
   <n en="Byte" t="バイト" />
@@ -376,7 +376,7 @@
   <n en="Chekhov" t="チェッコヴ" />
   <n en="Cherub" t="チェルッブ" />
   <n en="Chew" t="チュー" />
-  <n en="Chewy" t="チューイ" />
+  <n en="Chewy" t="チューイー" />
   <n en="Cheyenne" t="シャイアン" />
   <n en="Chianti" t="チーアンティー" />
   <n en="Chic" t="シック" />
@@ -566,7 +566,7 @@
   <n en="Fajita" t="ファジータ" />
   <n en="Falafel" t="ファラフェル" />
   <n en="Fancy" t="ファンシー" />
-  <n en="Fats" t="ファトス" />
+  <n en="Fats" t="ファッツ" />
   <n en="Fatso" t="ファツォ" />
   <n en="Fatty" t="ファッティー" />
   <n en="Faust" t="ファウスト" />
@@ -914,7 +914,7 @@
   <n en="Mug" t="マッグ" />
   <n en="Mulberry" t="マルベリー" />
   <n en="Mumbles" t="マンベルズ" />
-  <n en="Muncher" t="ムンチェル" />
+  <n en="Muncher" t="ムンチャー" />
   <n en="Munchkin" t="ムンチキン" />
   <n en="Muse" t="ミウーズ" />
   <n en="Mustang" t="マスタング" />
@@ -1036,13 +1036,13 @@
   <n en="Polo" t="ポーロ" />
   <n en="Poltergeist" t="ポールターガイスト" />
   <n en="Pom-Pom" t="ポンポム" />
-  <n en="Pong" t="ポーング" />
+  <n en="Pong" t="ポング" />
   <n en="Pongo" t="ポンゴ" />
   <n en="Pooh" t="プー" />
   <n en="Pooh-Bah" t="プーバ" />
   <n en="Pookie" t="プーキー" />
   <n en="Pop" t="ポップ" />
-  <n en="Porker" t="ポーカァ" />
+  <n en="Porker" t="ポウカー" />
   <n en="Portly" t="ポートリー" />
   <n en="Potpourri" t="ポープリー" />
   <n en="Prancer" t="プランサー" />
@@ -1236,7 +1236,7 @@
   <n en="Sloth" t="スロース" />
   <n en="Slugger" t="スラガー" />
   <n en="Sly" t="スライ" />
-  <n en="Smasher" t="スマシャー" />
+  <n en="Smasher" t="スマッシャー" />
   <n en="Smokey" t="スモーキー" />
   <n en="Smoocher" t="スムーチェル" />
   <n en="Smores" t="スモレス" />

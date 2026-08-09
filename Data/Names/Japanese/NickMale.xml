@@ -832,8 +832,8 @@
   <n en="Buster" t="バスター" />
   <n en="Butch" t="ブッチ" />
   <n en="Butcher" t="ブッチャー" />
-  <n en="Butter" t="バッター" />
-  <n en="Butters" t="バッターズ" />
+  <n en="Butter" t="バター" />
+  <n en="Butters" t="バターズ" />
   <n en="Buzz" t="バズ" />
   <n en="Byrd" t="バードー" />
   <n en="Byron" t="バイロン" />
@@ -1012,7 +1012,7 @@
   <n en="Chete" t="チェテ" />
   <n en="Chevy" t="シェヴィー" />
   <n en="Chewie" t="チューイー" />
-  <n en="Chewy" t="チューイ" />
+  <n en="Chewy" t="チューイー" />
   <n en="Chi" t="チー" />
   <n en="Chi Wai" t="チウェイ" />
   <n en="Chia" t="チア" />
@@ -1108,7 +1108,7 @@
   <n en="Coady" t="コーディー" />
   <n en="Coaks" t="カウクス" />
   <n en="Coates" t="コーツ" />
-  <n en="Cob" t="コッブ" />
+  <n en="Cob" t="コブ" />
   <n en="Cobes" t="コベス" />
   <n en="Cobra" t="コブラ" />
   <n en="Cochise" t="コチセ" />
@@ -1256,7 +1256,7 @@
   <n en="Cuddle" t="カデル" />
   <n en="Cui" t="クイ" />
   <n en="Cunliffe" t="カンリフ" />
-  <n en="Curly" t="カーリィ" />
+  <n en="Curly" t="カーリー" />
   <n en="Curt" t="カート" />
   <n en="Curtis" t="カーティス" />
   <n en="Cutillas" t="クティルラス" />
@@ -1376,7 +1376,7 @@
   <n en="De'Organo" t="デオルガノ" />
   <n en="Deac" t="デアク" />
   <n en="Deacon" t="ディーコン" />
-  <n en="Deadeye" t="ディーデイエ" />
+  <n en="Deadeye" t="デッドアイ" />
   <n en="Deadlift" t="ディードリフト" />
   <n en="Dean" t="ディーン" />
   <n en="Deanie" t="ディーニィ" />
@@ -1507,7 +1507,7 @@
   <n en="Dire" t="ダイー" />
   <n en="Direwolf" t="ディリューオルフ" />
   <n en="Dirk" t="ディルク" />
-  <n en="Dirt" t="ダートー" />
+  <n en="Dirt" t="ダート" />
   <n en="Dirty" t="ダーティー" />
   <n en="Disaster" t="ディザスター" />
   <n en="Dismus" t="ディスムス" />
@@ -2316,7 +2316,7 @@
   <n en="Guisto" t="グイスト" />
   <n en="Gully" t="ガリー" />
   <n en="Gumby" t="ガンビー" />
-  <n en="Gun" t="ガンー" />
+  <n en="Gun" t="ガン" />
   <n en="Gundozer" t="グンドゼル" />
   <n en="Gunman" t="ガンマン" />
   <n en="Gunn" t="ガーン" />
@@ -5098,7 +5098,7 @@
   <n en="Russ" t="ラスエ" />
   <n en="Russell" t="ラッセル" />
   <n en="Russo" t="ルーソー" />
-  <n en="Rust" t="ラースト" />
+  <n en="Rust" t="ラスト" />
   <n en="Rusty" t="ラスティ" />
   <n en="Rut" t="ラーット" />
   <n en="Rutabaga" t="ルータベイガ" />
@@ -5557,7 +5557,7 @@
   <n en="Snacky" t="スナッキー" />
   <n en="Snacob" t="スナコブ" />
   <n en="Snail" t="スネイル" />
-  <n en="Snake" t="スネイク" />
+  <n en="Snake" t="スネーク" />
   <n en="Snap" t="スナップ" />
   <n en="Snappa" t="スナッパ" />
   <n en="Snarf" t="スナルフ" />
@@ -6665,7 +6665,7 @@
   <n en="Zanzibar" t="ザンジバー" />
   <n en="Zap" t="ザップ" />
   <n en="Zaph" t="ザフ" />
-  <n en="Zapper" t="ザッペル" />
+  <n en="Zapper" t="ザッパー" />
   <n en="Zappes" t="ザッペス" />
   <n en="Zarof" t="ザロフ" />
   <n en="Zash" t="ザシュ" />
