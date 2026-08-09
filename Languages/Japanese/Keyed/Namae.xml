@@ -18,12 +18,12 @@
   <Namae_RetranslateAnimalsConfirm>ロード中のセーブにいる既存動物の名前を、辞書で一括変換します。\n\n・元に戻せません。実行前にセーブのバックアップを推奨します。\n・プレイヤーが入力した名前と自動生成名は区別できません。変換元の名前と一致するプレイヤー入力名も変換されます。\n・コロニー動物の番号名は、自動生成した固有名へ置き換わります。\n・対応する変換元が無い名前はそのまま残ります。</Namae_RetranslateAnimalsConfirm>
   <Namae_RetranslateAnimalsResult>Namae: 既存動物 {0} 体の名前を変換しました。</Namae_RetranslateAnimalsResult>
   <Namae_AnimalsPlayingOnly>（既存動物の一括変換はセーブデータのプレイ中に使用できます）</Namae_AnimalsPlayingOnly>
-  <Namae_Counts>新規名: {0} / 未翻訳: {1}</Namae_Counts>
-  <Namae_AnimalCounts>動物の新規名: {0} / 未翻訳: {1}</Namae_AnimalCounts>
-  <Namae_ExportNew>新規の名前を書き出す</Namae_ExportNew>
-  <Namae_ExportUntranslated>未翻訳の名前を書き出す</Namae_ExportUntranslated>
-  <Namae_ExportNewAnimals>動物の新規名を書き出す</Namae_ExportNewAnimals>
-  <Namae_ExportUntranslatedAnimals>動物の未翻訳名を書き出す</Namae_ExportUntranslatedAnimals>
+  <Namae_Counts>未登録名: {0} / 未訳名: {1}</Namae_Counts>
+  <Namae_AnimalCounts>動物の未登録名: {0} / 未訳名: {1}</Namae_AnimalCounts>
+  <Namae_ExportNew>未登録名を書き出す</Namae_ExportNew>
+  <Namae_ExportUntranslated>未訳名を書き出す</Namae_ExportUntranslated>
+  <Namae_ExportNewAnimals>動物の未登録名を書き出す</Namae_ExportNewAnimals>
+  <Namae_ExportUntranslatedAnimals>動物の未訳名を書き出す</Namae_ExportUntranslatedAnimals>
   <Namae_ExportNickAudit>ニックネームの分類を書き出す</Namae_ExportNickAudit>
   <Namae_OpenFolder>出力フォルダを開く</Namae_OpenFolder>
   <Namae_ExportedTo>出力先:</Namae_ExportedTo>
@@ -40,9 +40,34 @@
   <Namae_DevTooltipsEnableDesc>開発者アクションへマウスを重ねると、実行内容を表示します。欄に収まらないラベルは全文も表示します。</Namae_DevTooltipsEnableDesc>
   <Namae_DevLabelsHeader>開発者メニューの翻訳</Namae_DevLabelsHeader>
   <Namae_DevLabelsEnable>対応済みの開発者アクションを日本語で表示する</Namae_DevLabelsEnable>
-  <Namae_DevLabelsEnableDesc>対訳が用意されている開発者アクションの表示名を日本語へ置換します。未対応の項目と他MODの項目は元の表示を保ちます。</Namae_DevLabelsEnableDesc>
+  <Namae_DevLabelsEnableDesc>現在の言語に対訳がある開発者メニューの項目名と上部ツールチップを置換します。未翻訳の項目は元の表示を保ちます。</Namae_DevLabelsEnableDesc>
   <Namae_DevLabelsMissing>検出した未翻訳アクション: {0}</Namae_DevLabelsMissing>
   <Namae_ExportDevActions>未翻訳の開発者アクションを書き出す</Namae_ExportDevActions>
+  <Namae_DevTooltipsObserved>観測した開発者ツールチップ: {0}</Namae_DevTooltipsObserved>
+  <Namae_ExportDevTooltips>開発者ツールチップを書き出す</Namae_ExportDevTooltips>
+  <Namae_DevTranslationsMissing>検出した未翻訳の開発者UIテキスト: {0}</Namae_DevTranslationsMissing>
+  <Namae_ExportDevTranslations>開発者UIの翻訳候補を書き出す</Namae_ExportDevTranslations>
+  <Namae_DevWindow_OpenDebugMenu>開発者メニューを開く</Namae_DevWindow_OpenDebugMenu>
+  <Namae_DevWindow_OpenDebugLog>開発者ログを開く</Namae_DevWindow_OpenDebugLog>
+  <Namae_DevWindow_OpenTweakValues>内部値の変更メニューを開く
+
+内部値を変更できます。</Namae_DevWindow_OpenTweakValues>
+  <Namae_DevWindow_OpenDebugActions>開発者アクションメニューを開く
+
+アイテムの出現や各種イベントの強制実行ができます。</Namae_DevWindow_OpenDebugActions>
+  <Namae_DevWindow_OpenViewSettings>表示設定を開く
+
+特殊なデバッグ表示を確認できます。</Namae_DevWindow_OpenViewSettings>
+  <Namae_DevWindow_OpenDebugLogging>開発者ログ出力メニューを開く</Namae_DevWindow_OpenDebugLogging>
+  <Namae_DevWindow_OpenInspector>インスペクターを開く
+
+ゲーム内で起きていることを、個別の変数まで確認できます。</Namae_DevWindow_OpenInspector>
+  <Namae_DevWindow_TogglePalette>開発者用パレットを切り替える
+
+よく使う開発者アクションをパレットへ登録できます。</Namae_DevWindow_TogglePalette>
+  <Namae_DevWindow_ToggleGodMode>ゴッドモードを切り替える
+
+有効にすると、建築を無料かつ即時に実行でき、所有していない物も売却できます。</Namae_DevWindow_ToggleGodMode>
   <Namae_DevAction_DestroyAllPlants>植物をすべて破壊</Namae_DevAction_DestroyAllPlants>
   <Namae_DevAction_DestroyAllThings>すべての物を破壊</Namae_DevAction_DestroyAllThings>
   <Namae_DevAction_DestroyAllHats>帽子をすべて破壊</Namae_DevAction_DestroyAllHats>
@@ -1114,6 +1139,221 @@
   <Namae_DevCategory_Worldpawns>ワールドポーン</Namae_DevCategory_Worldpawns>
   <Namae_DevCategory_UI>UI</Namae_DevCategory_UI>
   <Namae_DevCategory_Performance>パフォーマンス</Namae_DevCategory_Performance>
+  <Namae_DevCategory_Anomaly>Anomaly</Namae_DevCategory_Anomaly>
+  <Namae_DevCategory_Autotests>自動テスト</Namae_DevCategory_Autotests>
+  <Namae_DevCategory_Ideoligion>思想</Namae_DevCategory_Ideoligion>
+  <Namae_DevCategory_Insect>虫</Namae_DevCategory_Insect>
+  <Namae_DevCategory_Lighting>照明</Namae_DevCategory_Lighting>
+  <Namae_DevCategory_Map>マップ</Namae_DevCategory_Map>
+  <Namae_DevCategory_Mechanoid>メカノイド</Namae_DevCategory_Mechanoid>
+  <Namae_DevCategory_Mods>MOD</Namae_DevCategory_Mods>
+  <Namae_DevCategory_Other>その他</Namae_DevCategory_Other>
+  <Namae_DevCategory_Pathing>経路探索</Namae_DevCategory_Pathing>
+  <Namae_DevCategory_Sound>サウンド</Namae_DevCategory_Sound>
+  <Namae_DevCategory_Spawning>生成</Namae_DevCategory_Spawning>
+  <Namae_DevCategory_Translation>翻訳</Namae_DevCategory_Translation>
+  <Namae_DevCategory_Moredebugactions>その他の開発アクション</Namae_DevCategory_Moredebugactions>
+  <Namae_DevNode_CA7BF80C755DEA4A>その他のアクションを表示</Namae_DevNode_CA7BF80C755DEA4A>
+  <Namae_DevNode_04CEDF9B9D2866FF>50ポイント</Namae_DevNode_04CEDF9B9D2866FF>
+  <Namae_DevNode_6B3E061A94FB25FB>100ポイント</Namae_DevNode_6B3E061A94FB25FB>
+  <Namae_DevNode_CD52AD18968BF618>150ポイント</Namae_DevNode_CD52AD18968BF618>
+  <Namae_DevNode_F8445B4878470544>200ポイント</Namae_DevNode_F8445B4878470544>
+  <Namae_DevNode_11B26BC099CCA56F>250ポイント</Namae_DevNode_11B26BC099CCA56F>
+  <Namae_DevNode_31FBE6DC684A5FE1>300ポイント</Namae_DevNode_31FBE6DC684A5FE1>
+  <Namae_DevNode_3DF12ED89039ED5E>350ポイント</Namae_DevNode_3DF12ED89039ED5E>
+  <Namae_DevNode_39B9D1CA5ECA840A>400ポイント</Namae_DevNode_39B9D1CA5ECA840A>
+  <Namae_DevNode_0848E676FD4FB585>450ポイント</Namae_DevNode_0848E676FD4FB585>
+  <Namae_DevNode_9A2C566A4CFE4A0F>500ポイント</Namae_DevNode_9A2C566A4CFE4A0F>
+  <Namae_DevNode_C3B8C955D823F2E4>550ポイント</Namae_DevNode_C3B8C955D823F2E4>
+  <Namae_DevNode_6C87E9BE1ED29A28>600ポイント</Namae_DevNode_6C87E9BE1ED29A28>
+  <Namae_DevNode_D2EA72191C5CC7CB>650ポイント</Namae_DevNode_D2EA72191C5CC7CB>
+  <Namae_DevNode_1FA27CA12AF32D75>700ポイント</Namae_DevNode_1FA27CA12AF32D75>
+  <Namae_DevNode_572E7925560D6BFA>750ポイント</Namae_DevNode_572E7925560D6BFA>
+  <Namae_DevNode_11503BD3BF4D0CBE>800ポイント</Namae_DevNode_11503BD3BF4D0CBE>
+  <Namae_DevNode_3C802F20A3FBCB41>850ポイント</Namae_DevNode_3C802F20A3FBCB41>
+  <Namae_DevNode_F143E4E54D4CA733>900ポイント</Namae_DevNode_F143E4E54D4CA733>
+  <Namae_DevNode_75D937C06B32D590>950ポイント</Namae_DevNode_75D937C06B32D590>
+  <Namae_DevNode_9CB2C70B05D4D903>1000ポイント</Namae_DevNode_9CB2C70B05D4D903>
+  <Namae_DevNode_EF414B6BE45D5520>1050ポイント</Namae_DevNode_EF414B6BE45D5520>
+  <Namae_DevNode_DAA56FFE0C3B718E>1100ポイント</Namae_DevNode_DAA56FFE0C3B718E>
+  <Namae_DevNode_E43FC10E79EF5411>1150ポイント</Namae_DevNode_E43FC10E79EF5411>
+  <Namae_DevNode_3B3828CA3F392969>1200ポイント</Namae_DevNode_3B3828CA3F392969>
+  <Namae_DevNode_32BB11B08572F1E6>1250ポイント</Namae_DevNode_32BB11B08572F1E6>
+  <Namae_DevNode_5C623F6C8580218C>1300ポイント</Namae_DevNode_5C623F6C8580218C>
+  <Namae_DevNode_FFCADDF1563B9C17>1350ポイント</Namae_DevNode_FFCADDF1563B9C17>
+  <Namae_DevNode_8018F2CA5D877BB7>1400ポイント</Namae_DevNode_8018F2CA5D877BB7>
+  <Namae_DevNode_867C5C491AD6C3AC>1450ポイント</Namae_DevNode_867C5C491AD6C3AC>
+  <Namae_DevNode_8C3B06465E7F7312>1500ポイント</Namae_DevNode_8C3B06465E7F7312>
+  <Namae_DevNode_D7B927583AD9D42D>1550ポイント</Namae_DevNode_D7B927583AD9D42D>
+  <Namae_DevNode_90F20879E543705D>1600ポイント</Namae_DevNode_90F20879E543705D>
+  <Namae_DevNode_92EACF25C157CBC2>1650ポイント</Namae_DevNode_92EACF25C157CBC2>
+  <Namae_DevNode_AF3B75407E2AED70>1700ポイント</Namae_DevNode_AF3B75407E2AED70>
+  <Namae_DevNode_041FD96BB843D113>1750ポイント</Namae_DevNode_041FD96BB843D113>
+  <Namae_DevNode_9A34248397339C0B>1800ポイント</Namae_DevNode_9A34248397339C0B>
+  <Namae_DevNode_73B0CF1B736E5268>1850ポイント</Namae_DevNode_73B0CF1B736E5268>
+  <Namae_DevNode_47F7EAD6DB50E2D6>1900ポイント</Namae_DevNode_47F7EAD6DB50E2D6>
+  <Namae_DevNode_5D2A90882A87E819>1950ポイント</Namae_DevNode_5D2A90882A87E819>
+  <Namae_DevNode_1D8A1EB59CEB9076>2000ポイント</Namae_DevNode_1D8A1EB59CEB9076>
+  <Namae_DevNode_8E96BC0BCE690CB9>2050ポイント</Namae_DevNode_8E96BC0BCE690CB9>
+  <Namae_DevNode_1674A13CED98042B>2100ポイント</Namae_DevNode_1674A13CED98042B>
+  <Namae_DevNode_2170F1CCA1980D08>2150ポイント</Namae_DevNode_2170F1CCA1980D08>
+  <Namae_DevNode_540C94347A76A234>2200ポイント</Namae_DevNode_540C94347A76A234>
+  <Namae_DevNode_534D39D0E42FBC9F>2250ポイント</Namae_DevNode_534D39D0E42FBC9F>
+  <Namae_DevNode_8A5E1FC86796D3D1>2300ポイント</Namae_DevNode_8A5E1FC86796D3D1>
+  <Namae_DevNode_C41D347973B3474E>2350ポイント</Namae_DevNode_C41D347973B3474E>
+  <Namae_DevNode_C1FBE2290CE4F57A>2400ポイント</Namae_DevNode_C1FBE2290CE4F57A>
+  <Namae_DevNode_8A6FE5A4E1CAB6F5>2450ポイント</Namae_DevNode_8A6FE5A4E1CAB6F5>
+  <Namae_DevNode_74E06D0C18D7EBBF>2500ポイント</Namae_DevNode_74E06D0C18D7EBBF>
+  <Namae_DevNode_1F810241DA538FD4>2550ポイント</Namae_DevNode_1F810241DA538FD4>
+  <Namae_DevNode_3820161C4D637F98>2600ポイント</Namae_DevNode_3820161C4D637F98>
+  <Namae_DevNode_D60B6F1E4BD2AF7B>2650ポイント</Namae_DevNode_D60B6F1E4BD2AF7B>
+  <Namae_DevNode_464421D05D34E465>2700ポイント</Namae_DevNode_464421D05D34E465>
+  <Namae_DevNode_63DA22E1B81DD36A>2750ポイント</Namae_DevNode_63DA22E1B81DD36A>
+  <Namae_DevNode_8BCB92AF3D48552E>2800ポイント</Namae_DevNode_8BCB92AF3D48552E>
+  <Namae_DevNode_E31CB94258AEABB1>2850ポイント</Namae_DevNode_E31CB94258AEABB1>
+  <Namae_DevNode_20EAEA8B18C4AC23>2900ポイント</Namae_DevNode_20EAEA8B18C4AC23>
+  <Namae_DevNode_20AC76EF883CC6C0>2950ポイント</Namae_DevNode_20AC76EF883CC6C0>
+  <Namae_DevNode_3FAB91B9B938F0B5>3000ポイント</Namae_DevNode_3FAB91B9B938F0B5>
+  <Namae_DevNode_819463AB0D65093A>3050ポイント</Namae_DevNode_819463AB0D65093A>
+  <Namae_DevNode_81D4DCB47B693668>3100ポイント</Namae_DevNode_81D4DCB47B693668>
+  <Namae_DevNode_A858321C9F2E800B>3150ポイント</Namae_DevNode_A858321C9F2E800B>
+  <Namae_DevNode_74EE0E179A13714F>3200ポイント</Namae_DevNode_74EE0E179A13714F>
+  <Namae_DevNode_E3C1DE6E6669B624>3250ポイント</Namae_DevNode_E3C1DE6E6669B624>
+  <Namae_DevNode_11148977A8FACF4A>3300ポイント</Namae_DevNode_11148977A8FACF4A>
+  <Namae_DevNode_22FD03E5C15056C5>3350ポイント</Namae_DevNode_22FD03E5C15056C5>
+  <Namae_DevNode_B2E6D15D37A35221>3400ポイント</Namae_DevNode_B2E6D15D37A35221>
+  <Namae_DevNode_C430110329D64E9E>3450ポイント</Namae_DevNode_C430110329D64E9E>
+  <Namae_DevNode_81E93D7314C68F84>3500ポイント</Namae_DevNode_81E93D7314C68F84>
+  <Namae_DevNode_7F71565BD5C329AF>3550ポイント</Namae_DevNode_7F71565BD5C329AF>
+  <Namae_DevNode_D3A9F90C06AFEE3B>3600ポイント</Namae_DevNode_D3A9F90C06AFEE3B>
+  <Namae_DevNode_E807CA875A8E4A58>3650ポイント</Namae_DevNode_E807CA875A8E4A58>
+  <Namae_DevNode_16F08E9EF8EDE9C6>3700ポイント</Namae_DevNode_16F08E9EF8EDE9C6>
+  <Namae_DevNode_7B82D839930C6FC9>3750ポイント</Namae_DevNode_7B82D839930C6FC9>
+  <Namae_DevNode_2C92D3FC0BDF788D>3800ポイント</Namae_DevNode_2C92D3FC0BDF788D>
+  <Namae_DevNode_E47AB2EA32684072>3850ポイント</Namae_DevNode_E47AB2EA32684072>
+  <Namae_DevNode_FD655904EC583920>3900ポイント</Namae_DevNode_FD655904EC583920>
+  <Namae_DevNode_AAD6D4A40DCFBD03>3950ポイント</Namae_DevNode_AAD6D4A40DCFBD03>
+  <Namae_DevNode_7590D1D85245C9E8>4000ポイント</Namae_DevNode_7590D1D85245C9E8>
+  <Namae_DevNode_9C142740760B138B>4050ポイント</Namae_DevNode_9C142740760B138B>
+  <Namae_DevNode_336786DD90158435>4100ポイント</Namae_DevNode_336786DD90158435>
+  <Namae_DevNode_755058CEE4419CBA>4150ポイント</Namae_DevNode_755058CEE4419CBA>
+  <Namae_DevNode_04D07E9B7FD762CA>4200ポイント</Namae_DevNode_04D07E9B7FD762CA>
+  <Namae_DevNode_16B8F909982CEA45>4250ポイント</Namae_DevNode_16B8F909982CEA45>
+  <Namae_DevNode_68AA033B70F004CF>4300ポイント</Namae_DevNode_68AA033B70F004CF>
+  <Namae_DevNode_D77DD3923D4649A4>4350ポイント</Namae_DevNode_D77DD3923D4649A4>
+  <Namae_DevNode_75A53296EBA32304>4400ポイント</Namae_DevNode_75A53296EBA32304>
+  <Namae_DevNode_732D4B7FAC9FBD2F>4450ポイント</Namae_DevNode_732D4B7FAC9FBD2F>
+  <Namae_DevNode_A6A2C6810E7FE5A1>4500ポイント</Namae_DevNode_A6A2C6810E7FE5A1>
+  <Namae_DevNode_B7EC062700B2E21E>4550ポイント</Namae_DevNode_B7EC062700B2E21E>
+  <Namae_DevNode_0AAC83C2CFCA7D46>4600ポイント</Namae_DevNode_0AAC83C2CFCA7D46>
+  <Namae_DevNode_6F3ECD5D69E90349>4650ポイント</Namae_DevNode_6F3ECD5D69E90349>
+  <Namae_DevNode_C765EE2FDD8C81BB>4700ポイント</Namae_DevNode_C765EE2FDD8C81BB>
+  <Namae_DevNode_DBC3BFAB316ADDD8>4750ポイント</Namae_DevNode_DBC3BFAB316ADDD8>
+  <Namae_DevNode_F1214E28C334CCA0>4800ポイント</Namae_DevNode_F1214E28C334CCA0>
+  <Namae_DevNode_9E92C9C7E4AC5083>4850ポイント</Namae_DevNode_9E92C9C7E4AC5083>
+  <Namae_DevNode_204EC91FE2BC0C0D>4900ポイント</Namae_DevNode_204EC91FE2BC0C0D>
+  <Namae_DevNode_D836A80E0944D3F2>4950ポイント</Namae_DevNode_D836A80E0944D3F2>
+  <Namae_DevNode_EA162B9311C9C2DF>5000ポイント</Namae_DevNode_EA162B9311C9C2DF>
+  <Namae_DevNode_3BF25B7958A64574>5050ポイント</Namae_DevNode_3BF25B7958A64574>
+  <Namae_DevNode_CDD0CFBE9EAFA41A>5100ポイント</Namae_DevNode_CDD0CFBE9EAFA41A>
+  <Namae_DevNode_1E34465EC6321115>5150ポイント</Namae_DevNode_1E34465EC6321115>
+  <Namae_DevNode_2CC247B813860A05>5200ポイント</Namae_DevNode_2CC247B813860A05>
+  <Namae_DevNode_5E33330B7500D88A>5250ポイント</Namae_DevNode_5E33330B7500D88A>
+  <Namae_DevNode_2E0558740751B338>5300ポイント</Namae_DevNode_2E0558740751B338>
+  <Namae_DevNode_459CC850DF45441B>5350ポイント</Namae_DevNode_459CC850DF45441B>
+  <Namae_DevNode_F763D35A32931C4B>5400ポイント</Namae_DevNode_F763D35A32931C4B>
+  <Namae_DevNode_91014AFF3508EEA8>5450ポイント</Namae_DevNode_91014AFF3508EEA8>
+  <Namae_DevNode_5A8C44986B3C5816>5500ポイント</Namae_DevNode_5A8C44986B3C5816>
+  <Namae_DevNode_61FD14DC8E800D59>5550ポイント</Namae_DevNode_61FD14DC8E800D59>
+  <Namae_DevNode_C5AF88DD6C9C92F1>5600ポイント</Namae_DevNode_C5AF88DD6C9C92F1>
+  <Namae_DevNode_57E19533581AA16E>5650ポイント</Namae_DevNode_57E19533581AA16E>
+  <Namae_DevNode_E7D0F4EE5EDDFC54>5700ポイント</Namae_DevNode_E7D0F4EE5EDDFC54>
+  <Namae_DevNode_3D305FB89D62583F>5750ポイント</Namae_DevNode_3D305FB89D62583F>
+  <Namae_DevNode_EE864430CFB7B4F7>5800ポイント</Namae_DevNode_EE864430CFB7B4F7>
+  <Namae_DevNode_EF96B605C2C540EC>5850ポイント</Namae_DevNode_EF96B605C2C540EC>
+  <Namae_DevNode_3FF0B51811E1FB52>5900ポイント</Namae_DevNode_3FF0B51811E1FB52>
+  <Namae_DevNode_2F95DE850BF7986D>5950ポイント</Namae_DevNode_2F95DE850BF7986D>
+  <Namae_DevNode_4B476647AAA5D1A2>6000ポイント</Namae_DevNode_4B476647AAA5D1A2>
+  <Namae_DevNode_CC2855F25501A33D>6050ポイント</Namae_DevNode_CC2855F25501A33D>
+  <Namae_DevNode_9D9081DAB6E63FC7>6100ポイント</Namae_DevNode_9D9081DAB6E63FC7>
+  <Namae_DevNode_2B8B855961E0EAFC>6150ポイント</Namae_DevNode_2B8B855961E0EAFC>
+  <Namae_DevNode_AD2E151396025480>6200ポイント</Namae_DevNode_AD2E151396025480>
+  <Namae_DevNode_51A85E2CEC3E02E3>6250ポイント</Namae_DevNode_51A85E2CEC3E02E3>
+  <Namae_DevNode_80465D89D531456D>6300ポイント</Namae_DevNode_80465D89D531456D>
+  <Namae_DevNode_90A1341CDB1BA852>6350ポイント</Namae_DevNode_90A1341CDB1BA852>
+  <Namae_DevNode_C1BF098D94D5905E>6400ポイント</Namae_DevNode_C1BF098D94D5905E>
+  <Namae_DevNode_B5C9C1916CE602E1>6450ポイント</Namae_DevNode_B5C9C1916CE602E1>
+  <Namae_DevNode_6765B232116AA653>6500ポイント</Namae_DevNode_6765B232116AA653>
+  <Namae_DevNode_17E8787F3EBBC7B0>6550ポイント</Namae_DevNode_17E8787F3EBBC7B0>
+  <Namae_DevNode_DF4D92C6877BC3DC>6600ポイント</Namae_DevNode_DF4D92C6877BC3DC>
+  <Namae_DevNode_BE545C59ED9E08A7>6650ポイント</Namae_DevNode_BE545C59ED9E08A7>
+  <Namae_DevNode_330C57645C426E79>6700ポイント</Namae_DevNode_330C57645C426E79>
+  <Namae_DevNode_1DD9B1B30D0B6936>6750ポイント</Namae_DevNode_1DD9B1B30D0B6936>
+  <Namae_DevNode_3E26C95710BE1E2A>6800ポイント</Namae_DevNode_3E26C95710BE1E2A>
+  <Namae_DevNode_370E955CAEF27D25>6850ポイント</Namae_DevNode_370E955CAEF27D25>
+  <Namae_DevNode_9E994DF6FEF1E42F>6900ポイント</Namae_DevNode_9E994DF6FEF1E42F>
+  <Namae_DevNode_A111350E3DF54A04>6950ポイント</Namae_DevNode_A111350E3DF54A04>
+  <Namae_DevNode_7E1A14EC3E736751>7000ポイント</Namae_DevNode_7E1A14EC3E736751>
+  <Namae_DevNode_B7D9299D4A8FDACE>7050ポイント</Namae_DevNode_B7D9299D4A8FDACE>
+  <Namae_DevNode_47C88958515335B4>7100ポイント</Namae_DevNode_47C88958515335B4>
+  <Namae_DevNode_47092EF4BB0C501F>7150ポイント</Namae_DevNode_47092EF4BB0C501F>
+  <Namae_DevNode_0A309660C47497AB>7200ポイント</Namae_DevNode_0A309660C47497AB>
+  <Namae_DevNode_152CE6F07874A088>7250ポイント</Namae_DevNode_152CE6F07874A088>
+  <Namae_DevNode_114613D973C823F6>7300ポイント</Namae_DevNode_114613D973C823F6>
+  <Namae_DevNode_8252B12FA545A039>7350ポイント</Namae_DevNode_8252B12FA545A039>
+  <Namae_DevNode_3A0016F4341177E5>7400ポイント</Namae_DevNode_3A0016F4341177E5>
+  <Namae_DevNode_579618058EFA66EA>7450ポイント</Namae_DevNode_579618058EFA66EA>
+  <Namae_DevNode_2BDC0B4024401318>7500ポイント</Namae_DevNode_2BDC0B4024401318>
+  <Namae_DevNode_C9C7644222AF42FB>7550ポイント</Namae_DevNode_C9C7644222AF42FB>
+  <Namae_DevNode_689C622FEFB47F3F>7600ポイント</Namae_DevNode_689C622FEFB47F3F>
+  <Namae_DevNode_133CF765B1302354>7650ポイント</Namae_DevNode_133CF765B1302354>
+  <Namae_DevNode_B5B7D74CE3C188FA>7700ポイント</Namae_DevNode_B5B7D74CE3C188FA>
+  <Namae_DevNode_7E2BDAC8B8A74A75>7750ポイント</Namae_DevNode_7E2BDAC8B8A74A75>
+  <Namae_DevNode_31371621F7B83D89>7800ポイント</Namae_DevNode_31371621F7B83D89>
+  <Namae_DevNode_64F6F71F16C03686>7850ポイント</Namae_DevNode_64F6F71F16C03686>
+  <Namae_DevNode_ADA0DB937095C12C>7900ポイント</Namae_DevNode_ADA0DB937095C12C>
+  <Namae_DevNode_A73D7214B3467937>7950ポイント</Namae_DevNode_A73D7214B3467937>
+  <Namae_DevNode_600EB9C32F066EE4>8000ポイント</Namae_DevNode_600EB9C32F066EE4>
+  <Namae_DevNode_368246D7A3E0C60F>8050ポイント</Namae_DevNode_368246D7A3E0C60F>
+  <Namae_DevNode_FDD51E9EBBF0E901>8100ポイント</Namae_DevNode_FDD51E9EBBF0E901>
+  <Namae_DevNode_09C9669AE3DEC37E>8150ポイント</Namae_DevNode_09C9669AE3DEC37E>
+  <Namae_DevNode_7E2A3E39F050EB26>8200ポイント</Namae_DevNode_7E2A3E39F050EB26>
+  <Namae_DevNode_E7BE777FAEA515A9>8250ポイント</Namae_DevNode_E7BE777FAEA515A9>
+  <Namae_DevNode_AED55D0DFAC5CA1B>8300ポイント</Namae_DevNode_AED55D0DFAC5CA1B>
+  <Namae_DevNode_973DED3122D23938>8350ポイント</Namae_DevNode_973DED3122D23938>
+  <Namae_DevNode_7BDF5093F63068C8>8400ポイント</Namae_DevNode_7BDF5093F63068C8>
+  <Namae_DevNode_B62B5D6F8362AEEB>8450ポイント</Namae_DevNode_B62B5D6F8362AEEB>
+  <Namae_DevNode_876CDB1BE1B29715>8500ポイント</Namae_DevNode_876CDB1BE1B29715>
+  <Namae_DevNode_3709647BBA302A1A>8550ポイント</Namae_DevNode_3709647BBA302A1A>
+  <Namae_DevNode_56AEDF0F6304F72A>8600ポイント</Namae_DevNode_56AEDF0F6304F72A>
+  <Namae_DevNode_4F96AB1501395625>8650ポイント</Namae_DevNode_4F96AB1501395625>
+  <Namae_DevNode_B72163AF5138BD2F>8700ポイント</Namae_DevNode_B72163AF5138BD2F>
+  <Namae_DevNode_B9994AC6903C2304>8750ポイント</Namae_DevNode_B9994AC6903C2304>
+  <Namae_DevNode_F7D5A87ED9C29CDC>8800ポイント</Namae_DevNode_F7D5A87ED9C29CDC>
+  <Namae_DevNode_D6DC72123FE4E1A7>8850ポイント</Namae_DevNode_D6DC72123FE4E1A7>
+  <Namae_DevNode_4B946D1CAE894779>8900ポイント</Namae_DevNode_4B946D1CAE894779>
+  <Namae_DevNode_3661C76B5F524236>8950ポイント</Namae_DevNode_3661C76B5F524236>
+  <Namae_DevNode_22B8AC1916BB70AB>9000ポイント</Namae_DevNode_22B8AC1916BB70AB>
+  <Namae_DevNode_2DB4FCA8CABB7988>9050ポイント</Namae_DevNode_2DB4FCA8CABB7988>
+  <Namae_DevNode_29CE2991C60EFCF6>9100ポイント</Namae_DevNode_29CE2991C60EFCF6>
+  <Namae_DevNode_9ADAC6E7F78C7939>9150ポイント</Namae_DevNode_9ADAC6E7F78C7939>
+  <Namae_DevNode_96A22AA490BA4051>9200ポイント</Namae_DevNode_96A22AA490BA4051>
+  <Namae_DevNode_D0613F559CD6B3CE>9250ポイント</Namae_DevNode_D0613F559CD6B3CE>
+  <Namae_DevNode_60509F10A39A0EB4>9300ポイント</Namae_DevNode_60509F10A39A0EB4>
+  <Namae_DevNode_5F9144AD0D53291F>9350ポイント</Namae_DevNode_5F9144AD0D53291F>
+  <Namae_DevNode_812477E841FB583F>9400ポイント</Namae_DevNode_812477E841FB583F>
+  <Namae_DevNode_2BC50D1E0376FC54>9450ポイント</Namae_DevNode_2BC50D1E0376FC54>
+  <Namae_DevNode_CE3FED05360861FA>9500ポイント</Namae_DevNode_CE3FED05360861FA>
+  <Namae_DevNode_96B3F0810AEE2375>9550ポイント</Namae_DevNode_96B3F0810AEE2375>
+  <Namae_DevNode_52882CAC865850E5>9600ポイント</Namae_DevNode_52882CAC865850E5>
+  <Namae_DevNode_701E2DBDE1413FEA>9650ポイント</Namae_DevNode_701E2DBDE1413FEA>
+  <Namae_DevNode_446420F87686EC18>9700ポイント</Namae_DevNode_446420F87686EC18>
+  <Namae_DevNode_E24F79FA74F61BFB>9750ポイント</Namae_DevNode_E24F79FA74F61BFB>
+  <Namae_DevNode_2D2EF56741E818A3>9800ポイント</Namae_DevNode_2D2EF56741E818A3>
+  <Namae_DevNode_2CF081CBB1603340>9850ポイント</Namae_DevNode_2CF081CBB1603340>
+  <Namae_DevNode_980F9D8B666BC1AE>9900ポイント</Namae_DevNode_980F9D8B666BC1AE>
+  <Namae_DevNode_EF60C41E81D21831>9950ポイント</Namae_DevNode_EF60C41E81D21831>
+  <Namae_DevNode_0239B3FFD4C6977B>10000ポイント</Namae_DevNode_0239B3FFD4C6977B>
   <Namae_DevOutput_PermanentInjuryCalculations>加齢による永続Hediffの計算</Namae_DevOutput_PermanentInjuryCalculations>
   <Namae_DevOutput_ManhunterResults>人狩り動物の選択結果</Namae_DevOutput_ManhunterResults>
   <Namae_DevOutput_ApparelValidLifeStages>衣服の有効な年齢段階</Namae_DevOutput_ApparelValidLifeStages>

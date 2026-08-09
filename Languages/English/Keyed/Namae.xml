@@ -52,9 +52,13 @@
   <Namae_DevActionHelp_Immediate>Clicking performs the action immediately. Some actions do not ask for confirmation.</Namae_DevActionHelp_Immediate>
   <Namae_DevLabelsHeader>Developer menu localization</Namae_DevLabelsHeader>
   <Namae_DevLabelsEnable>Localize supported developer actions</Namae_DevLabelsEnable>
-  <Namae_DevLabelsEnableDesc>Replace labels for developer actions that have a translation. Unsupported and mod-added actions keep their original labels.</Namae_DevLabelsEnableDesc>
+  <Namae_DevLabelsEnableDesc>Replace developer-menu labels and toolbar tooltips when the active language provides a translation. Untranslated items keep their original text.</Namae_DevLabelsEnableDesc>
   <Namae_DevLabelsMissing>Detected untranslated actions: {0}</Namae_DevLabelsMissing>
   <Namae_ExportDevActions>Export untranslated developer actions</Namae_ExportDevActions>
+  <Namae_DevTooltipsObserved>Observed developer tooltips: {0}</Namae_DevTooltipsObserved>
+  <Namae_ExportDevTooltips>Export developer tooltips</Namae_ExportDevTooltips>
+  <Namae_DevTranslationsMissing>Detected untranslated developer UI text: {0}</Namae_DevTranslationsMissing>
+  <Namae_ExportDevTranslations>Export developer UI translations</Namae_ExportDevTranslations>
   <Namae_DevTab_Settings>Settings</Namae_DevTab_Settings>
   <Namae_DevCategory_General>General</Namae_DevCategory_General>
   <Namae_DevCategory_View>View</Namae_DevCategory_View>

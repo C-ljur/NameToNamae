@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text;
 using HarmonyLib;
 using LudeonTK;
@@ -26,6 +27,12 @@ namespace Namae
         public static readonly HashSet<string> NewNickMale = new HashSet<string>(StringComparer.Ordinal);
         public static readonly HashSet<string> NewNickFemale = new HashSet<string>(StringComparer.Ordinal);
         public static readonly HashSet<string> NewNickUnisex = new HashSet<string>(StringComparer.Ordinal);
+        public static readonly HashSet<string> RulePackFirstMale = new HashSet<string>(StringComparer.Ordinal);
+        public static readonly HashSet<string> RulePackFirstFemale = new HashSet<string>(StringComparer.Ordinal);
+        public static readonly HashSet<string> RulePackLast = new HashSet<string>(StringComparer.Ordinal);
+        public static readonly HashSet<string> RulePackNickMale = new HashSet<string>(StringComparer.Ordinal);
+        public static readonly HashSet<string> RulePackNickFemale = new HashSet<string>(StringComparer.Ordinal);
+        public static readonly HashSet<string> RulePackNickUnisex = new HashSet<string>(StringComparer.Ordinal);
         public static readonly HashSet<string> AnimalMale = new HashSet<string>(StringComparer.Ordinal);
         public static readonly HashSet<string> AnimalFemale = new HashSet<string>(StringComparer.Ordinal);
         public static readonly HashSet<string> AnimalUnisex = new HashSet<string>(StringComparer.Ordinal);
@@ -55,6 +62,9 @@ namespace Namae
             FirstMale.Count + FirstFemale.Count + Last.Count + NickMale.Count + NickFemale.Count + NickUnisex.Count;
         public static int NewTotal =>
             NewFirstMale.Count + NewFirstFemale.Count + NewLast.Count + NewNickMale.Count + NewNickFemale.Count + NewNickUnisex.Count;
+        public static int RulePackTotal =>
+            RulePackFirstMale.Count + RulePackFirstFemale.Count + RulePackLast.Count
+            + RulePackNickMale.Count + RulePackNickFemale.Count + RulePackNickUnisex.Count;
         public static int AnimalTotal => AnimalMale.Count + AnimalFemale.Count + AnimalUnisex.Count;
         public static int NewAnimalTotal => NewAnimalMale.Count + NewAnimalFemale.Count + NewAnimalUnisex.Count;
 
@@ -120,6 +130,11 @@ namespace Namae
                         + $"(FM={NewFirstMale.Count} FF={NewFirstFemale.Count} Last={NewLast.Count} "
                         + $"NM={NewNickMale.Count} NF={NewNickFemale.Count} NU={NewNickUnisex.Count}).");
                 }
+                if (RulePackTotal > 0)
+                {
+                    Log.Message($"[Namae] {RulePackTotal} generated rule-pack fragment(s) are tracked separately "
+                        + "from new full-name rows.");
+                }
 
                 if (Total > 0)
                 {
@@ -159,6 +174,8 @@ namespace Namae
         {
             FirstMale.Clear(); FirstFemale.Clear(); Last.Clear(); NickMale.Clear(); NickFemale.Clear(); NickUnisex.Clear();
             NewFirstMale.Clear(); NewFirstFemale.Clear(); NewLast.Clear(); NewNickMale.Clear(); NewNickFemale.Clear(); NewNickUnisex.Clear();
+            RulePackFirstMale.Clear(); RulePackFirstFemale.Clear(); RulePackLast.Clear();
+            RulePackNickMale.Clear(); RulePackNickFemale.Clear(); RulePackNickUnisex.Clear();
             AnimalMale.Clear(); AnimalFemale.Clear(); AnimalUnisex.Clear();
             NewAnimalMale.Clear(); NewAnimalFemale.Clear(); NewAnimalUnisex.Clear();
             SkippedFirstMale.Clear(); SkippedFirstFemale.Clear(); SkippedLast.Clear();
@@ -236,13 +253,13 @@ namespace Namae
             if (female)
             {
                 if (NameDictionaries.FirstFemaleValues.Contains(v)) return;
-                if (!NameDictionaries.FirstFemaleRows.Contains(v)) NewFirstFemale.Add(v);
+                if (!NameDictionaries.FirstFemaleRows.Contains(v)) AddNew("FirstFemale", v, NewFirstFemale, RulePackFirstFemale);
                 else if (!NameDictionaries.FirstFemale.ContainsKey(v)) FirstFemale.Add(v);
             }
             else
             {
                 if (NameDictionaries.FirstMaleValues.Contains(v)) return;
-                if (!NameDictionaries.FirstMaleRows.Contains(v)) NewFirstMale.Add(v);
+                if (!NameDictionaries.FirstMaleRows.Contains(v)) AddNew("FirstMale", v, NewFirstMale, RulePackFirstMale);
                 else if (!NameDictionaries.FirstMale.ContainsKey(v)) FirstMale.Add(v);
             }
         }
@@ -263,15 +280,15 @@ namespace Namae
             switch (g)
             {
                 case NickGender.Male:
-                    if (!NameDictionaries.NickMaleRows.Contains(v)) NewNickMale.Add(v);
+                    if (!NameDictionaries.NickMaleRows.Contains(v)) AddNew("NickMale", v, NewNickMale, RulePackNickMale);
                     else if (!NameDictionaries.NickMale.ContainsKey(v)) NickMale.Add(v);
                     break;
                 case NickGender.Female:
-                    if (!NameDictionaries.NickFemaleRows.Contains(v)) NewNickFemale.Add(v);
+                    if (!NameDictionaries.NickFemaleRows.Contains(v)) AddNew("NickFemale", v, NewNickFemale, RulePackNickFemale);
                     else if (!NameDictionaries.NickFemale.ContainsKey(v)) NickFemale.Add(v);
                     break;
                 default:
-                    if (!NameDictionaries.NickUnisexRows.Contains(v)) NewNickUnisex.Add(v);
+                    if (!NameDictionaries.NickUnisexRows.Contains(v)) AddNew("NickUnisex", v, NewNickUnisex, RulePackNickUnisex);
                     else NickUnisex.Add(v);
                     break;
             }
@@ -290,8 +307,15 @@ namespace Namae
         {
             if (!HasAsciiLetter(v) || NameDictionaries.HumanTranslationValues.Contains(v)) return;
             if (NameDictionaries.IsSkipped(v)) { SkippedLast.Add(v); return; }
-            if (!NameDictionaries.LastRows.Contains(v)) NewLast.Add(v);
+            if (!NameDictionaries.LastRows.Contains(v)) AddNew("Last", v, NewLast, RulePackLast);
             else if (!NameDictionaries.Last.ContainsKey(v)) Last.Add(v);
+        }
+
+        private static void AddNew(string category, string value, HashSet<string> fullNames,
+            HashSet<string> rulePackParts)
+        {
+            if (NameSourceIndex.IsRulePackPart(category, value)) rulePackParts.Add(value);
+            else fullNames.Add(value);
         }
 
         public static string Export()
@@ -331,6 +355,12 @@ namespace Namae
             folder.Add("NickMale", NewNickMale, "new");
             folder.Add("NickFemale", NewNickFemale, "new");
             folder.Add("NickUnisex", NewNickUnisex, "new");
+            folder.Add("FirstMale", RulePackFirstMale, "generated-fragment");
+            folder.Add("FirstFemale", RulePackFirstFemale, "generated-fragment");
+            folder.Add("Last", RulePackLast, "generated-fragment");
+            folder.Add("NickMale", RulePackNickMale, "generated-fragment");
+            folder.Add("NickFemale", RulePackNickFemale, "generated-fragment");
+            folder.Add("NickUnisex", RulePackNickUnisex, "generated-fragment");
             folder.Add("FirstMale", SkippedFirstMale, "skipped-by-pack");
             folder.Add("FirstFemale", SkippedFirstFemale, "skipped-by-pack");
             folder.Add("Last", SkippedLast, "skipped-by-pack");
@@ -587,11 +617,28 @@ namespace Namae
 
         private static readonly Dictionary<string, Entry> Entries =
             new Dictionary<string, Entry>(StringComparer.Ordinal);
+        private sealed class ReferenceComparer<T> : IEqualityComparer<T> where T : class
+        {
+            public static readonly ReferenceComparer<T> Instance = new ReferenceComparer<T>();
+
+            public bool Equals(T x, T y) => ReferenceEquals(x, y);
+
+            public int GetHashCode(T obj) => RuntimeHelpers.GetHashCode(obj);
+        }
+
         private static readonly Dictionary<DebugActionAttribute, string> AttributeKeys =
-            new Dictionary<DebugActionAttribute, string>();
+            new Dictionary<DebugActionAttribute, string>(
+                ReferenceComparer<DebugActionAttribute>.Instance);
+        private static readonly Dictionary<DebugActionAttribute, MethodInfo> AttributeMethods =
+            new Dictionary<DebugActionAttribute, MethodInfo>(
+                ReferenceComparer<DebugActionAttribute>.Instance);
         private static readonly Dictionary<DebugActionNode, string> NodeKeys =
             new Dictionary<DebugActionNode, string>();
+        private static readonly Dictionary<DebugActionNode, string> DynamicTranslations =
+            new Dictionary<DebugActionNode, string>();
         private static readonly Dictionary<string, string> LabelKeys =
+            new Dictionary<string, string>(StringComparer.Ordinal);
+        private static readonly Dictionary<string, string> DynamicDescriptions =
             new Dictionary<string, string>(StringComparer.Ordinal);
 
         public static int Count => Entries.Count;
@@ -599,26 +646,32 @@ namespace Namae
         public static string Observe(MethodInfo method, DebugActionAttribute attribute)
         {
             if (method == null || attribute == null) return null;
+            AttributeMethods[attribute] = method;
 
             string originalLabel = string.IsNullOrEmpty(attribute.name)
                 ? GenText.SplitCamelCase(method.Name)
                 : attribute.name;
             string specificKey = MakeKey(method);
             string legacyKey = "Namae_DevAction_" + method.Name;
-
-            if (specificKey.CanTranslate())
-            {
-                AttributeKeys[attribute] = specificKey;
-                string translated = specificKey.TranslateSimple();
-                RegisterLabelKey(originalLabel, translated, specificKey);
-                return translated;
-            }
-            if (method.DeclaringType?.Assembly?.GetName().Name == "Assembly-CSharp"
+            string effectiveKey = specificKey;
+            if (!specificKey.CanTranslate()
+                && method.DeclaringType?.Assembly?.GetName().Name == "Assembly-CSharp"
                 && legacyKey.CanTranslate())
             {
-                AttributeKeys[attribute] = legacyKey;
-                string translated = legacyKey.TranslateSimple();
-                RegisterLabelKey(originalLabel, translated, legacyKey);
+                effectiveKey = legacyKey;
+            }
+
+            DeveloperTranslationReport.Observe("action", originalLabel, effectiveKey, method,
+                attribute.category ?? "General");
+            string category = attribute.category ?? "General";
+            DeveloperTranslationReport.Observe("category", category,
+                StableTranslationKey.ForDeveloperCategory(category), method, category);
+
+            if (effectiveKey.CanTranslate())
+            {
+                AttributeKeys[attribute] = effectiveKey;
+                string translated = effectiveKey.TranslateSimple();
+                RegisterLabelKey(originalLabel, translated, effectiveKey);
                 return translated;
             }
 
@@ -641,10 +694,103 @@ namespace Namae
             return null;
         }
 
+        public static string ObserveOutput(MethodInfo method, DebugOutputAttribute attribute)
+        {
+            if (method == null || attribute == null) return null;
+            string original = string.IsNullOrEmpty(attribute.name)
+                ? GenText.SplitCamelCase(method.Name)
+                : attribute.name;
+            string specificKey = MakeOutputKey(method);
+            string legacyKey = "Namae_DevOutput_" + method.Name;
+            string effectiveKey = specificKey.CanTranslate() || !legacyKey.CanTranslate()
+                ? specificKey
+                : legacyKey;
+
+            DeveloperTranslationReport.Observe("output", original, effectiveKey, method,
+                attribute.category ?? "Outputs");
+            string category = attribute.category ?? "Outputs";
+            DeveloperTranslationReport.Observe("category", category,
+                StableTranslationKey.ForDeveloperCategory(category), method, category);
+            string translated = effectiveKey.CanTranslate() ? effectiveKey.TranslateSimple() : original;
+            DevMenuDescriptions.Register(original, translated, effectiveKey);
+            return effectiveKey.CanTranslate() ? translated : null;
+        }
+
         public static string ObserveDynamic(DebugActionNode node)
         {
             if (node == null || string.IsNullOrEmpty(node.label)) return null;
             if (!HasAsciiLetter(node.label)) return null;
+
+            if (node.settingsField != null)
+            {
+                string specificSettingKey = StableTranslationKey.ForDeveloperSetting(node.settingsField);
+                string legacySettingKey = "Namae_DevSetting_" + node.settingsField.DeclaringType.Name
+                    + "_" + node.settingsField.Name;
+                string settingKey = specificSettingKey.CanTranslate() || !legacySettingKey.CanTranslate()
+                    ? specificSettingKey
+                    : legacySettingKey;
+                NodeKeys[node] = settingKey;
+                DeveloperTranslationReport.Observe("setting", node.label, settingKey,
+                    node.settingsField.DeclaringType?.Assembly,
+                    node.settingsField.DeclaringType?.FullName,
+                    node.settingsField.Name, node.category);
+                if (settingKey.CanTranslate())
+                {
+                    string translated = settingKey.TranslateSimple();
+                    RegisterLabelKey(node.label, translated, settingKey);
+                    RegisterDynamicDescription(node, translated);
+                    return translated;
+                }
+                return null;
+            }
+
+            if (node.action?.Method != null && IsUnderTab(node, "Outputs"))
+            {
+                MethodInfo outputMethod = node.action.Method;
+                string specificOutputKey = MakeOutputKey(outputMethod);
+                string legacyOutputKey = "Namae_DevOutput_" + outputMethod.Name;
+                string outputKey = specificOutputKey.CanTranslate() || !legacyOutputKey.CanTranslate()
+                    ? specificOutputKey
+                    : legacyOutputKey;
+                NodeKeys[node] = outputKey;
+                DeveloperTranslationReport.Observe("output", node.label, outputKey,
+                    outputMethod, node.category);
+                if (outputKey.CanTranslate())
+                {
+                    string translated = outputKey.TranslateSimple();
+                    RegisterLabelKey(node.label, translated, outputKey);
+                    RegisterDynamicDescription(node, translated);
+                    return translated;
+                }
+                return null;
+            }
+
+            string translatedDef = TranslateDynamicDefLabel(node.label);
+            if (!string.IsNullOrEmpty(translatedDef) && translatedDef != node.label)
+            {
+                DynamicTranslations[node] = translatedDef;
+                RegisterLabelKey(node.label, translatedDef, string.Empty);
+                RegisterDynamicDescription(node, translatedDef);
+                return translatedDef;
+            }
+
+            if (node.children != null && node.children.Count > 0
+                && node.action == null && node.pawnAction == null && node.childGetter == null)
+            {
+                string nodeKey = StableTranslationKey.ForDeveloperNode(node.label);
+                if (string.IsNullOrEmpty(nodeKey)) return null;
+                NodeKeys[node] = nodeKey;
+                DeveloperTranslationReport.Observe("submenu", node.label, nodeKey,
+                    SourceMembersFor(node), node.category);
+                if (nodeKey.CanTranslate())
+                {
+                    string translated = nodeKey.TranslateSimple();
+                    RegisterLabelKey(node.label, translated, nodeKey);
+                    return translated;
+                }
+                return null;
+            }
+
             MethodInfo method = node.action?.Method
                 ?? node.pawnAction?.Method
                 ?? node.childGetter?.Method;
@@ -652,6 +798,8 @@ namespace Namae
 
             string key = MakeKey(method) + "_Label_" + StableHash(node.label).ToString("X8");
             NodeKeys[node] = key;
+            DeveloperTranslationReport.Observe("dynamic-node", node.label, key, method,
+                node.category ?? "Dynamic");
             if (key.CanTranslate())
             {
                 string translated = key.TranslateSimple();
@@ -676,14 +824,43 @@ namespace Namae
             return null;
         }
 
+        internal static IEnumerable<MemberInfo> SourceMembersFor(DebugActionNode node)
+        {
+            var members = new HashSet<MemberInfo>();
+            CollectSourceMembers(node, members);
+            return members;
+        }
+
+        private static void CollectSourceMembers(DebugActionNode node, ISet<MemberInfo> members)
+        {
+            if (node == null) return;
+            if (node.sourceAttribute != null
+                && AttributeMethods.TryGetValue(node.sourceAttribute, out MethodInfo attributeMethod))
+            {
+                members.Add(attributeMethod);
+            }
+            if (node.settingsField != null) members.Add(node.settingsField);
+            if (node.action?.Method != null) members.Add(node.action.Method);
+            if (node.pawnAction?.Method != null) members.Add(node.pawnAction.Method);
+            if (node.childGetter?.Method != null) members.Add(node.childGetter.Method);
+            if (node.children == null) return;
+            foreach (DebugActionNode child in node.children) CollectSourceMembers(child, members);
+        }
+
         public static string DescriptionForLabel(string label)
         {
             if (string.IsNullOrEmpty(label)) return null;
 
-            string normalized = label;
+            string normalized = label.Trim();
             if (normalized.StartsWith("T: ", StringComparison.Ordinal)) normalized = normalized.Substring(3);
             if (normalized.EndsWith("...", StringComparison.Ordinal))
                 normalized = normalized.Substring(0, normalized.Length - 3);
+            int separator = normalized.LastIndexOf('\\');
+            if (separator >= 0 && separator + 1 < normalized.Length)
+                normalized = normalized.Substring(separator + 1);
+
+            if (DynamicDescriptions.TryGetValue(normalized, out string dynamicDescription))
+                return dynamicDescription;
 
             if (!LabelKeys.TryGetValue(normalized, out string key)) return null;
             const string prefix = "Namae_DevAction_";
@@ -710,12 +887,24 @@ namespace Namae
                 else if (node.label == "Outputs") key = "Namae_DevTab_Outputs";
             }
             if (string.IsNullOrEmpty(key) && node.settingsField != null)
-                key = "Namae_DevSetting_" + node.settingsField.DeclaringType.Name + "_" + node.settingsField.Name;
-            if (string.IsNullOrEmpty(key) && node.action?.Method != null)
             {
-                string outputKey = "Namae_DevOutput_" + node.action.Method.Name;
-                if (outputKey.CanTranslate()) key = outputKey;
+                string specificSettingKey = StableTranslationKey.ForDeveloperSetting(node.settingsField);
+                string legacySettingKey = "Namae_DevSetting_" + node.settingsField.DeclaringType.Name
+                    + "_" + node.settingsField.Name;
+                key = specificSettingKey.CanTranslate() || !legacySettingKey.CanTranslate()
+                    ? specificSettingKey
+                    : legacySettingKey;
             }
+            if (string.IsNullOrEmpty(key) && node.action?.Method != null
+                && IsUnderTab(node, "Outputs"))
+            {
+                string specificOutputKey = MakeOutputKey(node.action.Method);
+                string legacyOutputKey = "Namae_DevOutput_" + node.action.Method.Name;
+                if (specificOutputKey.CanTranslate()) key = specificOutputKey;
+                else if (legacyOutputKey.CanTranslate()) key = legacyOutputKey;
+            }
+            if (DynamicTranslations.TryGetValue(node, out string dynamicTranslation))
+                return dynamicTranslation;
             if (string.IsNullOrEmpty(key)) NodeKeys.TryGetValue(node, out key);
             return !string.IsNullOrEmpty(key) && key.CanTranslate() ? key.TranslateSimple() : null;
         }
@@ -726,7 +915,7 @@ namespace Namae
             string key = null;
             if (node.sourceAttribute != null) AttributeKeys.TryGetValue(node.sourceAttribute, out key);
             if (string.IsNullOrEmpty(key)) NodeKeys.TryGetValue(node, out key);
-            if (string.IsNullOrEmpty(key)) return null;
+            if (string.IsNullOrEmpty(key)) return InteractionDescriptionFor(node);
 
             const string prefix = "Namae_DevAction_";
             string specific = null;
@@ -758,6 +947,50 @@ namespace Namae
                 default:
                     return "Namae_DevActionHelp_Immediate".TranslateSimple();
             }
+        }
+
+        private static void RegisterDynamicDescription(DebugActionNode node, string translated)
+        {
+            string description = InteractionDescriptionFor(node);
+            if (string.IsNullOrEmpty(description)) return;
+            if (!string.IsNullOrEmpty(node.label)) DynamicDescriptions[node.label.Trim()] = description;
+            if (!string.IsNullOrEmpty(translated)) DynamicDescriptions[translated.Trim()] = description;
+        }
+
+        private static bool IsUnderTab(DebugActionNode node, string tabLabel)
+        {
+            for (DebugActionNode current = node?.parent; current != null; current = current.parent)
+            {
+                if (current.parent != null && current.parent.IsRoot
+                    && string.Equals(current.label, tabLabel, StringComparison.Ordinal)) return true;
+            }
+            return false;
+        }
+
+        private static string TranslateDynamicDefLabel(string label)
+        {
+            string suffix = string.Empty;
+            string name = label;
+            if (name.EndsWith(" (minified)", StringComparison.Ordinal))
+            {
+                suffix = " (minified)";
+                name = name.Substring(0, name.Length - suffix.Length);
+            }
+            else if (name.EndsWith(" [NO]", StringComparison.Ordinal))
+            {
+                suffix = " [NO]";
+                name = name.Substring(0, name.Length - suffix.Length);
+            }
+
+            string translated = FindDefLabel(DefDatabase<ThingDef>.GetNamedSilentFail(name));
+            if (translated == null) translated = FindDefLabel(DefDatabase<MentalStateDef>.GetNamedSilentFail(name));
+            if (translated == null) translated = FindDefLabel(DefDatabase<InspirationDef>.GetNamedSilentFail(name));
+            return translated == null ? null : translated + suffix;
+        }
+
+        private static string FindDefLabel(Def def)
+        {
+            return def == null ? null : def.LabelCap.ToString();
         }
 
         public static string Export()
@@ -799,6 +1032,11 @@ namespace Namae
                 + Safe(assembly?.GetName().Name ?? "unknown") + "_"
                 + Safe(method.DeclaringType?.FullName ?? "unknown") + "_"
                 + Safe(method.Name);
+        }
+
+        private static string MakeOutputKey(MethodInfo method)
+        {
+            return StableTranslationKey.ForDeveloperOutput(method);
         }
 
         private static string PackageIdFor(Assembly assembly)
@@ -844,6 +1082,83 @@ namespace Namae
                 if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) return true;
             }
             return false;
+        }
+
+        private static string Csv(string value)
+        {
+            string sanitized = (value ?? string.Empty).Replace('\r', ' ').Replace('\n', ' ');
+            return "\"" + sanitized.Replace("\"", "\"\"") + "\"";
+        }
+    }
+
+    public static class MissingDevTooltips
+    {
+        private sealed class Entry
+        {
+            public string Tooltip;
+            public string TranslationKey;
+            public bool Translated;
+        }
+
+        private static readonly Dictionary<string, Entry> Entries =
+            new Dictionary<string, Entry>(StringComparer.Ordinal);
+
+        public static int Count => Entries.Count;
+
+        public static int UntranslatedCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (Entry entry in Entries.Values)
+                    if (!entry.Translated) count++;
+                return count;
+            }
+        }
+
+        public static void Observe(string tooltip, string translationKey, MethodInfo sourceMethod)
+        {
+            if (string.IsNullOrWhiteSpace(tooltip)) return;
+
+            string normalized = tooltip.Trim();
+            DeveloperTranslationReport.Observe("toolbar-tooltip", normalized, translationKey,
+                sourceMethod, null);
+            if (Entries.ContainsKey(normalized)) return;
+
+            Entries.Add(normalized, new Entry
+            {
+                Tooltip = normalized,
+                TranslationKey = translationKey ?? string.Empty,
+                Translated = !string.IsNullOrEmpty(translationKey) && translationKey.CanTranslate()
+            });
+        }
+
+        public static string Export()
+        {
+            var rows = new List<Entry>(Entries.Values);
+            rows.Sort((a, b) => string.Compare(a.Tooltip, b.Tooltip, StringComparison.OrdinalIgnoreCase));
+
+            var sb = new StringBuilder();
+            sb.AppendLine("tooltip,translationKey,status");
+            foreach (Entry entry in rows)
+            {
+                sb.Append(Csv(entry.Tooltip)).Append(',')
+                    .Append(Csv(entry.TranslationKey)).Append(',')
+                    .AppendLine(Csv(entry.Translated ? "translated" : "untranslated"));
+            }
+
+            string path = Path.Combine(MissingNames.OutputFolder(), "DevTooltips.csv");
+            try
+            {
+                File.WriteAllText(path, sb.ToString(), new UTF8Encoding(true));
+                Log.Message($"[Namae] exported {rows.Count} developer tooltip(s) "
+                    + $"({UntranslatedCount} untranslated) to {path}");
+            }
+            catch (Exception e)
+            {
+                Log.Error("[Namae] developer-tooltip export failed: " + e);
+            }
+            return path;
         }
 
         private static string Csv(string value)

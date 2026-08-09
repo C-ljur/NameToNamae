@@ -51,4 +51,129 @@ Equal("A👩🏽‍💻日\n本語",
     NaturalLineBreaker.Format("A👩🏽‍💻日本語", 3, LineBreakMode.Japanese, Measure),
     "Grapheme cluster");
 
-Console.WriteLine("NaturalLineBreaker tests passed.");
+Equal("Namae_DevTooltip_unlimitedhugs_002Ehugslib_7B572BD0C1BE9272",
+    StableTranslationKey.ForDeveloperTooltip("unlimitedhugs.hugslib",
+        "Open the quickstart settings."),
+    "Developer tooltip translation key");
+Equal(StableTranslationKey.ForDeveloperTooltip("UnlimitedHugs.HugsLib",
+        "Open the quickstart settings."),
+    StableTranslationKey.ForDeveloperTooltip(" unlimitedhugs.hugslib ",
+        "  Open the quickstart settings.  "),
+    "Developer tooltip key whitespace normalization");
+Equal("Namae_DevTooltip_author_005Fmod_7B572BD0C1BE9272",
+    StableTranslationKey.ForDeveloperTooltip("author_mod",
+        "Open the quickstart settings."),
+    "Developer tooltip package ID encoding");
+Equal("Namae_DevTooltip_unknown_7B572BD0C1BE9272",
+    StableTranslationKey.ForDeveloperTooltip(null,
+        "Open the quickstart settings."),
+    "Developer tooltip unknown package fallback");
+Equal("Namae_DevCategory_Mapgeneration",
+    StableTranslationKey.ForDeveloperCategory("Map generation"),
+    "Developer category translation key");
+Equal("Namae_DevNode_6B3E061A94FB25FB",
+    StableTranslationKey.ForDeveloperNode("100 points"),
+    "Developer submenu translation key");
+Equal("Namae_DevSetting_Namae_LineBreakTests_DeveloperKeyFixture_enabled",
+    StableTranslationKey.ForDeveloperSetting(typeof(DeveloperKeyFixture).GetField("enabled")),
+    "Developer setting source-specific key");
+Equal("Namae_DevOutput_Namae_LineBreakTests_DeveloperKeyFixture_Output",
+    StableTranslationKey.ForDeveloperOutput(typeof(DeveloperKeyFixture).GetMethod("Output")),
+    "Developer output source-specific key");
+
+Equal("Third-party action without a bundled description",
+    DeveloperTooltipPolicy.Select("Third-party action without a bundled description", null,
+        actionRow: true, truncated: false),
+    "Developer action label fallback does not depend on overflow detection");
+Equal(null,
+    DeveloperTooltipPolicy.Select("Ordinary label", null,
+        actionRow: false, truncated: false),
+    "Ordinary label without overflow has no redundant tooltip");
+Equal("Clipped ordinary label",
+    DeveloperTooltipPolicy.Select("Clipped ordinary label", null,
+        actionRow: false, truncated: true),
+    "Clipped ordinary label uses the full label");
+Equal("Clipped action label\n\nAction description",
+    DeveloperTooltipPolicy.Select("Clipped action label", "Action description",
+        actionRow: true, truncated: true),
+    "Clipped action combines the full label and description");
+Equal("Action description",
+    DeveloperTooltipPolicy.Select("Visible action label", "Action description",
+        actionRow: true, truncated: false),
+    "Visible action does not repeat its label");
+
+Equal("True",
+    DeveloperSearchPolicy.Matches("襲撃", "襲撃を実行", "Execute raid",
+        "指定した条件で襲撃を発生させます。").ToString(),
+    "Developer search matches translated tooltip description");
+Equal("True",
+    DeveloperSearchPolicy.Matches("RAID", "襲撃を実行", "Execute raid",
+        "指定した条件で襲撃を発生させます。").ToString(),
+    "Developer search matches original English label case-insensitively");
+Equal("False",
+    DeveloperSearchPolicy.Matches("weather", "襲撃を実行", "Execute raid",
+        "指定した条件で襲撃を発生させます。").ToString(),
+    "Developer search rejects unrelated text");
+
+var sourceCache = new DeveloperTooltipSourceCache();
+var firstIcon = new object();
+var secondIcon = new object();
+int sourceResolutionCount = 0;
+int keyResolutionCount = 0;
+System.Reflection.MethodInfo ResolveSource()
+{
+    sourceResolutionCount++;
+    return typeof(DeveloperKeyFixture).GetMethod(nameof(DeveloperKeyFixture.Output));
+}
+string ResolveKey(string tooltip, System.Reflection.MethodInfo source)
+{
+    keyResolutionCount++;
+    return tooltip + ":" + source.Name;
+}
+sourceCache.Resolve(0, "Shared tooltip", firstIcon, null, null,
+    ResolveSource, ResolveKey, out bool firstAdded);
+sourceCache.Resolve(0, "Shared tooltip", firstIcon, null, null,
+    ResolveSource, ResolveKey, out bool secondAdded);
+Equal("1", sourceResolutionCount.ToString(CultureInfo.InvariantCulture),
+    "Developer tooltip source is resolved once per toolbar identity");
+Equal("1", keyResolutionCount.ToString(CultureInfo.InvariantCulture),
+    "Developer tooltip key is resolved once per toolbar identity");
+Equal("True:False", firstAdded + ":" + secondAdded,
+    "Developer tooltip observation is registered once per toolbar identity");
+sourceCache.Resolve(1, "Shared tooltip", firstIcon, null, null,
+    ResolveSource, ResolveKey, out _);
+sourceCache.Resolve(0, "Shared tooltip", secondIcon, null, null,
+    ResolveSource, ResolveKey, out _);
+Equal("3", sourceResolutionCount.ToString(CultureInfo.InvariantCulture),
+    "Developer tooltip source keeps slots and icons separate");
+sourceCache.Resolve(2, "Known tooltip", firstIcon,
+    typeof(DeveloperKeyFixture).GetMethod(nameof(DeveloperKeyFixture.Output)), "KnownKey",
+    ResolveSource, ResolveKey, out _);
+Equal("3:3", sourceResolutionCount + ":" + keyResolutionCount,
+    "Known developer tooltips bypass source and key resolution");
+
+var hotPathCache = new DeveloperTooltipSourceCache();
+Func<System.Reflection.MethodInfo> hotPathSourceResolver = ResolveSource;
+Func<string, System.Reflection.MethodInfo, string> hotPathKeyResolver = ResolveKey;
+hotPathCache.Resolve(0, "Repeated tooltip", firstIcon, null, null,
+    hotPathSourceResolver, hotPathKeyResolver, out _);
+var stopwatch = new System.Diagnostics.Stopwatch();
+long allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
+stopwatch.Start();
+for (int i = 0; i < 60000; i++)
+{
+    hotPathCache.Resolve(0, "Repeated tooltip", firstIcon, null, null,
+        hotPathSourceResolver, hotPathKeyResolver, out _);
+}
+stopwatch.Stop();
+long allocatedBytes = GC.GetAllocatedBytesForCurrentThread() - allocatedBefore;
+Console.WriteLine($"Developer tooltip cache hits: 60000 calls, {allocatedBytes} bytes, "
+    + $"{stopwatch.Elapsed.TotalMilliseconds:F3} ms.");
+
+Console.WriteLine("Namae tests passed.");
+
+public static class DeveloperKeyFixture
+{
+    public static bool enabled;
+    public static void Output() { }
+}

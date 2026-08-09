@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Diagnostics;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using HarmonyLib;
@@ -208,10 +209,10 @@ namespace Namae
             list.CheckboxLabeled("Namae_DevLabelsEnable".Translate(),
                 ref s.translateDevModeLabels,
                 "Namae_DevLabelsEnableDesc".Translate());
-            list.Label("Namae_DevLabelsMissing".Translate(MissingDevActions.Count));
-            if (list.ButtonText("Namae_ExportDevActions".Translate()))
+            list.Label("Namae_DevTranslationsMissing".Translate(DeveloperTranslationReport.UntranslatedCount));
+            if (list.ButtonText("Namae_ExportDevTranslations".Translate()))
             {
-                lastExportPath = MissingDevActions.Export();
+                lastExportPath = DeveloperTranslationReport.Export();
             }
             }
 
@@ -287,6 +288,13 @@ namespace Namae
     {
         static void Postfix(Rect rect, string label)
         {
+            if (Find.WindowStack.WindowOfType<Dialog_DevPalette>() != null
+                || Find.WindowStack.WindowOfType<Dialog_Debug>() != null)
+            {
+                bool actionRow = Text.Font == GameFont.Tiny;
+                Patch_DevActionTooltip.Register(rect, label, rect.width, actionRow);
+                return;
+            }
             if (!ShouldAddDevTooltip(rect, label, rect.width)) return;
             TooltipHandler.TipRegion(rect, label);
         }
@@ -299,21 +307,150 @@ namespace Namae
         }
     }
 
+    [HarmonyPatch(typeof(WidgetRow), nameof(WidgetRow.ButtonIcon))]
+    internal static class Patch_WidgetRow_ButtonIconTooltip
+    {
+        static void Prefix(Texture2D tex, ref string tooltip)
+        {
+            if (DevWindowTooltips.InDebugToolbar)
+            {
+                tooltip = DevWindowTooltips.ObserveAndTranslate(tooltip, tex);
+                return;
+            }
+            tooltip = DevWindowTooltips.Translate(tooltip, null);
+        }
+    }
+
+    [HarmonyPatch(typeof(WidgetRow), nameof(WidgetRow.ToggleableIcon))]
+    internal static class Patch_WidgetRow_ToggleableIconTooltip
+    {
+        static void Prefix(Texture2D tex, ref string tooltip)
+        {
+            if (DevWindowTooltips.InDebugToolbar)
+            {
+                tooltip = DevWindowTooltips.ObserveAndTranslate(tooltip, tex);
+                return;
+            }
+            tooltip = DevWindowTooltips.Translate(tooltip, null);
+        }
+    }
+
+    [HarmonyPatch(typeof(DebugWindowsOpener), "DrawButtons")]
+    internal static class Patch_DebugWindowsOpener_DrawButtons
+    {
+        static void Prefix()
+        {
+            DevWindowTooltips.EnterDebugToolbar();
+        }
+
+        static void Postfix()
+        {
+            DevWindowTooltips.ExitDebugToolbar();
+        }
+    }
+
+    internal static class DevWindowTooltips
+    {
+        private static int debugToolbarDepth;
+        private static int debugToolbarSlot;
+        private static readonly DeveloperTooltipSourceCache SourceCache =
+            new DeveloperTooltipSourceCache();
+        private static readonly Func<MethodInfo> ResolveSourceMethod = SourceMethodForCaller;
+        private static readonly Func<string, MethodInfo, string> ResolveTranslationKey =
+            TranslationKeyFor;
+        private static readonly MethodInfo CoreSourceMethod = typeof(DebugWindowsOpener).GetMethod(
+            "DrawButtons", BindingFlags.Instance | BindingFlags.Static
+                | BindingFlags.Public | BindingFlags.NonPublic);
+        private static readonly Dictionary<string, string> Keys =
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["Open the debug menu"] = "Namae_DevWindow_OpenDebugMenu",
+                ["Open the debug menu."] = "Namae_DevWindow_OpenDebugMenu",
+                ["Open the debug log."] = "Namae_DevWindow_OpenDebugLog",
+                ["Open tweakvalues menu.\n\nThis lets you change internal values."] = "Namae_DevWindow_OpenTweakValues",
+                ["Open debug actions menu.\n\nThis lets you spawn items and force various events."] = "Namae_DevWindow_OpenDebugActions",
+                ["Open the view settings.\n\nThis lets you see special debug visuals."] = "Namae_DevWindow_OpenViewSettings",
+                ["Open debug logging menu."] = "Namae_DevWindow_OpenDebugLogging",
+                ["Open the inspector.\n\nThis lets you inspect what's happening in the game, down to individual variables."] = "Namae_DevWindow_OpenInspector",
+                ["Toggle the dev palette.\n\nAllows you to setup a palette of debug actions for ease of use."] = "Namae_DevWindow_TogglePalette",
+                ["Toggle god mode.\n\nWhen god mode is on, you can build stuff instantly, for free, and sell things that aren't yours."] = "Namae_DevWindow_ToggleGodMode"
+            };
+
+        internal static bool InDebugToolbar => debugToolbarDepth > 0;
+
+        internal static string ObserveAndTranslate(string tooltip, object icon)
+        {
+            int slot = debugToolbarSlot++;
+            Keys.TryGetValue(tooltip ?? string.Empty, out string knownKey);
+            DeveloperTooltipSourceCache.Resolution resolution = SourceCache.Resolve(
+                slot, tooltip, icon, CoreSourceMethod, knownKey,
+                ResolveSourceMethod, ResolveTranslationKey, out bool added);
+            if (added)
+            {
+                MissingDevTooltips.Observe(tooltip, resolution.TranslationKey,
+                    resolution.SourceMethod);
+            }
+            return Translate(tooltip, resolution.TranslationKey);
+        }
+
+        internal static MethodInfo SourceMethodForCaller()
+        {
+            MethodInfo coreFallback = null;
+            var trace = new StackTrace();
+            foreach (StackFrame frame in trace.GetFrames() ?? Array.Empty<StackFrame>())
+            {
+                MethodInfo method = frame.GetMethod() as MethodInfo;
+                Assembly assembly = method?.DeclaringType?.Assembly;
+                if (assembly == null || assembly == typeof(DevWindowTooltips).Assembly) continue;
+                if (assembly.GetName().Name == "0Harmony") continue;
+                string packageId = DeveloperTranslationReport.PackageIdFor(assembly);
+                if (packageId == "unknown") continue;
+                if (assembly.GetName().Name != "Assembly-CSharp")
+                {
+                    return method;
+                }
+                if (method.DeclaringType == typeof(DebugWindowsOpener)) coreFallback = method;
+            }
+            return coreFallback;
+        }
+
+        internal static void EnterDebugToolbar()
+        {
+            if (debugToolbarDepth == 0) debugToolbarSlot = 0;
+            debugToolbarDepth++;
+        }
+
+        internal static void ExitDebugToolbar()
+        {
+            if (debugToolbarDepth > 0) debugToolbarDepth--;
+        }
+
+        internal static string TranslationKeyFor(string tooltip, MethodInfo sourceMethod)
+        {
+            if (string.IsNullOrEmpty(tooltip)) return null;
+            if (Keys.TryGetValue(tooltip, out string key)) return key;
+            string packageId = DeveloperTranslationReport.PackageIdFor(
+                sourceMethod?.DeclaringType?.Assembly);
+            return StableTranslationKey.ForDeveloperTooltip(packageId, tooltip);
+        }
+
+        internal static string Translate(string tooltip, string key)
+        {
+            if (string.IsNullOrEmpty(tooltip) || NamaeMod.Settings == null
+                || !NamaeMod.Settings.translateDevModeLabels) return tooltip;
+            if (key == null && Keys.TryGetValue(tooltip, out string knownKey)) key = knownKey;
+            return key != null && key.CanTranslate()
+                ? key.TranslateSimple()
+                : tooltip;
+        }
+    }
+
     [HarmonyPatch(typeof(DevGUI), nameof(DevGUI.CheckboxPinnable))]
     internal static class Patch_DevGUI_CheckboxPinnable
     {
         static void Postfix(Rect rect, string label)
         {
-            Patch_DevActionTooltip.Register(rect, label, rect.width - 15f);
-        }
-    }
-
-    [HarmonyPatch(typeof(DevGUI), nameof(DevGUI.ButtonDebugPinnable))]
-    internal static class Patch_DevGUI_ButtonDebugPinnable
-    {
-        static void Postfix(Rect rect, string label)
-        {
-            Patch_DevActionTooltip.Register(rect, label, rect.width);
+            Patch_DevActionTooltip.Register(rect, label, rect.width - 15f, true);
         }
     }
 
@@ -333,21 +470,34 @@ namespace Namae
     {
         static void Postfix(DebugActionNode __result)
         {
-            if (NamaeMod.Settings == null || !NamaeMod.Settings.translateDevModeLabels
-                || __result == null) return;
+            if (__result == null) return;
+            bool translate = NamaeMod.Settings != null && NamaeMod.Settings.translateDevModeLabels;
+            DeveloperTranslationReport.Observe("tab", "Settings", "Namae_DevTab_Settings",
+                typeof(DebugTabMenu_Settings).Assembly, typeof(DebugTabMenu_Settings).FullName,
+                nameof(DebugTabMenu_Settings.InitActions), null);
 
             if (__result.children == null) return;
             foreach (DebugActionNode child in __result.children)
             {
                 FieldInfo field = child?.settingsField;
                 if (field == null) continue;
-                string key = "Namae_DevSetting_" + field.DeclaringType.Name + "_" + field.Name;
+                string specificKey = StableTranslationKey.ForDeveloperSetting(field);
+                string legacyKey = "Namae_DevSetting_" + field.DeclaringType.Name + "_" + field.Name;
+                string key = specificKey.CanTranslate() || !legacyKey.CanTranslate()
+                    ? specificKey
+                    : legacyKey;
                 string original = child.label;
-                string translated = key.CanTranslate() ? key.TranslateSimple() : original;
+                DeveloperTranslationReport.Observe("setting", original, key,
+                    field.DeclaringType?.Assembly, field.DeclaringType?.FullName,
+                    field.Name, child.category);
+                string translated = translate && key.CanTranslate() ? key.TranslateSimple() : original;
                 DevMenuDescriptions.Register(original, translated, key);
 
                 string categoryKey = "Namae_DevCategory_" + child.category;
-                if (categoryKey.CanTranslate()) child.category = categoryKey.TranslateSimple();
+                DeveloperTranslationReport.Observe("category", child.category, categoryKey,
+                    field.DeclaringType?.Assembly, field.DeclaringType?.FullName,
+                    field.Name, child.category);
+                if (translate && categoryKey.CanTranslate()) child.category = categoryKey.TranslateSimple();
             }
         }
     }
@@ -357,14 +507,8 @@ namespace Namae
     {
         static void Prefix(MethodInfo method, DebugOutputAttribute attribute)
         {
-            if (method == null || attribute == null
-                || NamaeMod.Settings == null || !NamaeMod.Settings.translateDevModeLabels) return;
-            string original = string.IsNullOrEmpty(attribute.name)
-                ? GenText.SplitCamelCase(method.Name)
-                : attribute.name;
-            string key = "Namae_DevOutput_" + method.Name;
-            string translated = key.CanTranslate() ? key.TranslateSimple() : original;
-            DevMenuDescriptions.Register(original, translated, key);
+            if (method == null || attribute == null) return;
+            MissingDevActions.ObserveOutput(method, attribute);
         }
     }
 
@@ -373,15 +517,20 @@ namespace Namae
     {
         static void Postfix(DebugActionNode __result)
         {
-            if (NamaeMod.Settings == null || !NamaeMod.Settings.translateDevModeLabels
-                || __result == null) return;
+            if (__result == null) return;
+            bool translate = NamaeMod.Settings != null && NamaeMod.Settings.translateDevModeLabels;
+            DeveloperTranslationReport.Observe("tab", "Outputs", "Namae_DevTab_Outputs",
+                typeof(DebugTabMenu_Output).Assembly, typeof(DebugTabMenu_Output).FullName,
+                nameof(DebugTabMenu_Output.InitActions), null);
 
             if (__result.children == null) return;
             foreach (DebugActionNode child in __result.children)
             {
                 if (child == null || string.IsNullOrEmpty(child.category)) continue;
                 string categoryKey = "Namae_DevCategory_" + child.category.Replace(" ", "");
-                if (categoryKey.CanTranslate()) child.category = categoryKey.TranslateSimple();
+                DeveloperTranslationReport.Observe("category", child.category, categoryKey,
+                    MissingDevActions.SourceMembersFor(child), child.category);
+                if (translate && categoryKey.CanTranslate()) child.category = categoryKey.TranslateSimple();
             }
         }
     }
@@ -403,23 +552,77 @@ namespace Namae
         {
             if (__instance == null) return;
             string translated = MissingDevActions.TranslationFor(__instance);
-            if (__instance.sourceAttribute == null && __instance.labelGetter != null)
+            if (__instance.sourceAttribute == null)
             {
                 translated = MissingDevActions.ObserveDynamic(__instance) ?? translated;
             }
-            if (NamaeMod.Settings == null || !NamaeMod.Settings.translateDevModeLabels) return;
-            if (string.IsNullOrEmpty(translated) || string.IsNullOrEmpty(__result)) return;
+            if (NamaeMod.Settings != null && NamaeMod.Settings.translateDevModeLabels
+                && !string.IsNullOrEmpty(translated) && !string.IsNullOrEmpty(__result))
+            {
+                string original = __instance.label;
+                if (__instance.labelGetter != null && !string.IsNullOrEmpty(original)
+                    && __result.StartsWith(original, StringComparison.Ordinal))
+                {
+                    __result = translated + __result.Substring(original.Length);
+                }
+                else
+                {
+                    __result = translated;
+                }
+            }
 
-            string original = __instance.label;
-            if (__instance.labelGetter != null && !string.IsNullOrEmpty(original)
-                && __result.StartsWith(original, StringComparison.Ordinal))
-            {
-                __result = translated + __result.Substring(original.Length);
-            }
-            else
-            {
-                __result = translated;
-            }
+            DeveloperSearchContext.Set(__instance, __result);
+        }
+    }
+
+    [HarmonyPatch(typeof(Dialog_Debug), nameof(Dialog_Debug.FilterAllows))]
+    internal static class Patch_Dialog_Debug_FilterAllows
+    {
+        static void Postfix(Dialog_Debug __instance, string label, ref bool __result)
+        {
+            if (__result || __instance == null || string.IsNullOrEmpty(__instance.Filter)) return;
+            __result = DeveloperSearchContext.Matches(label, __instance.Filter);
+        }
+    }
+
+    [HarmonyPatch(typeof(Dialog_Debug), nameof(Dialog_Debug.DoLabel))]
+    internal static class Patch_Dialog_Debug_DoLabel
+    {
+        static void Prefix(ref string label)
+        {
+            if (NamaeMod.Settings == null || !NamaeMod.Settings.translateDevModeLabels
+                || string.IsNullOrEmpty(label)) return;
+
+            string key = StableTranslationKey.ForDeveloperCategory(label);
+            if (key != null && key.CanTranslate()) label = key.TranslateSimple();
+        }
+    }
+
+    internal static class DeveloperSearchContext
+    {
+        [ThreadStatic]
+        private static DebugActionNode currentNode;
+
+        [ThreadStatic]
+        private static string currentLabel;
+
+        internal static void Set(DebugActionNode node, string displayedLabel)
+        {
+            currentNode = node;
+            currentLabel = displayedLabel;
+        }
+
+        internal static bool Matches(string displayedLabel, string filter)
+        {
+            DebugActionNode node = currentNode;
+            if (node == null || !string.Equals(displayedLabel, currentLabel, StringComparison.Ordinal))
+                return false;
+
+            string actionDescription = MissingDevActions.DescriptionFor(node);
+            string menuDescription = DevMenuDescriptions.ForLabel(node.label)
+                ?? DevMenuDescriptions.ForLabel(displayedLabel);
+            return DeveloperSearchPolicy.Matches(filter, displayedLabel, node.label,
+                actionDescription, menuDescription);
         }
     }
 
@@ -465,35 +668,29 @@ namespace Namae
     {
         private static readonly Dictionary<string, string> TooltipCache =
             new Dictionary<string, string>(StringComparer.Ordinal);
-        private static readonly HashSet<string> NoTooltip =
-            new HashSet<string>(StringComparer.Ordinal);
 
-        internal static bool Register(Rect rect, string label, float availableWidth)
+        internal static bool Register(Rect rect, string label, float availableWidth,
+            bool actionRow = false)
         {
             if (NamaeMod.Settings == null || !NamaeMod.Settings.devModeTooltips
                 || string.IsNullOrEmpty(label)) return false;
 
-            if (TooltipCache.TryGetValue(label, out string cached))
+            string normalized = label.Trim();
+            string description = MissingDevActions.DescriptionForLabel(normalized)
+                ?? DevMenuDescriptions.ForLabel(normalized);
+            bool truncated = availableWidth > 0f
+                && Text.CurFontStyle.CalcSize(new GUIContent(label)).x > availableWidth;
+            string cacheKey = normalized + "\n" + actionRow + "\n" + truncated;
+            if (TooltipCache.TryGetValue(cacheKey, out string cached))
             {
                 TooltipHandler.TipRegion(rect, cached);
                 return true;
             }
-            if (NoTooltip.Contains(label)) return false;
 
-            string description = MissingDevActions.DescriptionForLabel(label)
-                ?? DevMenuDescriptions.ForLabel(label);
-            bool truncated = availableWidth > 0f
-                && Text.CurFontStyle.CalcSize(new GUIContent(label)).x > availableWidth;
-            if (string.IsNullOrEmpty(description) && !truncated)
-            {
-                NoTooltip.Add(label);
-                return false;
-            }
-
-            string tooltip = string.IsNullOrEmpty(description)
-                ? label
-                : description;
-            TooltipCache[label] = tooltip;
+            string tooltip = DeveloperTooltipPolicy.Select(normalized, description,
+                actionRow, truncated);
+            if (tooltip == null) return false;
+            TooltipCache[cacheKey] = tooltip;
             TooltipHandler.TipRegion(rect, tooltip);
             return true;
         }

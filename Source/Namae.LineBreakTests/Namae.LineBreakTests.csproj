@@ -6,5 +6,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\Namae\NaturalLineBreaker.cs" Link="NaturalLineBreaker.cs" />
+    <Compile Include="..\Namae\StableTranslationKey.cs" Link="StableTranslationKey.cs" />
+    <Compile Include="..\Namae\DeveloperTooltipPolicy.cs" Link="DeveloperTooltipPolicy.cs" />
+    <Compile Include="..\Namae\DeveloperSearchPolicy.cs" Link="DeveloperSearchPolicy.cs" />
+    <Compile Include="..\Namae\DeveloperTooltipSourceCache.cs" Link="DeveloperTooltipSourceCache.cs" />
   </ItemGroup>
 </Project>

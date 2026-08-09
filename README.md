@@ -87,8 +87,16 @@ The report buttons are in the mod settings. Files are written to
 | New animal names | `NewAnimalNames.csv` | Animal names absent from the loaded animal-name pack |
 | Untranslated animal names | `UntranslatedAnimalNames.csv` | Animal-name rows whose `t` value is empty |
 | Nickname classification | `NickAudit.csv` | The gender category RimWorld uses for each nickname |
+| Developer UI translations | `DeveloperTranslations.csv` | Actions, outputs, settings, dynamic nodes, submenus, categories, tabs, and toolbar tooltips observed during the session |
 
-Each CSV row includes the name category, spelling, script classification, source package ID, mod name, vanilla/mod origin, and report status. Non-Latin names are retained and marked as `NonLatin` or `Mixed`. The `sourceKind` column distinguishes the base name bank, rule packs, pawn biographies, name files, and pawn-kind candidates. Source attribution is based on the active mods' name and solid-biography files; entries that cannot be traced are marked `unknown`. If multiple mods provide the same name, the report contains one row for each source.
+Name-report CSV rows include the name category, spelling, script classification, source package ID, mod name, vanilla/mod origin, and report status. Non-Latin names are retained and marked as `NonLatin` or `Mixed`. The `sourceKind` column distinguishes the base name bank, rule packs, pawn biographies, name files, and pawn-kind candidates. Source attribution is based on the active mods' name and solid-biography files; entries that cannot be traced are marked `unknown`. If multiple mods provide the same name, the report contains one row for each source. `DeveloperTranslations.csv` uses its `kind` column to distinguish developer actions, outputs, settings, dynamic nodes, submenus, categories, tabs, and toolbar tooltips while keeping one translation-pack workflow.
+
+Developer-menu translation packs can place keys from `DeveloperTranslations.csv`
+in their normal `Languages/<Language>/Keyed/*.xml` files. Namaé
+uses those translations at runtime; the base mod does not need to contain the
+translation for another mod's developer action or toolbar tooltip. Generated
+toolbar-tooltip keys contain a reversible encoding of the source package ID and
+a 64-bit hash of the original text, so different mods use separate key namespaces.
 
 A name row has one of these forms:
 

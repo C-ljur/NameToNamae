@@ -274,6 +274,21 @@ namespace Namae
             return SourcesByName.TryGetValue(name, out List<Source> any) ? any : new[] { Unknown };
         }
 
+        internal static bool IsRulePackPart(string category, string name)
+        {
+            string sourceCategory = category;
+            if (!Sources.ContainsKey(Key(sourceCategory, name))
+                && (category == "FirstMale" || category == "FirstFemale"))
+                sourceCategory = "FirstUnisex";
+            if (!Sources.TryGetValue(Key(sourceCategory, name), out List<Source> sources)
+                || sources.Count == 0) return false;
+
+            foreach (Source source in sources)
+                if (!string.Equals(source.SourceKind, "rule-pack-part", StringComparison.Ordinal))
+                    return false;
+            return true;
+        }
+
         internal static IEnumerable<KeyValuePair<string, HashSet<string>>> Candidates => FileCandidates;
 
         // Accented Latin is still Latin. Only report Mixed when two script families meet, so that
