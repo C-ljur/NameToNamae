@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using HarmonyLib;
 using LudeonTK;
@@ -25,6 +26,7 @@ namespace Namae
         public string animalMale;
         public string animalFemale;
         public string animalUnisex;
+        public List<string> skipPatterns;   // .NET regex; names matching these stay out of the reports
     }
 
     public class NamaeSettings : ModSettings
@@ -334,7 +336,6 @@ namespace Namae
             if (NamaeMod.Settings == null || !NamaeMod.Settings.translateDevModeLabels
                 || __result == null) return;
 
-            __result.label = "Namae_DevTab_Settings".TranslateSimple();
             if (__result.children == null) return;
             foreach (DebugActionNode child in __result.children)
             {
@@ -342,8 +343,8 @@ namespace Namae
                 if (field == null) continue;
                 string key = "Namae_DevSetting_" + field.DeclaringType.Name + "_" + field.Name;
                 string original = child.label;
-                if (key.CanTranslate()) child.label = key.TranslateSimple();
-                DevMenuDescriptions.Register(original, child.label, key);
+                string translated = key.CanTranslate() ? key.TranslateSimple() : original;
+                DevMenuDescriptions.Register(original, translated, key);
 
                 string categoryKey = "Namae_DevCategory_" + child.category;
                 if (categoryKey.CanTranslate()) child.category = categoryKey.TranslateSimple();
@@ -375,7 +376,6 @@ namespace Namae
             if (NamaeMod.Settings == null || !NamaeMod.Settings.translateDevModeLabels
                 || __result == null) return;
 
-            __result.label = "Namae_DevTab_Outputs".TranslateSimple();
             if (__result.children == null) return;
             foreach (DebugActionNode child in __result.children)
             {
@@ -392,9 +392,7 @@ namespace Namae
         static void Postfix(DebugActionNode child)
         {
             if (child == null || child.sourceAttribute != null) return;
-            string translated = MissingDevActions.ObserveDynamic(child);
-            if (NamaeMod.Settings == null || !NamaeMod.Settings.translateDevModeLabels) return;
-            if (!string.IsNullOrEmpty(translated) && child.labelGetter == null) child.label = translated;
+            MissingDevActions.ObserveDynamic(child);
         }
     }
 
@@ -422,6 +420,44 @@ namespace Namae
             {
                 __result = translated;
             }
+        }
+    }
+
+    [HarmonyPatch(typeof(Dialog_DevPalette), "SetInitialSizeAndPosition")]
+    internal static class Patch_Dialog_DevPalette_SetInitialSizeAndPosition
+    {
+        private const float SettingsLabelPadding = 32f;
+        private static readonly HashSet<Dialog_DevPalette> PaddedInstances =
+            new HashSet<Dialog_DevPalette>();
+
+        static void Prefix(Dialog_DevPalette __instance)
+        {
+            if (!PaddedInstances.Remove(__instance)) return;
+
+            Rect rect = __instance.windowRect;
+            rect.width = Mathf.Max(0f, rect.width - SettingsLabelPadding);
+            __instance.windowRect = rect;
+        }
+
+        static void Postfix(Dialog_DevPalette __instance)
+        {
+            if (NamaeMod.Settings == null || !NamaeMod.Settings.translateDevModeLabels
+                || !HasPinnedSettings()) return;
+
+            Rect rect = __instance.windowRect;
+            rect.width += SettingsLabelPadding;
+            __instance.windowRect = rect;
+            PaddedInstances.Add(__instance);
+        }
+
+        private static bool HasPinnedSettings()
+        {
+            foreach (string path in Prefs.DebugActionsPalette)
+            {
+                DebugActionNode node = Dialog_Debug.GetNode(path);
+                if (node?.settingsField != null) return true;
+            }
+            return false;
         }
     }
 
@@ -529,6 +565,37 @@ namespace Namae
         public static readonly HashSet<string> NickUnisexValues = new HashSet<string>(StringComparer.Ordinal);
         public static readonly HashSet<string> HumanTranslationValues = new HashSet<string>(StringComparer.Ordinal);
 
+        // Declared by the language pack, never by this mod: whether a name needs a
+        // translation depends on the target script, not on the name itself.
+        public static readonly List<SkipRule> SkipRules = new List<SkipRule>();
+        public static readonly HashSet<string> SkipNames = new HashSet<string>(StringComparer.Ordinal);
+
+        public sealed class SkipRule
+        {
+            public string Pattern;
+            public string DefName;
+            public Regex Regex;
+            public int Matches;
+        }
+
+        public static bool IsSkipped(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return false;
+            if (SkipNames.Contains(name)) return true;
+            foreach (SkipRule rule in SkipRules)
+            {
+                try
+                {
+                    if (rule.Regex.IsMatch(name)) { rule.Matches++; return true; }
+                }
+                catch (RegexMatchTimeoutException)
+                {
+                    Log.Warning($"[Namae] skip pattern '{rule.Pattern}' ({rule.DefName}) timed out on '{name}'.");
+                }
+            }
+            return false;
+        }
+
         public static void LoadFromDefs()
         {
             Clear();
@@ -553,6 +620,7 @@ namespace Namae
                     MergeFile(root, def.animalMale, AnimalMale, AnimalMaleRows);
                     MergeFile(root, def.animalFemale, AnimalFemale, AnimalFemaleRows);
                     MergeFile(root, def.animalUnisex, AnimalUnisex, AnimalUnisexRows);
+                    AddSkipPatterns(def);
                     packs++;
                 }
 
@@ -574,6 +642,10 @@ namespace Namae
                     + $"FM={FirstMale.Count} FF={FirstFemale.Count} Last={Last.Count} "
                     + $"NM={NickMale.Count} NF={NickFemale.Count} NU={NickUnisex.Count}");
                 Log.Message($"[Namae] animal names M={AnimalMale.Count} F={AnimalFemale.Count} U={AnimalUnisex.Count}");
+                if (SkipRules.Count > 0 || SkipNames.Count > 0)
+                {
+                    Log.Message($"[Namae] skip declarations: {SkipRules.Count} pattern(s), {SkipNames.Count} item(s)");
+                }
             }
             catch (Exception e)
             {
@@ -593,6 +665,27 @@ namespace Namae
             FirstMaleValues.Clear(); FirstFemaleValues.Clear(); LastValues.Clear();
             NickMaleValues.Clear(); NickFemaleValues.Clear(); NickUnisexValues.Clear();
             HumanTranslationValues.Clear();
+            SkipRules.Clear(); SkipNames.Clear();
+        }
+
+        // One bad pattern disables itself, not the whole pack.
+        private static void AddSkipPatterns(NamaeNameSetDef def)
+        {
+            if (def.skipPatterns == null) return;
+            foreach (string pattern in def.skipPatterns)
+            {
+                if (string.IsNullOrEmpty(pattern)) continue;
+                try
+                {
+                    var regex = new Regex(pattern, RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(100));
+                    SkipRules.Add(new SkipRule { Pattern = pattern, DefName = def.defName, Regex = regex });
+                }
+                catch (ArgumentException e)
+                {
+                    Log.Error($"[Namae] skip pattern '{pattern}' in {def.defName} is not a valid regex "
+                        + $"and was ignored: {e.Message}");
+                }
+            }
         }
 
         private static void CopyValues(Dictionary<string, string> source, HashSet<string> target)
@@ -630,6 +723,7 @@ namespace Namae
                     if (string.IsNullOrEmpty(en)) continue;
                     rows.Add(en);
                     if (!string.IsNullOrEmpty(t)) target[en] = t;
+                    if ((string)e.Attribute("skip") == "true") SkipNames.Add(en);
                 }
             }
             catch (Exception ex)

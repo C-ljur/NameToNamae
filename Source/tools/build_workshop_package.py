@@ -27,7 +27,7 @@ GITHUB_FILES = (
     "LoadFolders.xml",
     "LICENSE",
     "LICENSE-CONTENT",
-    "NameReadings.tsv",
+    "NameReadings.csv",
     "README.md",
     "WorkshopDescription.txt",
 )

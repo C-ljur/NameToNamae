@@ -32,6 +32,24 @@ namespace Namae
         public static readonly HashSet<string> NewAnimalMale = new HashSet<string>(StringComparer.Ordinal);
         public static readonly HashSet<string> NewAnimalFemale = new HashSet<string>(StringComparer.Ordinal);
         public static readonly HashSet<string> NewAnimalUnisex = new HashSet<string>(StringComparer.Ordinal);
+        public static readonly HashSet<string> SkippedFirstMale = new HashSet<string>(StringComparer.Ordinal);
+        public static readonly HashSet<string> SkippedFirstFemale = new HashSet<string>(StringComparer.Ordinal);
+        public static readonly HashSet<string> SkippedLast = new HashSet<string>(StringComparer.Ordinal);
+        public static readonly HashSet<string> SkippedNickMale = new HashSet<string>(StringComparer.Ordinal);
+        public static readonly HashSet<string> SkippedNickFemale = new HashSet<string>(StringComparer.Ordinal);
+        public static readonly HashSet<string> SkippedNickUnisex = new HashSet<string>(StringComparer.Ordinal);
+
+        public static HashSet<string> SkippedNames()
+        {
+            var all = new HashSet<string>(StringComparer.Ordinal);
+            all.UnionWith(SkippedFirstMale); all.UnionWith(SkippedFirstFemale); all.UnionWith(SkippedLast);
+            all.UnionWith(SkippedNickMale); all.UnionWith(SkippedNickFemale); all.UnionWith(SkippedNickUnisex);
+            return all;
+        }
+
+        public static int SkippedTotal =>
+            SkippedFirstMale.Count + SkippedFirstFemale.Count + SkippedLast.Count
+            + SkippedNickMale.Count + SkippedNickFemale.Count + SkippedNickUnisex.Count;
 
         public static int Total =>
             FirstMale.Count + FirstFemale.Count + Last.Count + NickMale.Count + NickFemale.Count + NickUnisex.Count;
@@ -86,6 +104,16 @@ namespace Namae
                 ScanAnimalBanks();
                 ScanNameFileCandidates();
 
+                // A skip pattern can hide how much is still untranslated, so always show what it hid.
+                if (SkippedTotal > 0)
+                {
+                    Log.Message($"[Namae] skipped {SkippedNames().Count} name(s) / {SkippedTotal} slot(s) "
+                        + $"by {NameDictionaries.SkipRules.Count} pattern(s) and "
+                        + $"{NameDictionaries.SkipNames.Count} item declaration(s).");
+                    foreach (NameDictionaries.SkipRule rule in NameDictionaries.SkipRules)
+                        Log.Message($"[Namae]   pattern '{rule.Pattern}' ({rule.DefName}) matched {rule.Matches} slot(s)");
+                }
+
                 if (NewTotal > 0)
                 {
                     Log.Warning($"[Namae] {NewTotal} new name row(s) not present in XML "
@@ -133,6 +161,9 @@ namespace Namae
             NewFirstMale.Clear(); NewFirstFemale.Clear(); NewLast.Clear(); NewNickMale.Clear(); NewNickFemale.Clear(); NewNickUnisex.Clear();
             AnimalMale.Clear(); AnimalFemale.Clear(); AnimalUnisex.Clear();
             NewAnimalMale.Clear(); NewAnimalFemale.Clear(); NewAnimalUnisex.Clear();
+            SkippedFirstMale.Clear(); SkippedFirstFemale.Clear(); SkippedLast.Clear();
+            SkippedNickMale.Clear(); SkippedNickFemale.Clear(); SkippedNickUnisex.Clear();
+            foreach (NameDictionaries.SkipRule rule in NameDictionaries.SkipRules) rule.Matches = 0;
         }
 
         private static NickGender NickGenderOf(GenderPossibility g)
@@ -197,6 +228,11 @@ namespace Namae
         private static void NoteFirst(string v, bool female)
         {
             if (!HasAsciiLetter(v) || NameDictionaries.HumanTranslationValues.Contains(v)) return;
+            if (NameDictionaries.IsSkipped(v))
+            {
+                (female ? SkippedFirstFemale : SkippedFirstMale).Add(v);
+                return;
+            }
             if (female)
             {
                 if (NameDictionaries.FirstFemaleValues.Contains(v)) return;
@@ -217,6 +253,13 @@ namespace Namae
             if (g == NickGender.Male && NameDictionaries.NickMaleValues.Contains(v)) return;
             if (g == NickGender.Female && NameDictionaries.NickFemaleValues.Contains(v)) return;
             if (NickCoveredCommon(v)) return;
+            if (NameDictionaries.IsSkipped(v))
+            {
+                if (g == NickGender.Male) SkippedNickMale.Add(v);
+                else if (g == NickGender.Female) SkippedNickFemale.Add(v);
+                else SkippedNickUnisex.Add(v);
+                return;
+            }
             switch (g)
             {
                 case NickGender.Male:
@@ -246,6 +289,7 @@ namespace Namae
         private static void NoteLast(string v)
         {
             if (!HasAsciiLetter(v) || NameDictionaries.HumanTranslationValues.Contains(v)) return;
+            if (NameDictionaries.IsSkipped(v)) { SkippedLast.Add(v); return; }
             if (!NameDictionaries.LastRows.Contains(v)) NewLast.Add(v);
             else if (!NameDictionaries.Last.ContainsKey(v)) Last.Add(v);
         }
@@ -254,18 +298,20 @@ namespace Namae
         {
             var sb = new StringBuilder();
             AppendReportHeader(sb);
-            AppendRows(sb, "FirstMale", FirstMale, "untranslated");
-            AppendRows(sb, "FirstFemale", FirstFemale, "untranslated");
-            AppendRows(sb, "Last", Last, "untranslated");
-            AppendRows(sb, "NickMale", NickMale, "untranslated");
-            AppendRows(sb, "NickFemale", NickFemale, "untranslated");
-            AppendRows(sb, "NickUnisex", NickUnisex, "untranslated");
+            var folder = new RowFolder();
+            folder.Add("FirstMale", FirstMale, "untranslated");
+            folder.Add("FirstFemale", FirstFemale, "untranslated");
+            folder.Add("Last", Last, "untranslated");
+            folder.Add("NickMale", NickMale, "untranslated");
+            folder.Add("NickFemale", NickFemale, "untranslated");
+            folder.Add("NickUnisex", NickUnisex, "untranslated");
+            folder.Write(sb);
 
             string path = Path.Combine(OutputFolder(), "UntranslatedNames.csv");
             try
             {
                 File.WriteAllText(path, sb.ToString(), new UTF8Encoding(true));
-                Log.Message($"[Namae] exported {Total} untranslated names to {path}");
+                Log.Message($"[Namae] exported {Total} untranslated names as {folder.RowCount} folded rows to {path}");
             }
             catch (Exception e)
             {
@@ -278,18 +324,26 @@ namespace Namae
         {
             var sb = new StringBuilder();
             AppendReportHeader(sb);
-            AppendRows(sb, "FirstMale", NewFirstMale, "new");
-            AppendRows(sb, "FirstFemale", NewFirstFemale, "new");
-            AppendRows(sb, "Last", NewLast, "new");
-            AppendRows(sb, "NickMale", NewNickMale, "new");
-            AppendRows(sb, "NickFemale", NewNickFemale, "new");
-            AppendRows(sb, "NickUnisex", NewNickUnisex, "new");
+            var folder = new RowFolder();
+            folder.Add("FirstMale", NewFirstMale, "new");
+            folder.Add("FirstFemale", NewFirstFemale, "new");
+            folder.Add("Last", NewLast, "new");
+            folder.Add("NickMale", NewNickMale, "new");
+            folder.Add("NickFemale", NewNickFemale, "new");
+            folder.Add("NickUnisex", NewNickUnisex, "new");
+            folder.Add("FirstMale", SkippedFirstMale, "skipped-by-pack");
+            folder.Add("FirstFemale", SkippedFirstFemale, "skipped-by-pack");
+            folder.Add("Last", SkippedLast, "skipped-by-pack");
+            folder.Add("NickMale", SkippedNickMale, "skipped-by-pack");
+            folder.Add("NickFemale", SkippedNickFemale, "skipped-by-pack");
+            folder.Add("NickUnisex", SkippedNickUnisex, "skipped-by-pack");
+            folder.Write(sb);
 
             string path = Path.Combine(OutputFolder(), "NewNames.csv");
             try
             {
                 File.WriteAllText(path, sb.ToString(), new UTF8Encoding(true));
-                Log.Message($"[Namae] exported {NewTotal} new name rows to {path}");
+                Log.Message($"[Namae] exported {NewTotal} new names as {folder.RowCount} folded rows to {path}");
             }
             catch (Exception e)
             {
@@ -302,12 +356,12 @@ namespace Namae
         {
             var sb = new StringBuilder();
             AppendReportHeader(sb);
-            AppendRows(sb, "AnimalMale", untranslated ? AnimalMale : NewAnimalMale,
-                untranslated ? "untranslated" : "new");
-            AppendRows(sb, "AnimalFemale", untranslated ? AnimalFemale : NewAnimalFemale,
-                untranslated ? "untranslated" : "new");
-            AppendRows(sb, "AnimalUnisex", untranslated ? AnimalUnisex : NewAnimalUnisex,
-                untranslated ? "untranslated" : "new");
+            string status = untranslated ? "untranslated" : "new";
+            var folder = new RowFolder();
+            folder.Add("AnimalMale", untranslated ? AnimalMale : NewAnimalMale, status);
+            folder.Add("AnimalFemale", untranslated ? AnimalFemale : NewAnimalFemale, status);
+            folder.Add("AnimalUnisex", untranslated ? AnimalUnisex : NewAnimalUnisex, status);
+            folder.Write(sb);
             string file = untranslated ? "UntranslatedAnimalNames.csv" : "NewAnimalNames.csv";
             string path = Path.Combine(OutputFolder(), file);
             try
@@ -376,9 +430,11 @@ namespace Namae
 
             var sb = new StringBuilder();
             AppendReportHeader(sb);
-            AppendRows(sb, "NickMale", onlyMale, "audit");
-            AppendRows(sb, "NickFemale", onlyFemale, "audit");
-            AppendRows(sb, "NickUnisex", unisex, "audit");
+            var folder = new RowFolder();
+            folder.Add("NickMale", onlyMale, "audit");
+            folder.Add("NickFemale", onlyFemale, "audit");
+            folder.Add("NickUnisex", unisex, "audit");
+            folder.Write(sb);
 
             string path = Path.Combine(OutputFolder(), "NickAudit.csv");
             try
@@ -402,33 +458,101 @@ namespace Namae
             foreach (string s in list) sb.AppendLine(s);
         }
 
-        private static void AppendReportHeader(StringBuilder sb)
+        // Column order doubles as the display order inside the folded "categories" cell.
+        private static readonly string[] CategoryOrder =
         {
-            sb.AppendLine("category,name,script,form,packageId,modName,origin,sourceKind,expandedFrom,expandedCount,status");
+            "FirstMale", "FirstFemale", "Last",
+            "NickMale", "NickFemale", "NickUnisex",
+            "AnimalMale", "AnimalFemale", "AnimalUnisex"
+        };
+
+        private sealed class ReportRow
+        {
+            public string Name;
+            public NameSourceIndex.Source Source;
+            public string Status;
+            public readonly List<string> Categories = new List<string>();
         }
 
-        private static void AppendRows(StringBuilder sb, string category, HashSet<string> set, string status)
+        // Collects rows and folds one name shared by several slots into a single row.
+        private sealed class RowFolder
         {
-            var names = new List<string>(set);
-            names.Sort(StringComparer.OrdinalIgnoreCase);
-            foreach (string name in names)
+            private readonly Dictionary<string, ReportRow> rows = new Dictionary<string, ReportRow>(StringComparer.Ordinal);
+            private readonly List<ReportRow> order = new List<ReportRow>();
+
+            public int RowCount => order.Count;
+
+            public void Add(string category, HashSet<string> set, string status)
             {
-                IReadOnlyList<NameSourceIndex.Source> sources = NameSourceIndex.Find(category, name);
-                foreach (NameSourceIndex.Source source in sources)
+                foreach (string name in set)
                 {
-                    sb.Append(Csv(category)).Append(',')
-                        .Append(Csv(name)).Append(',')
-                        .Append(Csv(NameSourceIndex.ScriptOf(name))).Append(',')
-                        .Append(Csv(NameSourceIndex.FormOf(name))).Append(',')
-                        .Append(Csv(source.PackageId)).Append(',')
-                        .Append(Csv(source.ModName)).Append(',')
-                        .Append(Csv(source.Origin)).Append(',')
-                        .Append(Csv(source.SourceKind)).Append(',')
-                        .Append(Csv(source.ExpandedFrom)).Append(',')
-                        .Append(Csv(source.ExpandedCount.ToString(CultureInfo.InvariantCulture))).Append(',')
-                        .AppendLine(Csv(status));
+                    IReadOnlyList<NameSourceIndex.Source> sources = NameSourceIndex.Find(category, name);
+                    foreach (NameSourceIndex.Source source in sources)
+                    {
+                        string key = string.Join("", new[]
+                        {
+                            name, status,
+                            source.PackageId, source.ModName, source.Origin, source.SourceKind,
+                            source.ExpandedFrom,
+                            source.ExpandedCount.ToString(CultureInfo.InvariantCulture)
+                        });
+                        if (!rows.TryGetValue(key, out ReportRow row))
+                        {
+                            row = new ReportRow { Name = name, Source = source, Status = status };
+                            rows[key] = row;
+                            order.Add(row);
+                        }
+                        if (!row.Categories.Contains(category)) row.Categories.Add(category);
+                    }
                 }
             }
+
+            public void Write(StringBuilder sb)
+            {
+                foreach (ReportRow row in order)
+                    row.Categories.Sort(CompareCategory);
+                order.Sort(CompareRow);
+
+                foreach (ReportRow row in order)
+                {
+                    sb.Append(Csv(string.Join("|", row.Categories.ToArray()))).Append(',')
+                        .Append(Csv(row.Categories.Count.ToString(CultureInfo.InvariantCulture))).Append(',')
+                        .Append(Csv(row.Name)).Append(',')
+                        .Append(Csv(NameSourceIndex.ScriptOf(row.Name))).Append(',')
+                        .Append(Csv(NameSourceIndex.FormOf(row.Name))).Append(',')
+                        .Append(Csv(row.Source.PackageId)).Append(',')
+                        .Append(Csv(row.Source.ModName)).Append(',')
+                        .Append(Csv(row.Source.Origin)).Append(',')
+                        .Append(Csv(row.Source.SourceKind)).Append(',')
+                        .Append(Csv(row.Source.ExpandedFrom)).Append(',')
+                        .Append(Csv(row.Source.ExpandedCount.ToString(CultureInfo.InvariantCulture))).Append(',')
+                        .AppendLine(Csv(row.Status));
+                }
+            }
+
+            private static int CompareCategory(string a, string b)
+            {
+                int ia = Array.IndexOf(CategoryOrder, a);
+                int ib = Array.IndexOf(CategoryOrder, b);
+                if (ia < 0) ia = int.MaxValue;
+                if (ib < 0) ib = int.MaxValue;
+                if (ia != ib) return ia.CompareTo(ib);
+                return string.CompareOrdinal(a, b);
+            }
+
+            private static int CompareRow(ReportRow a, ReportRow b)
+            {
+                int c = CompareCategory(a.Categories[0], b.Categories[0]);
+                if (c != 0) return c;
+                c = string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase);
+                if (c != 0) return c;
+                return string.CompareOrdinal(a.Source.PackageId, b.Source.PackageId);
+            }
+        }
+
+        private static void AppendReportHeader(StringBuilder sb)
+        {
+            sb.AppendLine("categories,categoryCount,name,script,form,packageId,modName,origin,sourceKind,expandedFrom,expandedCount,status");
         }
 
         private static string Csv(string value)
@@ -580,6 +704,11 @@ namespace Namae
             if (node == null) return null;
             string key = null;
             if (node.sourceAttribute != null) AttributeKeys.TryGetValue(node.sourceAttribute, out key);
+            if (string.IsNullOrEmpty(key) && node.parent != null && node.parent.IsRoot)
+            {
+                if (node.label == "Settings") key = "Namae_DevTab_Settings";
+                else if (node.label == "Outputs") key = "Namae_DevTab_Outputs";
+            }
             if (string.IsNullOrEmpty(key) && node.settingsField != null)
                 key = "Namae_DevSetting_" + node.settingsField.DeclaringType.Name + "_" + node.settingsField.Name;
             if (string.IsNullOrEmpty(key) && node.action?.Method != null)

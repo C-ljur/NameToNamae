@@ -12,5 +12,8 @@
     <animalMale>Data/Names/Japanese/AnimalMale.xml</animalMale>
     <animalFemale>Data/Names/Japanese/AnimalFemale.xml</animalFemale>
     <animalUnisex>Data/Names/Japanese/AnimalUnisex.xml</animalUnisex>
+    <skipPatterns>
+      <li>^[A-Za-z]{1,3}-[0-9]{1,4}$</li>
+    </skipPatterns>
   </Namae.NamaeNameSetDef>
 </Defs>

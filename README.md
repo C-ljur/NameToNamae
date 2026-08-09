@@ -59,8 +59,8 @@ Automatic naming and duplicate avoidance can be disabled separately.
 
 ## Reading data
 
-`NameReadings.tsv` is a simple correspondence table for the bundled Japanese
-pawn-name data. The file is UTF-8 with BOM and tab-separated.
+`NameReadings.csv` is a simple correspondence table for the bundled Japanese
+pawn-name data. The file is UTF-8 with BOM and comma-separated.
 
 | Column | Meaning |
 |---|---|
@@ -187,12 +187,67 @@ python Source/tools/build_name_pack_template.py
 If a nickname is missing from the gender-specific file, Namaé checks the
 unisex nickname, last-name, and first-name data in that order.
 
+### Names that need no translation
+
+Some mods generate names such as `A-001` through `Z-100`. Whether those need
+transliterating depends on the writing system, not on the name, so the language
+pack declares it rather than Namaé. In Japanese `A-001` is already readable; in
+Russian, Latin A and Cyrillic А are different letters and the name has to be
+transcribed.
+
+Add `skipPatterns` to the Def for whole classes of names, and `skip="true"` on a
+row for one-off exceptions.
+
+```xml
+<Namae.NamaeNameSetDef>
+  <!-- ... -->
+  <skipPatterns>
+    <li>^[A-Za-z]{1,3}-[0-9]{1,4}$</li>
+  </skipPatterns>
+</Namae.NamaeNameSetDef>
+```
+
+```xml
+<n en="XYZ-9" t="" skip="true" />
+```
+
+Patterns are .NET regular expressions and apply to every category. Skipping
+affects the reports only: the name is still passed through unchanged in game, so
+nothing can break. The reports always log how many names each pattern hid, so a
+pattern cannot quietly bury untranslated work. A pattern that fails to compile is
+reported in the log and ignored; the rest of the pack keeps working.
+
 ### Multiple name packs
 
 Namaé loads every `NamaeNameSetDef` whose `<language>` matches the active
 language. If the same `en` value appears more than once, the value from the
 later-loaded mod is used. An empty `t=""` does not replace an earlier
 translation.
+
+## Compatibility and FAQ
+
+### Does Namaé conflict with JP Unified Names?
+
+No direct conflict is expected. JP Unified Names and Namaé work at different
+points in the name-generation process, and Namaé applies its dictionary to the
+final name. JP Unified Names can cover generation paths that a name-pack mod
+cannot reach by itself; Namaé can then transliterate the resulting name when it
+is present in the active name pack.
+
+### Does Namaé work with Pawn Name Variety (Continued)?
+
+Yes. The two mods are complementary. Pawn Name Variety can change the chance of
+using predefined names and can add names from RimWorld's backer-bio pool. Namaé's
+Japanese pack contains that same pool; the current RimWorld 1.6 data was checked
+against the added names with no uncovered name categories.
+
+### What about other name mods?
+
+Namaé does not replace another mod's name generator. It translates the final
+name only when the spelling is present in an active Namaé name pack. Names from
+other mods that are not in the pack pass through unchanged and can be found with
+the name reports. Do not install multiple copies of Namaé from different
+sources at the same time; the local and Workshop copies use the same package ID.
 
 ## License
 

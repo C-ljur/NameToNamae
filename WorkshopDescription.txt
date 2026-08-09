@@ -19,6 +19,15 @@ Colony animals can receive proper names when they are born, hatched, tamed, self
 
 Name-pack mods must depend on Namaé and load after it.
 
+[b]Compatibility[/b]
+Namaé is complementary to JP Unified Names and Pawn Name Variety (Continued).
+It translates the final name when the spelling is present in the active Namaé
+name pack. Names supplied by other mods pass through unchanged when they are
+not included in that pack.
+
+[b]Source and downloads[/b]
+[url=https://github.com/C-ljur/NameToNamae]GitHub repository[/url] · [url=https://github.com/C-ljur/NameToNamae/releases/latest]GitHub releases[/url]
+
 [b]License[/b]
 Code and functional XML: MIT
 Original translations, documentation, and artwork: CC BY 4.0
