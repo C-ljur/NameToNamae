@@ -10,6 +10,7 @@
     <Compile Include="..\Namae\DeveloperTooltipPolicy.cs" Link="DeveloperTooltipPolicy.cs" />
     <Compile Include="..\Namae\DeveloperSearchPolicy.cs" Link="DeveloperSearchPolicy.cs" />
     <Compile Include="..\Namae\DeveloperTooltipSourceCache.cs" Link="DeveloperTooltipSourceCache.cs" />
+    <Compile Include="..\Namae\DeveloperActionMetadata.cs" Link="DeveloperActionMetadata.cs" />
     <Compile Include="..\Namae\CsvField.cs" Link="CsvField.cs" />
   </ItemGroup>
 </Project>

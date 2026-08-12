@@ -81,6 +81,17 @@ Equal("Namae_DevOutput_Namae_LineBreakTests_DeveloperKeyFixture_Output",
     StableTranslationKey.ForDeveloperOutput(typeof(DeveloperKeyFixture).GetMethod("Output")),
     "Developer output source-specific key");
 
+var metadata = new DeveloperActionMetadata("Original action", "General",
+    "Namae_DevAction_fixture", "表示アクション");
+Equal("Original action", metadata.OriginalLabel,
+    "Developer metadata keeps the original label");
+Equal("General", metadata.Category,
+    "Developer metadata keeps the category");
+Equal("Namae_DevAction_fixture", metadata.TranslationKey,
+    "Developer metadata keeps the translation key");
+Equal("表示アクション", metadata.TranslatedLabel,
+    "Developer metadata keeps the translated label");
+
 Equal("Third-party action without a bundled description",
     DeveloperTooltipPolicy.Select("Third-party action without a bundled description", null,
         actionRow: true, truncated: false),
