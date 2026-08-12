@@ -236,7 +236,6 @@ namespace Namae
         public static void Observe(NameTriple nt, bool female, Pawn pawn = null)
         {
             if (nt == null) return;
-            NameSourceIndex.AddPawn(pawn, nt, female);
             NoteFirst(nt.First, female);
             NoteNick(nt.Nick, female ? NickGender.Female : NickGender.Male);
             NoteLast(nt.Last);
@@ -545,18 +544,18 @@ namespace Namae
 
                 foreach (ReportRow row in order)
                 {
-                    sb.Append(Csv(string.Join("|", row.Categories.ToArray()))).Append(',')
-                        .Append(Csv(row.Categories.Count.ToString(CultureInfo.InvariantCulture))).Append(',')
-                        .Append(Csv(row.Name)).Append(',')
-                        .Append(Csv(NameSourceIndex.ScriptOf(row.Name))).Append(',')
-                        .Append(Csv(NameSourceIndex.FormOf(row.Name))).Append(',')
-                        .Append(Csv(row.Source.PackageId)).Append(',')
-                        .Append(Csv(row.Source.ModName)).Append(',')
-                        .Append(Csv(row.Source.Origin)).Append(',')
-                        .Append(Csv(row.Source.SourceKind)).Append(',')
-                        .Append(Csv(row.Source.ExpandedFrom)).Append(',')
-                        .Append(Csv(row.Source.ExpandedCount.ToString(CultureInfo.InvariantCulture))).Append(',')
-                        .AppendLine(Csv(row.Status));
+                    sb.Append(CsvField.Quote(string.Join("|", row.Categories.ToArray()))).Append(',')
+                        .Append(CsvField.Quote(row.Categories.Count.ToString(CultureInfo.InvariantCulture))).Append(',')
+                        .Append(CsvField.Quote(row.Name)).Append(',')
+                        .Append(CsvField.Quote(NameSourceIndex.ScriptOf(row.Name))).Append(',')
+                        .Append(CsvField.Quote(NameSourceIndex.FormOf(row.Name))).Append(',')
+                        .Append(CsvField.Quote(row.Source.PackageId)).Append(',')
+                        .Append(CsvField.Quote(row.Source.ModName)).Append(',')
+                        .Append(CsvField.Quote(row.Source.Origin)).Append(',')
+                        .Append(CsvField.Quote(row.Source.SourceKind)).Append(',')
+                        .Append(CsvField.Quote(row.Source.ExpandedFrom)).Append(',')
+                        .Append(CsvField.Quote(row.Source.ExpandedCount.ToString(CultureInfo.InvariantCulture))).Append(',')
+                        .AppendLine(CsvField.Quote(row.Status));
                 }
             }
 
@@ -583,12 +582,6 @@ namespace Namae
         private static void AppendReportHeader(StringBuilder sb)
         {
             sb.AppendLine("categories,categoryCount,name,script,form,packageId,modName,origin,sourceKind,expandedFrom,expandedCount,status");
-        }
-
-        private static string Csv(string value)
-        {
-            string sanitized = (value ?? string.Empty).Replace('\r', ' ').Replace('\n', ' ');
-            return "\"" + sanitized.Replace("\"", "\"\"") + "\"";
         }
 
         private static bool HasAsciiLetter(string value)
@@ -1002,14 +995,14 @@ namespace Namae
             sb.AppendLine("packageId,assembly,type,method,key,englishLabel,category,translation");
             foreach (Entry e in rows)
             {
-                sb.Append(Csv(e.PackageId)).Append(',')
-                    .Append(Csv(e.AssemblyName)).Append(',')
-                    .Append(Csv(e.TypeName)).Append(',')
-                    .Append(Csv(e.MethodName)).Append(',')
-                    .Append(Csv(e.Key)).Append(',')
-                    .Append(Csv(e.Label)).Append(',')
-                    .Append(Csv(e.Category)).Append(',')
-                    .AppendLine(Csv(string.Empty));
+                sb.Append(CsvField.Quote(e.PackageId)).Append(',')
+                    .Append(CsvField.Quote(e.AssemblyName)).Append(',')
+                    .Append(CsvField.Quote(e.TypeName)).Append(',')
+                    .Append(CsvField.Quote(e.MethodName)).Append(',')
+                    .Append(CsvField.Quote(e.Key)).Append(',')
+                    .Append(CsvField.Quote(e.Label)).Append(',')
+                    .Append(CsvField.Quote(e.Category)).Append(',')
+                    .AppendLine(CsvField.Quote(string.Empty));
             }
 
             string path = Path.Combine(MissingNames.OutputFolder(), "NewDevActions.csv");
@@ -1084,11 +1077,6 @@ namespace Namae
             return false;
         }
 
-        private static string Csv(string value)
-        {
-            string sanitized = (value ?? string.Empty).Replace('\r', ' ').Replace('\n', ' ');
-            return "\"" + sanitized.Replace("\"", "\"\"") + "\"";
-        }
     }
 
     public static class MissingDevTooltips
@@ -1142,9 +1130,9 @@ namespace Namae
             sb.AppendLine("tooltip,translationKey,status");
             foreach (Entry entry in rows)
             {
-                sb.Append(Csv(entry.Tooltip)).Append(',')
-                    .Append(Csv(entry.TranslationKey)).Append(',')
-                    .AppendLine(Csv(entry.Translated ? "translated" : "untranslated"));
+                sb.Append(CsvField.Quote(entry.Tooltip)).Append(',')
+                    .Append(CsvField.Quote(entry.TranslationKey)).Append(',')
+                    .AppendLine(CsvField.Quote(entry.Translated ? "translated" : "untranslated"));
             }
 
             string path = Path.Combine(MissingNames.OutputFolder(), "DevTooltips.csv");
@@ -1161,10 +1149,5 @@ namespace Namae
             return path;
         }
 
-        private static string Csv(string value)
-        {
-            string sanitized = (value ?? string.Empty).Replace('\r', ' ').Replace('\n', ' ');
-            return "\"" + sanitized.Replace("\"", "\"\"") + "\"";
-        }
     }
 }

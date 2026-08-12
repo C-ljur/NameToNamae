@@ -87,18 +87,18 @@ namespace Namae
             foreach (Entry entry in rows)
             {
                 bool translated = entry.Key.CanTranslate();
-                output.Append(Csv(entry.Kind)).Append(',')
-                    .Append(Csv(JoinedOrUnknown(entry.PackageIds))).Append(',')
-                    .Append(Csv(JoinedOrUnknown(entry.ModNames))).Append(',')
-                    .Append(Csv(JoinedOrUnknown(entry.AssemblyNames))).Append(',')
-                    .Append(Csv(JoinedOrSummary(entry.TypeNames))).Append(',')
-                    .Append(Csv(JoinedOrSummary(entry.MemberNames))).Append(',')
+                output.Append(CsvField.Quote(entry.Kind)).Append(',')
+                    .Append(CsvField.Quote(JoinedOrUnknown(entry.PackageIds))).Append(',')
+                    .Append(CsvField.Quote(JoinedOrUnknown(entry.ModNames))).Append(',')
+                    .Append(CsvField.Quote(JoinedOrUnknown(entry.AssemblyNames))).Append(',')
+                    .Append(CsvField.Quote(JoinedOrSummary(entry.TypeNames))).Append(',')
+                    .Append(CsvField.Quote(JoinedOrSummary(entry.MemberNames))).Append(',')
                     .Append(entry.SourceIdentities.Count).Append(',')
-                    .Append(Csv(entry.Key)).Append(',')
-                    .Append(Csv(entry.SourceText)).Append(',')
-                    .Append(Csv(entry.Category)).Append(',')
-                    .Append(Csv(translated ? "translated" : "untranslated")).Append(',')
-                    .AppendLine(Csv(translated ? entry.Key.TranslateSimple() : string.Empty));
+                    .Append(CsvField.Quote(entry.Key)).Append(',')
+                    .Append(CsvField.Quote(entry.SourceText)).Append(',')
+                    .Append(CsvField.Quote(entry.Category)).Append(',')
+                    .Append(CsvField.Quote(translated ? "translated" : "untranslated")).Append(',')
+                    .AppendLine(CsvField.Quote(translated ? entry.Key.TranslateSimple() : string.Empty));
             }
 
             string path = Path.Combine(MissingNames.OutputFolder(), "DeveloperTranslations.csv");
@@ -193,10 +193,5 @@ namespace Namae
             return "unknown";
         }
 
-        private static string Csv(string value)
-        {
-            string sanitized = (value ?? string.Empty).Replace('\r', ' ').Replace('\n', ' ');
-            return "\"" + sanitized.Replace("\"", "\"\"") + "\"";
-        }
     }
 }

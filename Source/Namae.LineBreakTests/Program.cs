@@ -115,6 +115,13 @@ Equal("False",
         "指定した条件で襲撃を発生させます。").ToString(),
     "Developer search rejects unrelated text");
 
+Equal("\"comma,quote\"\"\"",
+    CsvField.Quote("comma,quote\""),
+    "CSV fields quote commas and quotes");
+Equal("\"line break value\"",
+    CsvField.Quote("line\nbreak\rvalue"),
+    "CSV fields flatten line breaks");
+
 var sourceCache = new DeveloperTooltipSourceCache();
 var firstIcon = new object();
 var secondIcon = new object();

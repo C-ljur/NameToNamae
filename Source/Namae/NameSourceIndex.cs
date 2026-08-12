@@ -262,12 +262,6 @@ namespace Namae
             if (mod != null) Add(category, name, mod, "base-name-bank");
         }
 
-        internal static void AddPawn(Pawn pawn, NameTriple name, bool female)
-        {
-            // A pawn kind identifies the pawn definition, not the code or file that generated its name.
-            // File and rule-pack sources are indexed separately; unmatched values remain runtime observations.
-        }
-
         internal static IReadOnlyList<Source> Find(string category, string name)
         {
             if (Sources.TryGetValue(Key(category, name), out List<Source> exact)) return exact;
