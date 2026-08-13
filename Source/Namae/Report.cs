@@ -619,11 +619,8 @@ namespace Namae
             public int GetHashCode(T obj) => RuntimeHelpers.GetHashCode(obj);
         }
 
-        private static readonly Dictionary<DebugActionAttribute, string> AttributeKeys =
-            new Dictionary<DebugActionAttribute, string>(
-                ReferenceComparer<DebugActionAttribute>.Instance);
-        private static readonly Dictionary<DebugActionAttribute, MethodInfo> AttributeMethods =
-            new Dictionary<DebugActionAttribute, MethodInfo>(
+        private static readonly Dictionary<DebugActionAttribute, DeveloperActionMetadata> MetadataByAttribute =
+            new Dictionary<DebugActionAttribute, DeveloperActionMetadata>(
                 ReferenceComparer<DebugActionAttribute>.Instance);
         private static readonly Dictionary<DebugActionNode, DeveloperActionMetadata> MetadataByNode =
             new Dictionary<DebugActionNode, DeveloperActionMetadata>();
@@ -637,7 +634,6 @@ namespace Namae
         public static string Observe(MethodInfo method, DebugActionAttribute attribute)
         {
             if (method == null || attribute == null) return null;
-            AttributeMethods[attribute] = method;
 
             string originalLabel = string.IsNullOrEmpty(attribute.name)
                 ? GenText.SplitCamelCase(method.Name)
@@ -652,21 +648,23 @@ namespace Namae
                 effectiveKey = legacyKey;
             }
 
-            DeveloperTranslationReport.Observe("action", originalLabel, effectiveKey, method,
-                attribute.category ?? "General");
             string category = attribute.category ?? "General";
-            DeveloperTranslationReport.Observe("category", category,
-                StableTranslationKey.ForDeveloperCategory(category), method, category);
+            bool translated = effectiveKey.CanTranslate();
+            string translatedLabel = translated
+                ? effectiveKey.TranslateSimple()
+                : null;
+            var metadata = new DeveloperActionMetadata(originalLabel, category, effectiveKey,
+                translatedLabel, new[] { method }, DescriptionKeyFor(effectiveKey),
+                StableTranslationKey.ForDeveloperCategory(category));
+            MetadataByAttribute[attribute] = metadata;
+            DeveloperTranslationReport.Observe("action", metadata);
+            DeveloperTranslationReport.ObserveCategory(metadata);
 
-            if (effectiveKey.CanTranslate())
+            if (translated)
             {
-                AttributeKeys[attribute] = effectiveKey;
-                string translated = effectiveKey.TranslateSimple();
-                RegisterLabelKey(originalLabel, translated, effectiveKey);
-                return translated;
+                RegisterLabelKey(originalLabel, metadata.TranslatedLabel, effectiveKey);
+                return metadata.TranslatedLabel;
             }
-
-            AttributeKeys[attribute] = specificKey;
 
             if (!Entries.ContainsKey(specificKey))
             {
@@ -697,14 +695,16 @@ namespace Namae
                 ? specificKey
                 : legacyKey;
 
-            DeveloperTranslationReport.Observe("output", original, effectiveKey, method,
-                attribute.category ?? "Outputs");
             string category = attribute.category ?? "Outputs";
-            DeveloperTranslationReport.Observe("category", category,
-                StableTranslationKey.ForDeveloperCategory(category), method, category);
-            string translated = effectiveKey.CanTranslate() ? effectiveKey.TranslateSimple() : original;
-            DevMenuDescriptions.Register(original, translated, effectiveKey);
-            return effectiveKey.CanTranslate() ? translated : null;
+            bool translated = effectiveKey.CanTranslate();
+            string translatedLabel = translated ? effectiveKey.TranslateSimple() : null;
+            var metadata = new DeveloperActionMetadata(original, category, effectiveKey,
+                translatedLabel, new[] { method }, DescriptionKeyFor(effectiveKey),
+                StableTranslationKey.ForDeveloperCategory(category));
+            DeveloperTranslationReport.Observe("output", metadata);
+            DeveloperTranslationReport.ObserveCategory(metadata);
+            DevMenuDescriptions.Register(original, translated ? translatedLabel : original, effectiveKey);
+            return translated ? translatedLabel : null;
         }
 
         public static string ObserveDynamic(DebugActionNode node)
@@ -722,11 +722,9 @@ namespace Namae
                     : legacySettingKey;
                 bool settingTranslated = settingKey.CanTranslate();
                 string settingLabel = settingTranslated ? settingKey.TranslateSimple() : null;
-                SetMetadata(node, settingKey, settingLabel);
-                DeveloperTranslationReport.Observe("setting", node.label, settingKey,
-                    node.settingsField.DeclaringType?.Assembly,
-                    node.settingsField.DeclaringType?.FullName,
-                    node.settingsField.Name, node.category);
+                SetMetadata(node, settingKey, settingLabel, new[] { node.settingsField });
+                DeveloperActionMetadata metadata = MetadataByNode[node];
+                DeveloperTranslationReport.Observe("setting", metadata);
                 if (settingTranslated)
                 {
                     RegisterLabelKey(node.label, settingLabel, settingKey);
@@ -746,9 +744,9 @@ namespace Namae
                     : legacyOutputKey;
                 bool outputTranslated = outputKey.CanTranslate();
                 string outputLabel = outputTranslated ? outputKey.TranslateSimple() : null;
-                SetMetadata(node, outputKey, outputLabel);
-                DeveloperTranslationReport.Observe("output", node.label, outputKey,
-                    outputMethod, node.category);
+                SetMetadata(node, outputKey, outputLabel, new[] { outputMethod });
+                DeveloperActionMetadata metadata = MetadataByNode[node];
+                DeveloperTranslationReport.Observe("output", metadata);
                 if (outputTranslated)
                 {
                     RegisterLabelKey(node.label, outputLabel, outputKey);
@@ -761,7 +759,7 @@ namespace Namae
             string translatedDef = TranslateDynamicDefLabel(node.label);
             if (!string.IsNullOrEmpty(translatedDef) && translatedDef != node.label)
             {
-                SetMetadata(node, null, translatedDef);
+                SetMetadata(node, null, translatedDef, null);
                 RegisterLabelKey(node.label, translatedDef, string.Empty);
                 RegisterDynamicDescription(node, translatedDef);
                 return translatedDef;
@@ -774,9 +772,9 @@ namespace Namae
                 if (string.IsNullOrEmpty(nodeKey)) return null;
                 bool nodeTranslated = nodeKey.CanTranslate();
                 string nodeLabel = nodeTranslated ? nodeKey.TranslateSimple() : null;
-                SetMetadata(node, nodeKey, nodeLabel);
-                DeveloperTranslationReport.Observe("submenu", node.label, nodeKey,
-                    SourceMembersFor(node), node.category);
+                SetMetadata(node, nodeKey, nodeLabel, SourceMembersFor(node));
+                DeveloperActionMetadata metadata = MetadataByNode[node];
+                DeveloperTranslationReport.Observe("submenu", metadata);
                 if (nodeTranslated)
                 {
                     RegisterLabelKey(node.label, nodeLabel, nodeKey);
@@ -793,9 +791,9 @@ namespace Namae
             string key = MakeKey(method) + "_Label_" + StableHash(node.label).ToString("X8");
             bool dynamicTranslated = key.CanTranslate();
             string dynamicLabel = dynamicTranslated ? key.TranslateSimple() : null;
-            SetMetadata(node, key, dynamicLabel);
-            DeveloperTranslationReport.Observe("dynamic-node", node.label, key, method,
-                node.category ?? "Dynamic");
+            SetMetadata(node, key, dynamicLabel, new[] { method }, node.category ?? "Dynamic");
+            DeveloperActionMetadata dynamicMetadata = MetadataByNode[node];
+            DeveloperTranslationReport.Observe("dynamic-node", dynamicMetadata);
             if (dynamicTranslated)
             {
                 RegisterLabelKey(node.label, dynamicLabel, key);
@@ -830,9 +828,11 @@ namespace Namae
         {
             if (node == null) return;
             if (node.sourceAttribute != null
-                && AttributeMethods.TryGetValue(node.sourceAttribute, out MethodInfo attributeMethod))
+                && MetadataByAttribute.TryGetValue(node.sourceAttribute,
+                    out DeveloperActionMetadata attributeMetadata))
             {
-                members.Add(attributeMethod);
+                foreach (MemberInfo member in attributeMetadata.SourceMembers)
+                    members.Add(member);
             }
             if (node.settingsField != null) members.Add(node.settingsField);
             if (node.action?.Method != null) members.Add(node.action.Method);
@@ -858,10 +858,8 @@ namespace Namae
                 return dynamicDescription;
 
             if (!LabelKeys.TryGetValue(normalized, out string key)) return null;
-            const string prefix = "Namae_DevAction_";
-            if (!key.StartsWith(prefix, StringComparison.Ordinal)) return null;
-
-            string descriptionKey = "Namae_DevActionDesc_" + key.Substring(prefix.Length);
+            string descriptionKey = DescriptionKeyFor(key);
+            if (string.IsNullOrEmpty(descriptionKey)) return null;
             return descriptionKey.CanTranslate() ? descriptionKey.TranslateSimple() : null;
         }
 
@@ -876,8 +874,11 @@ namespace Namae
             if (node == null) return null;
             if (MetadataByNode.TryGetValue(node, out DeveloperActionMetadata metadata))
                 return metadata.TranslatedLabel;
+            if (node.sourceAttribute != null
+                && MetadataByAttribute.TryGetValue(node.sourceAttribute,
+                    out DeveloperActionMetadata attributeMetadata))
+                return attributeMetadata.TranslatedLabel;
             string key = null;
-            if (node.sourceAttribute != null) AttributeKeys.TryGetValue(node.sourceAttribute, out key);
             if (string.IsNullOrEmpty(key) && node.parent != null && node.parent.IsRoot)
             {
                 if (node.label == "Settings") key = "Namae_DevTab_Settings";
@@ -907,17 +908,26 @@ namespace Namae
         {
             if (node == null) return null;
             string key = null;
-            if (node.sourceAttribute != null) AttributeKeys.TryGetValue(node.sourceAttribute, out key);
+            string descriptionKey = null;
+            if (node.sourceAttribute != null
+                && MetadataByAttribute.TryGetValue(node.sourceAttribute,
+                    out DeveloperActionMetadata attributeMetadata))
+            {
+                key = attributeMetadata.TranslationKey;
+                descriptionKey = attributeMetadata.DescriptionKey;
+            }
             if (string.IsNullOrEmpty(key)
                 && MetadataByNode.TryGetValue(node, out DeveloperActionMetadata metadata))
+            {
                 key = metadata.TranslationKey;
+                descriptionKey = metadata.DescriptionKey;
+            }
             if (string.IsNullOrEmpty(key)) return InteractionDescriptionFor(node);
 
-            const string prefix = "Namae_DevAction_";
             string specific = null;
-            if (key.StartsWith(prefix, StringComparison.Ordinal))
+            descriptionKey ??= DescriptionKeyFor(key);
+            if (!string.IsNullOrEmpty(descriptionKey))
             {
-                string descriptionKey = "Namae_DevActionDesc_" + key.Substring(prefix.Length);
                 if (descriptionKey.CanTranslate()) specific = descriptionKey.TranslateSimple();
             }
 
@@ -953,11 +963,22 @@ namespace Namae
             if (!string.IsNullOrEmpty(translated)) DynamicDescriptions[translated.Trim()] = description;
         }
 
-        private static void SetMetadata(DebugActionNode node, string key, string translated)
+        private static void SetMetadata(DebugActionNode node, string key, string translated,
+            IEnumerable<MemberInfo> sourceMembers, string category = null)
         {
             if (node == null) return;
-            MetadataByNode[node] = new DeveloperActionMetadata(node.label, node.category,
-                key, translated);
+            string effectiveCategory = category ?? node.category ?? string.Empty;
+            MetadataByNode[node] = new DeveloperActionMetadata(node.label, effectiveCategory,
+                key, translated, sourceMembers, DescriptionKeyFor(key),
+                StableTranslationKey.ForDeveloperCategory(effectiveCategory));
+        }
+
+        private static string DescriptionKeyFor(string key)
+        {
+            const string prefix = "Namae_DevAction_";
+            if (string.IsNullOrEmpty(key) || !key.StartsWith(prefix, StringComparison.Ordinal))
+                return null;
+            return "Namae_DevActionDesc_" + key.Substring(prefix.Length);
         }
 
         private static bool IsUnderTab(DebugActionNode node, string tabLabel)

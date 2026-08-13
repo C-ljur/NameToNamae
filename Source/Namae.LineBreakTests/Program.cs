@@ -81,8 +81,10 @@ Equal("Namae_DevOutput_Namae_LineBreakTests_DeveloperKeyFixture_Output",
     StableTranslationKey.ForDeveloperOutput(typeof(DeveloperKeyFixture).GetMethod("Output")),
     "Developer output source-specific key");
 
+var sourceMethod = typeof(DeveloperKeyFixture).GetMethod(nameof(DeveloperKeyFixture.Output));
 var metadata = new DeveloperActionMetadata("Original action", "General",
-    "Namae_DevAction_fixture", "表示アクション");
+    "Namae_DevAction_fixture", "表示アクション", new[] { sourceMethod },
+    "Namae_DevActionDesc_fixture", "Namae_DevCategory_General");
 Equal("Original action", metadata.OriginalLabel,
     "Developer metadata keeps the original label");
 Equal("General", metadata.Category,
@@ -91,6 +93,13 @@ Equal("Namae_DevAction_fixture", metadata.TranslationKey,
     "Developer metadata keeps the translation key");
 Equal("表示アクション", metadata.TranslatedLabel,
     "Developer metadata keeps the translated label");
+Equal("Namae_DevActionDesc_fixture", metadata.DescriptionKey,
+    "Developer metadata keeps the description key");
+Equal("Namae_DevCategory_General", metadata.CategoryKey,
+    "Developer metadata keeps the category key");
+Equal("True", (metadata.SourceMembers.Count == 1
+    && object.ReferenceEquals(sourceMethod, metadata.SourceMembers[0])).ToString(),
+    "Developer metadata keeps the source member");
 
 Equal("Third-party action without a bundled description",
     DeveloperTooltipPolicy.Select("Third-party action without a bundled description", null,

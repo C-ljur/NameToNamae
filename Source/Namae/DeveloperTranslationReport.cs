@@ -71,6 +71,20 @@ namespace Namae
             AddSource(entry, assembly, typeName, memberName);
         }
 
+        internal static void Observe(string kind, DeveloperActionMetadata metadata)
+        {
+            if (metadata == null) return;
+            Observe(kind, metadata.OriginalLabel, metadata.TranslationKey,
+                metadata.SourceMembers, metadata.Category);
+        }
+
+        internal static void ObserveCategory(DeveloperActionMetadata metadata)
+        {
+            if (metadata == null) return;
+            Observe("category", metadata.Category, metadata.CategoryKey,
+                metadata.SourceMembers, metadata.Category);
+        }
+
         public static string Export()
         {
             var rows = new List<Entry>(Entries.Values);
