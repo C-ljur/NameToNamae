@@ -156,7 +156,6 @@ namespace Namae
             Text.Font = GameFont.Medium;
             list.Label("Namae_NameReportsHeader".Translate());
             Text.Font = GameFont.Small;
-            list.Label("Namae_NameReportsDesc".Translate());
             list.Label("Namae_Counts".Translate(MissingNames.NewTotal, MissingNames.Total));
             list.Label("Namae_AnimalCounts".Translate(MissingNames.NewAnimalTotal, MissingNames.AnimalTotal));
             list.Gap();
