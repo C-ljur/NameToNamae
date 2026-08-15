@@ -603,333 +603,333 @@
   <Namae_DevSettingDesc_DebugViewSettings_drawDoorsDebug>Displays door state, access, and opening diagnostics. It does not open, close, or unlock doors.</Namae_DevSettingDesc_DebugViewSettings_drawDoorsDebug>
   <Namae_DevSettingDesc_DebugViewSettings_drawDestReservations>Displays destination-cell reservations held by pawns. It does not create or release reservations.</Namae_DevSettingDesc_DebugViewSettings_drawDestReservations>
   <Namae_DevSettingDesc_DebugViewSettings_drawDamageRects>Draws rectangles and areas used by supported damage calculations. It does not apply damage.</Namae_DevSettingDesc_DebugViewSettings_drawDamageRects>
-  <Namae_DevSettingDesc_DebugViewSettings_drawDissolutionCells>Draw Dissolution Cells. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawDissolutionCells>
-  <Namae_DevSettingDesc_DebugViewSettings_drawUnpollutionCells>Draw Unpollution Cells. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawUnpollutionCells>
-  <Namae_DevSettingDesc_DebugViewSettings_drawHateChanterPositions>Draw Hate Chanter Positions. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawHateChanterPositions>
-  <Namae_DevSettingDesc_DebugViewSettings_drawDarknessOverlay>Draw Darkness Overlay. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawDarknessOverlay>
-  <Namae_DevSettingDesc_DebugViewSettings_drawWoundAnchorsOnHover>Draw Wound Anchors On Hover. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawWoundAnchorsOnHover>
-  <Namae_DevSettingDesc_DebugViewSettings_drawMapGraphs>Draw Map Graphs. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawMapGraphs>
-  <Namae_DevSettingDesc_DebugViewSettings_drawMapRooms>Draw Map Rooms. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawMapRooms>
-  <Namae_DevSettingDesc_DebugViewSettings_drawIndoorMask>Draw Indoor Mask. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawIndoorMask>
-  <Namae_DevSettingDesc_DebugViewSettings_drawOutdoorMask>Draw Outdoor Mask. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawOutdoorMask>
-  <Namae_DevSettingDesc_DebugViewSettings_drawShamblerAlertMote>Draw Shambler Alert Mote. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawShamblerAlertMote>
-  <Namae_DevSettingDesc_DebugViewSettings_drawWaterBodies>Draw Water Bodies. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawWaterBodies>
-  <Namae_DevSettingDesc_DebugViewSettings_drawMeltingIce>Draw Melting Ice. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawMeltingIce>
-  <Namae_DevSettingDesc_DebugViewSettings_drawUsedRects>Draw Used Rects. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawUsedRects>
-  <Namae_DevSettingDesc_DebugViewSettings_drawRoadPaths>Draw Road Paths. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawRoadPaths>
-  <Namae_DevSettingDesc_DebugViewSettings_drawGravshipMask>Draw Gravship Mask. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawGravshipMask>
-  <Namae_DevSettingDesc_DebugViewSettings_drawTerrainCurtain>Draw Terrain Curtain. This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawTerrainCurtain>
-  <Namae_DevSettingDesc_DebugViewSettings_writeGame>Write Game. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeGame>
-  <Namae_DevSettingDesc_DebugViewSettings_writeSteamItems>Write Steam Items. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeSteamItems>
-  <Namae_DevSettingDesc_DebugViewSettings_writeConcepts>Write Concepts. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeConcepts>
-  <Namae_DevSettingDesc_DebugViewSettings_writeReservations>Write Reservations. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeReservations>
-  <Namae_DevSettingDesc_DebugViewSettings_writePathCosts>Write Path Costs. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writePathCosts>
-  <Namae_DevSettingDesc_DebugViewSettings_writeFertility>Write Fertility. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeFertility>
-  <Namae_DevSettingDesc_DebugViewSettings_writeLinkFlags>Write Link Flags. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeLinkFlags>
-  <Namae_DevSettingDesc_DebugViewSettings_writeCover>Write Cover. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeCover>
-  <Namae_DevSettingDesc_DebugViewSettings_writeCellContents>Write Cell Contents. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeCellContents>
-  <Namae_DevSettingDesc_DebugViewSettings_writeMusicManagerPlay>Write Music Manager Play. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeMusicManagerPlay>
-  <Namae_DevSettingDesc_DebugViewSettings_writeStoryteller>Write Storyteller. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeStoryteller>
-  <Namae_DevSettingDesc_DebugViewSettings_writePlayingSounds>Write Playing Sounds. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writePlayingSounds>
-  <Namae_DevSettingDesc_DebugViewSettings_writeSoundEventsRecord>Write Sound Events Record. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeSoundEventsRecord>
-  <Namae_DevSettingDesc_DebugViewSettings_writeMoteSaturation>Write Mote Saturation. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeMoteSaturation>
-  <Namae_DevSettingDesc_DebugViewSettings_writeSnowDepth>Write Snow Depth. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeSnowDepth>
-  <Namae_DevSettingDesc_DebugViewSettings_writeSandDepth>Write Sand Depth. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeSandDepth>
-  <Namae_DevSettingDesc_DebugViewSettings_writeEcosystem>Write Ecosystem. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeEcosystem>
-  <Namae_DevSettingDesc_DebugViewSettings_writeRecentStrikes>Write Recent Strikes. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeRecentStrikes>
-  <Namae_DevSettingDesc_DebugViewSettings_writeBeauty>Write Beauty. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeBeauty>
-  <Namae_DevSettingDesc_DebugViewSettings_writeListRepairableBldgs>Write List Repairable Bldgs. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeListRepairableBldgs>
-  <Namae_DevSettingDesc_DebugViewSettings_writeListFilthInHomeArea>Write List Filth In Home Area. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeListFilthInHomeArea>
-  <Namae_DevSettingDesc_DebugViewSettings_writeListHaulables>Write List Haulables. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeListHaulables>
-  <Namae_DevSettingDesc_DebugViewSettings_writeListMergeables>Write List Mergeables. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeListMergeables>
-  <Namae_DevSettingDesc_DebugViewSettings_writeTotalSnowDepth>Write Total Snow Depth. It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeTotalSnowDepth>
-  <Namae_DevSettingDesc_DebugViewSettings_writeCanReachColony>Write Can Reach Colony. It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeCanReachColony>
-  <Namae_DevSettingDesc_DebugViewSettings_writeMentalStateCalcs>Write Mental State Calcs. It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeMentalStateCalcs>
-  <Namae_DevSettingDesc_DebugViewSettings_writeWind>Write Wind. It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeWind>
-  <Namae_DevSettingDesc_DebugViewSettings_writeTerrain>Write Terrain. It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeTerrain>
-  <Namae_DevSettingDesc_DebugViewSettings_writeApparelScore>Write Apparel Score. It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeApparelScore>
-  <Namae_DevSettingDesc_DebugViewSettings_writeWorkSettings>Write Work Settings. It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeWorkSettings>
-  <Namae_DevSettingDesc_DebugViewSettings_writeSkyManager>Write Sky Manager. It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeSkyManager>
-  <Namae_DevSettingDesc_DebugViewSettings_writeMemoryUsage>Write Memory Usage. It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeMemoryUsage>
-  <Namae_DevSettingDesc_DebugViewSettings_writeMapGameConditions>Write Map Game Conditions. It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeMapGameConditions>
-  <Namae_DevSettingDesc_DebugViewSettings_writeAttackTargets>Write Attack Targets. It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeAttackTargets>
-  <Namae_DevSettingDesc_DebugViewSettings_writeRopesAndPens>Write Ropes And Pens. It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeRopesAndPens>
-  <Namae_DevSettingDesc_DebugViewSettings_writeRoomRoles>Write Room Roles. It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeRoomRoles>
-  <Namae_DevSettingDesc_DebugViewSettings_logIncapChance>Log Incap Chance. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logIncapChance>
-  <Namae_DevSettingDesc_DebugViewSettings_logInput>Log Input. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logInput>
-  <Namae_DevSettingDesc_DebugViewSettings_logApparelGeneration>Log Apparel Generation. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logApparelGeneration>
-  <Namae_DevSettingDesc_DebugViewSettings_logLordToilTransitions>Log Lord Toil Transitions. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logLordToilTransitions>
-  <Namae_DevSettingDesc_DebugViewSettings_logGrammarResolution>Log Grammar Resolution. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logGrammarResolution>
-  <Namae_DevSettingDesc_DebugViewSettings_logCombatLogMouseover>Log Combat Log Mouseover. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logCombatLogMouseover>
-  <Namae_DevSettingDesc_DebugViewSettings_logCauseOfDeath>Log Cause Of Death. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logCauseOfDeath>
-  <Namae_DevSettingDesc_DebugViewSettings_logMapLoad>Log Map Load. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logMapLoad>
-  <Namae_DevSettingDesc_DebugViewSettings_logTutor>Log Tutor. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logTutor>
-  <Namae_DevSettingDesc_DebugViewSettings_logSignals>Log Signals. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logSignals>
-  <Namae_DevSettingDesc_DebugViewSettings_logWorldPawnGC>Log World Pawn GC. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logWorldPawnGC>
-  <Namae_DevSettingDesc_DebugViewSettings_logTaleRecording>Log Tale Recording. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logTaleRecording>
-  <Namae_DevSettingDesc_DebugViewSettings_logHourlyScreenshot>Log Hourly Screenshot. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logHourlyScreenshot>
-  <Namae_DevSettingDesc_DebugViewSettings_logFilthSummary>Log Filth Summary. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logFilthSummary>
-  <Namae_DevSettingDesc_DebugViewSettings_logCarriedBetweenJobs>Log Carried Between Jobs. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logCarriedBetweenJobs>
-  <Namae_DevSettingDesc_DebugViewSettings_logComplexGenPoints>Log Complex Gen Points. It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logComplexGenPoints>
-  <Namae_DevSettingDesc_DebugViewSettings_saveGravshipRenders>Save Gravship Renders. This developer option changes the corresponding diagnostic behavior and should be turned off after testing.</Namae_DevSettingDesc_DebugViewSettings_saveGravshipRenders>
-  <Namae_DevSettingDesc_DebugViewSettings_debugApparelOptimize>Debug Apparel Optimize. This developer option changes the corresponding diagnostic behavior and should be turned off after testing.</Namae_DevSettingDesc_DebugViewSettings_debugApparelOptimize>
-  <Namae_DevSettingDesc_DebugViewSettings_disableGravshipRenderShader>Disable Gravship Render Shader. This developer option changes the corresponding diagnostic behavior and should be turned off after testing.</Namae_DevSettingDesc_DebugViewSettings_disableGravshipRenderShader>
-  <Namae_DevSettingDesc_DebugViewSettings_showAllRoomStats>Show All Room Stats. This adds developer-only information to the interface without changing the underlying simulation.</Namae_DevSettingDesc_DebugViewSettings_showAllRoomStats>
-  <Namae_DevSettingDesc_DebugViewSettings_showFloatMenuWorkGivers>Show Float Menu Work Givers. This adds developer-only information to the interface without changing the underlying simulation.</Namae_DevSettingDesc_DebugViewSettings_showFloatMenuWorkGivers>
-  <Namae_DevSettingDesc_DebugViewSettings_neverForceNormalSpeed>Never Force Normal Speed. This developer option changes the corresponding diagnostic behavior and should be turned off after testing.</Namae_DevSettingDesc_DebugViewSettings_neverForceNormalSpeed>
-  <Namae_DevSettingDesc_DebugViewSettings_showArchitectMenuOrder>Show Architect Menu Order. This adds developer-only information to the interface without changing the underlying simulation.</Namae_DevSettingDesc_DebugViewSettings_showArchitectMenuOrder>
-  <Namae_DevSettingDesc_DebugViewSettings_showTpsCounter>Show Tps Counter. This adds developer-only information to the interface without changing the underlying simulation.</Namae_DevSettingDesc_DebugViewSettings_showTpsCounter>
-  <Namae_DevSettingDesc_DebugViewSettings_showFpsCounter>Show Fps Counter. This adds developer-only information to the interface without changing the underlying simulation.</Namae_DevSettingDesc_DebugViewSettings_showFpsCounter>
-  <Namae_DevSettingDesc_DebugViewSettings_showMemoryInfo>Show Memory Info. This adds developer-only information to the interface without changing the underlying simulation.</Namae_DevSettingDesc_DebugViewSettings_showMemoryInfo>
+  <Namae_DevSettingDesc_DebugViewSettings_drawDissolutionCells>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawDissolutionCells>
+  <Namae_DevSettingDesc_DebugViewSettings_drawUnpollutionCells>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawUnpollutionCells>
+  <Namae_DevSettingDesc_DebugViewSettings_drawHateChanterPositions>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawHateChanterPositions>
+  <Namae_DevSettingDesc_DebugViewSettings_drawDarknessOverlay>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawDarknessOverlay>
+  <Namae_DevSettingDesc_DebugViewSettings_drawWoundAnchorsOnHover>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawWoundAnchorsOnHover>
+  <Namae_DevSettingDesc_DebugViewSettings_drawMapGraphs>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawMapGraphs>
+  <Namae_DevSettingDesc_DebugViewSettings_drawMapRooms>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawMapRooms>
+  <Namae_DevSettingDesc_DebugViewSettings_drawIndoorMask>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawIndoorMask>
+  <Namae_DevSettingDesc_DebugViewSettings_drawOutdoorMask>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawOutdoorMask>
+  <Namae_DevSettingDesc_DebugViewSettings_drawShamblerAlertMote>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawShamblerAlertMote>
+  <Namae_DevSettingDesc_DebugViewSettings_drawWaterBodies>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawWaterBodies>
+  <Namae_DevSettingDesc_DebugViewSettings_drawMeltingIce>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawMeltingIce>
+  <Namae_DevSettingDesc_DebugViewSettings_drawUsedRects>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawUsedRects>
+  <Namae_DevSettingDesc_DebugViewSettings_drawRoadPaths>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawRoadPaths>
+  <Namae_DevSettingDesc_DebugViewSettings_drawGravshipMask>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawGravshipMask>
+  <Namae_DevSettingDesc_DebugViewSettings_drawTerrainCurtain>This overlay helps inspect the corresponding map or UI state and does not modify the underlying data.</Namae_DevSettingDesc_DebugViewSettings_drawTerrainCurtain>
+  <Namae_DevSettingDesc_DebugViewSettings_writeGame>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeGame>
+  <Namae_DevSettingDesc_DebugViewSettings_writeSteamItems>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeSteamItems>
+  <Namae_DevSettingDesc_DebugViewSettings_writeConcepts>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeConcepts>
+  <Namae_DevSettingDesc_DebugViewSettings_writeReservations>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeReservations>
+  <Namae_DevSettingDesc_DebugViewSettings_writePathCosts>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writePathCosts>
+  <Namae_DevSettingDesc_DebugViewSettings_writeFertility>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeFertility>
+  <Namae_DevSettingDesc_DebugViewSettings_writeLinkFlags>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeLinkFlags>
+  <Namae_DevSettingDesc_DebugViewSettings_writeCover>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeCover>
+  <Namae_DevSettingDesc_DebugViewSettings_writeCellContents>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeCellContents>
+  <Namae_DevSettingDesc_DebugViewSettings_writeMusicManagerPlay>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeMusicManagerPlay>
+  <Namae_DevSettingDesc_DebugViewSettings_writeStoryteller>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeStoryteller>
+  <Namae_DevSettingDesc_DebugViewSettings_writePlayingSounds>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writePlayingSounds>
+  <Namae_DevSettingDesc_DebugViewSettings_writeSoundEventsRecord>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeSoundEventsRecord>
+  <Namae_DevSettingDesc_DebugViewSettings_writeMoteSaturation>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeMoteSaturation>
+  <Namae_DevSettingDesc_DebugViewSettings_writeSnowDepth>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeSnowDepth>
+  <Namae_DevSettingDesc_DebugViewSettings_writeSandDepth>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeSandDepth>
+  <Namae_DevSettingDesc_DebugViewSettings_writeEcosystem>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeEcosystem>
+  <Namae_DevSettingDesc_DebugViewSettings_writeRecentStrikes>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeRecentStrikes>
+  <Namae_DevSettingDesc_DebugViewSettings_writeBeauty>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeBeauty>
+  <Namae_DevSettingDesc_DebugViewSettings_writeListRepairableBldgs>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeListRepairableBldgs>
+  <Namae_DevSettingDesc_DebugViewSettings_writeListFilthInHomeArea>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeListFilthInHomeArea>
+  <Namae_DevSettingDesc_DebugViewSettings_writeListHaulables>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeListHaulables>
+  <Namae_DevSettingDesc_DebugViewSettings_writeListMergeables>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeListMergeables>
+  <Namae_DevSettingDesc_DebugViewSettings_writeTotalSnowDepth>It writes the current diagnostic value or list onto the map or screen without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeTotalSnowDepth>
+  <Namae_DevSettingDesc_DebugViewSettings_writeCanReachColony>It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeCanReachColony>
+  <Namae_DevSettingDesc_DebugViewSettings_writeMentalStateCalcs>It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeMentalStateCalcs>
+  <Namae_DevSettingDesc_DebugViewSettings_writeWind>It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeWind>
+  <Namae_DevSettingDesc_DebugViewSettings_writeTerrain>It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeTerrain>
+  <Namae_DevSettingDesc_DebugViewSettings_writeApparelScore>It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeApparelScore>
+  <Namae_DevSettingDesc_DebugViewSettings_writeWorkSettings>It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeWorkSettings>
+  <Namae_DevSettingDesc_DebugViewSettings_writeSkyManager>It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeSkyManager>
+  <Namae_DevSettingDesc_DebugViewSettings_writeMemoryUsage>It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeMemoryUsage>
+  <Namae_DevSettingDesc_DebugViewSettings_writeMapGameConditions>It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeMapGameConditions>
+  <Namae_DevSettingDesc_DebugViewSettings_writeAttackTargets>It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeAttackTargets>
+  <Namae_DevSettingDesc_DebugViewSettings_writeRopesAndPens>It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeRopesAndPens>
+  <Namae_DevSettingDesc_DebugViewSettings_writeRoomRoles>It displays the current diagnostic value or state without changing the value being inspected.</Namae_DevSettingDesc_DebugViewSettings_writeRoomRoles>
+  <Namae_DevSettingDesc_DebugViewSettings_logIncapChance>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logIncapChance>
+  <Namae_DevSettingDesc_DebugViewSettings_logInput>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logInput>
+  <Namae_DevSettingDesc_DebugViewSettings_logApparelGeneration>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logApparelGeneration>
+  <Namae_DevSettingDesc_DebugViewSettings_logLordToilTransitions>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logLordToilTransitions>
+  <Namae_DevSettingDesc_DebugViewSettings_logGrammarResolution>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logGrammarResolution>
+  <Namae_DevSettingDesc_DebugViewSettings_logCombatLogMouseover>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logCombatLogMouseover>
+  <Namae_DevSettingDesc_DebugViewSettings_logCauseOfDeath>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logCauseOfDeath>
+  <Namae_DevSettingDesc_DebugViewSettings_logMapLoad>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logMapLoad>
+  <Namae_DevSettingDesc_DebugViewSettings_logTutor>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logTutor>
+  <Namae_DevSettingDesc_DebugViewSettings_logSignals>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logSignals>
+  <Namae_DevSettingDesc_DebugViewSettings_logWorldPawnGC>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logWorldPawnGC>
+  <Namae_DevSettingDesc_DebugViewSettings_logTaleRecording>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logTaleRecording>
+  <Namae_DevSettingDesc_DebugViewSettings_logHourlyScreenshot>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logHourlyScreenshot>
+  <Namae_DevSettingDesc_DebugViewSettings_logFilthSummary>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logFilthSummary>
+  <Namae_DevSettingDesc_DebugViewSettings_logCarriedBetweenJobs>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logCarriedBetweenJobs>
+  <Namae_DevSettingDesc_DebugViewSettings_logComplexGenPoints>It writes related runtime events to the log for diagnosis and may produce many messages while enabled.</Namae_DevSettingDesc_DebugViewSettings_logComplexGenPoints>
+  <Namae_DevSettingDesc_DebugViewSettings_saveGravshipRenders>This developer option should be turned off after testing.</Namae_DevSettingDesc_DebugViewSettings_saveGravshipRenders>
+  <Namae_DevSettingDesc_DebugViewSettings_debugApparelOptimize>This developer option should be turned off after testing.</Namae_DevSettingDesc_DebugViewSettings_debugApparelOptimize>
+  <Namae_DevSettingDesc_DebugViewSettings_disableGravshipRenderShader>This developer option should be turned off after testing.</Namae_DevSettingDesc_DebugViewSettings_disableGravshipRenderShader>
+  <Namae_DevSettingDesc_DebugViewSettings_showAllRoomStats>This adds developer-only information to the interface without changing the underlying simulation.</Namae_DevSettingDesc_DebugViewSettings_showAllRoomStats>
+  <Namae_DevSettingDesc_DebugViewSettings_showFloatMenuWorkGivers>This adds developer-only information to the interface without changing the underlying simulation.</Namae_DevSettingDesc_DebugViewSettings_showFloatMenuWorkGivers>
+  <Namae_DevSettingDesc_DebugViewSettings_neverForceNormalSpeed>This developer option should be turned off after testing.</Namae_DevSettingDesc_DebugViewSettings_neverForceNormalSpeed>
+  <Namae_DevSettingDesc_DebugViewSettings_showArchitectMenuOrder>This adds developer-only information to the interface without changing the underlying simulation.</Namae_DevSettingDesc_DebugViewSettings_showArchitectMenuOrder>
+  <Namae_DevSettingDesc_DebugViewSettings_showTpsCounter>This adds developer-only information to the interface without changing the underlying simulation.</Namae_DevSettingDesc_DebugViewSettings_showTpsCounter>
+  <Namae_DevSettingDesc_DebugViewSettings_showFpsCounter>This adds developer-only information to the interface without changing the underlying simulation.</Namae_DevSettingDesc_DebugViewSettings_showFpsCounter>
+  <Namae_DevSettingDesc_DebugViewSettings_showMemoryInfo>This adds developer-only information to the interface without changing the underlying simulation.</Namae_DevSettingDesc_DebugViewSettings_showMemoryInfo>
   <Namae_DevSettingDesc_DebugGenerationSettings_prefabCopyTerrain>Includes terrain cells when copying a prefab. Pasting the prefab can overwrite terrain in the destination area.</Namae_DevSettingDesc_DebugGenerationSettings_prefabCopyTerrain>
   <Namae_DevSettingDesc_DebugGenerationSettings_prefabCopyAllThings>Includes all Things in the selected area when copying a prefab, including objects normally excluded by filters. Pasting creates copies in the destination.</Namae_DevSettingDesc_DebugGenerationSettings_prefabCopyAllThings>
-  <Namae_DevOutputDesc_PermanentInjuryCalculations>Calculates and outputs a diagnostic report for Permanent Injury Calculations. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PermanentInjuryCalculations>
-  <Namae_DevOutputDesc_ManhunterResults>Calculates and outputs a diagnostic report for Manhunter Results. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ManhunterResults>
-  <Namae_DevOutputDesc_ApparelValidLifeStages>Calculates and outputs a diagnostic report for Apparel Valid Life Stages. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ApparelValidLifeStages>
-  <Namae_DevOutputDesc_DifficultyDetails>Calculates and outputs a diagnostic report for Difficulty Details. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_DifficultyDetails>
-  <Namae_DevOutputDesc_MechClusterBuildingSelection>Calculates and outputs a diagnostic report for Mech Cluster Building Selection. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_MechClusterBuildingSelection>
-  <Namae_DevOutputDesc_ApparelPairs>Runs a diagnostic sample or calculation for Apparel Pairs and outputs the results. It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_ApparelPairs>
-  <Namae_DevOutputDesc_ApparelPairsByThing>Runs a diagnostic sample or calculation for Apparel Pairs By Thing and outputs the results. It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_ApparelPairsByThing>
-  <Namae_DevOutputDesc_PawnGroupsMade>Calculates and outputs a diagnostic report for Pawn Groups Made. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PawnGroupsMade>
-  <Namae_DevOutputDesc_WeaponPairs>Runs a diagnostic sample or calculation for Weapon Pairs and outputs the results. It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_WeaponPairs>
-  <Namae_DevOutputDesc_WeaponPairsByThing>Runs a diagnostic sample or calculation for Weapon Pairs By Thing and outputs the results. It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_WeaponPairsByThing>
-  <Namae_DevOutputDesc_QualityGenerationData>Runs a diagnostic sample or calculation for Quality Generation Data and outputs the results. It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_QualityGenerationData>
-  <Namae_DevOutputDesc_StockGenerationAnimals>Calculates and outputs a diagnostic report for Stock Generation Animals. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_StockGenerationAnimals>
-  <Namae_DevOutputDesc_PopulationIntents>Calculates and outputs a diagnostic report for Population Intents. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PopulationIntents>
-  <Namae_DevOutputDesc_TechprintsFromFactions>Calculates and outputs a diagnostic report for Techprints From Factions. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TechprintsFromFactions>
-  <Namae_DevOutputDesc_TechprintsFromFactionsChances>Calculates and outputs a diagnostic report for Techprints From Factions Chances. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TechprintsFromFactionsChances>
-  <Namae_DevOutputDesc_VisitorGiftChance>Calculates and outputs a diagnostic report for Visitor Gift Chance. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_VisitorGiftChance>
-  <Namae_DevOutputDesc_WallStuffs>Outputs a diagnostic list for Wall Stuffs from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_WallStuffs>
-  <Namae_DevOutputDesc_BeggarQuestItems>Calculates and outputs a diagnostic report for Beggar Quest Items. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BeggarQuestItems>
-  <Namae_DevOutputDesc_StunChances>Calculates and outputs a diagnostic report for Stun Chances. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_StunChances>
-  <Namae_DevOutputDesc_QuestRewardsSampled>Runs a diagnostic sample or calculation for Quest Rewards Sampled and outputs the results. It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_QuestRewardsSampled>
-  <Namae_DevOutputDesc_QuestDefs>Outputs a diagnostic list for Quest Defs from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_QuestDefs>
-  <Namae_DevOutputDesc_QuestSelectionWeightsNow>Calculates and outputs a diagnostic report for Quest Selection Weights Now. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_QuestSelectionWeightsNow>
-  <Namae_DevOutputDesc_DecreeSelectionWeightsNow>Calculates and outputs a diagnostic report for Decree Selection Weights Now. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_DecreeSelectionWeightsNow>
-  <Namae_DevOutputDesc_RoyalTitles>Calculates and outputs a diagnostic report for Royal Titles. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_RoyalTitles>
-  <Namae_DevOutputDesc_RoyalFavorAvailability>Calculates and outputs a diagnostic report for Honor Availability (slow). It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_RoyalFavorAvailability>
-  <Namae_DevOutputDesc_Plants>Outputs a diagnostic list for Plants from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_Plants>
-  <Namae_DevOutputDesc_PlantCurrentProportions>Calculates and outputs a diagnostic report for Plant Current Proportions. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PlantCurrentProportions>
-  <Namae_DevOutputDesc_Biomes>Outputs a diagnostic list for Biomes from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_Biomes>
-  <Namae_DevOutputDesc_BiomeAnimalsSpawnChances>Calculates and outputs a diagnostic report for Biome Animals Spawn Chances. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BiomeAnimalsSpawnChances>
-  <Namae_DevOutputDesc_BiomeAnimalsTypicalCounts>Calculates and outputs a diagnostic report for Biome Animals Typical Counts. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BiomeAnimalsTypicalCounts>
-  <Namae_DevOutputDesc_BiomePlantsExpectedCount>Outputs a diagnostic list for Biome Plants Expected Count from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_BiomePlantsExpectedCount>
-  <Namae_DevOutputDesc_AnimalWildCountsOnMap>Calculates and outputs a diagnostic report for Animal Wild Counts On Map. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_AnimalWildCountsOnMap>
-  <Namae_DevOutputDesc_PlantCountsOnMap>Calculates and outputs a diagnostic report for Plant Counts On Map. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PlantCountsOnMap>
-  <Namae_DevOutputDesc_WeaponClasses>Calculates and outputs a diagnostic report for Weapon Classes. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_WeaponClasses>
-  <Namae_DevOutputDesc_WeaponsRanged>Outputs a diagnostic list for Weapons Ranged from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_WeaponsRanged>
-  <Namae_DevOutputDesc_Turrets>Calculates and outputs a diagnostic report for Turrets. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_Turrets>
-  <Namae_DevOutputDesc_WeaponsMelee>Outputs a diagnostic list for Weapons Melee from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_WeaponsMelee>
-  <Namae_DevOutputDesc_Tools>Outputs a diagnostic list for Tools from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_Tools>
-  <Namae_DevOutputDesc_ResearchProjects>Outputs a diagnostic list for Research Projects from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_ResearchProjects>
-  <Namae_DevOutputDesc_ThingsExistingList>Outputs a diagnostic list for Things Existing List from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_ThingsExistingList>
-  <Namae_DevOutputDesc_TickRates>Calculates and outputs a diagnostic report for Tick Rates. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TickRates>
-  <Namae_DevOutputDesc_ThingFillageAndPassability>Calculates and outputs a diagnostic report for Thing Fillage And Passability. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingFillageAndPassability>
-  <Namae_DevOutputDesc_ThingPathCosts>Calculates and outputs a diagnostic report for Thing Path Costs. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingPathCosts>
-  <Namae_DevOutputDesc_ThingDamageData>Calculates and outputs a diagnostic report for Thing Damage Data. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingDamageData>
-  <Namae_DevOutputDesc_UnfinishedThings>Calculates and outputs a diagnostic report for Unfinished Things. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_UnfinishedThings>
-  <Namae_DevOutputDesc_ThingMasses>Calculates and outputs a diagnostic report for Thing Masses. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingMasses>
-  <Namae_DevOutputDesc_ThingFillPercents>Calculates and outputs a diagnostic report for Thing Fill Percents. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingFillPercents>
-  <Namae_DevOutputDesc_ThingNutritions>Calculates and outputs a diagnostic report for Thing Nutritions. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingNutritions>
-  <Namae_DevOutputDesc_Bodies>Outputs a diagnostic list for Bodies from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_Bodies>
-  <Namae_DevOutputDesc_InstallableBodyParts>Calculates and outputs a diagnostic report for Installable Body Parts. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_InstallableBodyParts>
-  <Namae_DevOutputDesc_BodyParts>Calculates and outputs a diagnostic report for Body Parts. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BodyParts>
-  <Namae_DevOutputDesc_Surgeries>Calculates and outputs a diagnostic report for Surgeries. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_Surgeries>
-  <Namae_DevOutputDesc_HitsToKill>Calculates and outputs a diagnostic report for Hits To Kill. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_HitsToKill>
-  <Namae_DevOutputDesc_Prosthetics>Calculates and outputs a diagnostic report for Prosthetics. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_Prosthetics>
-  <Namae_DevOutputDesc_TranshumanistBodyParts>Calculates and outputs a diagnostic report for Transhumanist Body Parts. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TranshumanistBodyParts>
-  <Namae_DevOutputDesc_Infections>Calculates and outputs a diagnostic report for Infections. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_Infections>
-  <Namae_DevOutputDesc_InfectionSimulator>Runs a diagnostic sample or calculation for Infection Simulator and outputs the results. It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_InfectionSimulator>
-  <Namae_DevOutputDesc_JoyGivers>Calculates and outputs a diagnostic report for Joy Givers. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_JoyGivers>
-  <Namae_DevOutputDesc_JoyKinds>Calculates and outputs a diagnostic report for Joy Kinds. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_JoyKinds>
-  <Namae_DevOutputDesc_JoyJobs>Calculates and outputs a diagnostic report for Joy Jobs. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_JoyJobs>
-  <Namae_DevOutputDesc_DrawerTypes>Calculates and outputs a diagnostic report for Drawer Types. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_DrawerTypes>
-  <Namae_DevOutputDesc_DynamicDrawnThingsNow>Calculates and outputs a diagnostic report for Dynamic Drawn Things Now. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_DynamicDrawnThingsNow>
-  <Namae_DevOutputDesc_DynamicDrawnThingsByCategoryNow>Calculates and outputs a diagnostic report for Dynamic Drawn Things By Category Now. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_DynamicDrawnThingsByCategoryNow>
-  <Namae_DevOutputDesc_MiningResourceGeneration>Calculates and outputs a diagnostic report for Mining Resource Generation. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_MiningResourceGeneration>
-  <Namae_DevOutputDesc_NaturalRocks>Calculates and outputs a diagnostic report for Natural Rocks. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_NaturalRocks>
-  <Namae_DevOutputDesc_AncientJunk>Calculates and outputs a diagnostic report for Ancient Junk. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_AncientJunk>
-  <Namae_DevOutputDesc_MeditationFoci>Calculates and outputs a diagnostic report for Meditation Foci. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_MeditationFoci>
-  <Namae_DevOutputDesc_DefaultStuffs>Outputs a diagnostic list for Default Stuffs from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_DefaultStuffs>
-  <Namae_DevOutputDesc_Beauties>Calculates and outputs a diagnostic report for Beauties. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_Beauties>
-  <Namae_DevOutputDesc_StuffBeauty>Calculates and outputs a diagnostic report for Stuff Beauty. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_StuffBeauty>
-  <Namae_DevOutputDesc_ThingsPowerAndHeat>Calculates and outputs a diagnostic report for Things Power And Heat. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingsPowerAndHeat>
-  <Namae_DevOutputDesc_FoodPoisonChances>Calculates and outputs a diagnostic report for Food Poison Chances. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_FoodPoisonChances>
-  <Namae_DevOutputDesc_TechLevels>Outputs a diagnostic list for Tech Levels from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_TechLevels>
-  <Namae_DevOutputDesc_Stuffs>Outputs a diagnostic list for Stuffs from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_Stuffs>
-  <Namae_DevOutputDesc_BurningAndSmeltingThings>Calculates and outputs a diagnostic report for Burning And Smelting Things. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BurningAndSmeltingThings>
-  <Namae_DevOutputDesc_Medicines>Outputs a diagnostic list for Medicines from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_Medicines>
-  <Namae_DevOutputDesc_ShootingAccuracy>Calculates and outputs a diagnostic report for Shooting Accuracy. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ShootingAccuracy>
-  <Namae_DevOutputDesc_TemperatureData>Calculates and outputs a diagnostic report for Temperature Data. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TemperatureData>
-  <Namae_DevOutputDesc_TemperatureOverlayColors>Calculates and outputs a diagnostic report for Temperature Overlay Colors. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TemperatureOverlayColors>
-  <Namae_DevOutputDesc_WeatherChances>Calculates and outputs a diagnostic report for Weather Chances. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_WeatherChances>
-  <Namae_DevOutputDesc_WeatherCommonalities>Calculates and outputs a diagnostic report for Weather Commonalities. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_WeatherCommonalities>
-  <Namae_DevOutputDesc_CelestialGlow>Calculates and outputs a diagnostic report for Celestial Glow. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_CelestialGlow>
-  <Namae_DevOutputDesc_SunAngle>Calculates and outputs a diagnostic report for Sun Angle. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_SunAngle>
-  <Namae_DevOutputDesc_FallColor>Calculates and outputs a diagnostic report for Fall Color. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_FallColor>
-  <Namae_DevOutputDesc_PawnsListAllOnMap>Outputs a diagnostic list for Pawns List All On Map from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_PawnsListAllOnMap>
-  <Namae_DevOutputDesc_WindSpeeds>Calculates and outputs a diagnostic report for Wind Speeds. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_WindSpeeds>
-  <Namae_DevOutputDesc_MapPawnsList>Outputs a diagnostic list for Map Pawns List from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_MapPawnsList>
-  <Namae_DevOutputDesc_Lords>Outputs a diagnostic list for Lords from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_Lords>
-  <Namae_DevOutputDesc_LogEnroute>Calculates and outputs a diagnostic report for Log Enroute. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_LogEnroute>
-  <Namae_DevOutputDesc_BodyPartTagGroups>Calculates and outputs a diagnostic report for Body Part Tag Groups. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BodyPartTagGroups>
-  <Namae_DevOutputDesc_MinifiableTags>Calculates and outputs a diagnostic report for Minifiable Tags. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_MinifiableTags>
-  <Namae_DevOutputDesc_ThingSetMakerTest>Runs a diagnostic sample or calculation for Thing Set Maker Test and outputs the results. It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_ThingSetMakerTest>
-  <Namae_DevOutputDesc_ThingSetMakerPossibleDefs>Outputs a diagnostic list for Thing Set Maker Possible Defs from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_ThingSetMakerPossibleDefs>
-  <Namae_DevOutputDesc_ThingSetMakerSampled>Runs a diagnostic sample or calculation for Thing Set Maker Sampled and outputs the results. It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_ThingSetMakerSampled>
-  <Namae_DevOutputDesc_RewardsGeneration>Calculates and outputs a diagnostic report for Rewards Generation. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_RewardsGeneration>
-  <Namae_DevOutputDesc_RewardsGenerationSampled>Runs a diagnostic sample or calculation for Rewards Generation Sampled and outputs the results. It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_RewardsGenerationSampled>
-  <Namae_DevOutputDesc_WorkDisables>Outputs a diagnostic list for Work Disables from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_WorkDisables>
-  <Namae_DevOutputDesc_FoodPreferability>Outputs a diagnostic list for Food Preferability from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_FoodPreferability>
-  <Namae_DevOutputDesc_IngestibleMaxSatisfiedTitle>Calculates and outputs a diagnostic report for Ingestible Max Satisfied Title. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_IngestibleMaxSatisfiedTitle>
-  <Namae_DevOutputDesc_AbilityCosts>Outputs a diagnostic list for Ability Costs from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_AbilityCosts>
-  <Namae_DevOutputDesc_SitePartDefs>Outputs a diagnostic list for Site Part Defs from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_SitePartDefs>
-  <Namae_DevOutputDesc_MapDanger>Calculates and outputs a diagnostic report for Map Danger. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_MapDanger>
-  <Namae_DevOutputDesc_GenSteps>Calculates and outputs a diagnostic report for Gen Steps. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_GenSteps>
-  <Namae_DevOutputDesc_WorldGenSteps>Calculates and outputs a diagnostic report for World Gen Steps. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_WorldGenSteps>
-  <Namae_DevOutputDesc_ShuttleDefsToAvoid>Outputs a diagnostic list for Shuttle Defs To Avoid from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_ShuttleDefsToAvoid>
-  <Namae_DevOutputDesc_RitualDuration>Calculates and outputs a diagnostic report for Ritual Duration. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_RitualDuration>
-  <Namae_DevOutputDesc_PlayerWealth>Calculates and outputs a diagnostic report for Player Wealth. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PlayerWealth>
-  <Namae_DevOutputDesc_MemesAndPrecepts>Calculates and outputs a diagnostic report for Memes And Precepts. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_MemesAndPrecepts>
-  <Namae_DevOutputDesc_GenerateGeneSetsX10>Runs a diagnostic sample or calculation for Generate Gene Sets X10 and outputs the results. It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_GenerateGeneSetsX10>
-  <Namae_DevOutputDesc_Genes>Outputs a diagnostic list for Genes from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_Genes>
-  <Namae_DevOutputDesc_Xenotypes>Outputs a diagnostic list for Xenotypes from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_Xenotypes>
-  <Namae_DevOutputDesc_PreceptDefs>Outputs a diagnostic list for Precept Defs from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_PreceptDefs>
-  <Namae_DevOutputDesc_ThingTradeTags>Calculates and outputs a diagnostic report for Thing Trade Tags. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingTradeTags>
-  <Namae_DevOutputDesc_StructureColorDefs>Outputs a diagnostic list for Structure Color Defs from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_StructureColorDefs>
-  <Namae_DevOutputDesc_PsychicRituals>Calculates and outputs a diagnostic report for Psychic Rituals. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PsychicRituals>
-  <Namae_DevOutputDesc_AnalysisDetails>Calculates and outputs a diagnostic report for Analysis Details. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_AnalysisDetails>
-  <Namae_DevOutputDesc_RelicThings>Calculates and outputs a diagnostic report for Relic Things. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_RelicThings>
-  <Namae_DevOutputDesc_RelicMarketValues>Calculates and outputs a diagnostic report for Relic Market Values. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_RelicMarketValues>
-  <Namae_DevOutputDesc_RelicStuffs>Outputs a diagnostic list for Relic Stuffs from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_RelicStuffs>
-  <Namae_DevOutputDesc_CollectionsMemoryUsage>Calculates and outputs a diagnostic report for Collections Memory Usage. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_CollectionsMemoryUsage>
-  <Namae_DevOutputDesc_Landmarks>Outputs a diagnostic list for Landmarks from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_Landmarks>
-  <Namae_DevOutputDesc_AdjacentDistanceBetweenLayerTiles>Calculates and outputs a diagnostic report for Adjacent Distance Between Layer Tiles. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_AdjacentDistanceBetweenLayerTiles>
-  <Namae_DevOutputDesc_LogAnyPlayerHomeMap>Calculates and outputs a diagnostic report for Log Any Player Home Map. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_LogAnyPlayerHomeMap>
-  <Namae_DevOutputDesc_GravshipBuildingChecklist>Calculates and outputs a diagnostic report for Gravship Building Checklist. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_GravshipBuildingChecklist>
-  <Namae_DevOutputDesc_AnimalSpecialTrainables>Calculates and outputs a diagnostic report for Animal Special Trainables. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_AnimalSpecialTrainables>
-  <Namae_DevOutputDesc_KeyStrings>Calculates and outputs a diagnostic report for Key Strings. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_KeyStrings>
-  <Namae_DevOutputDesc_DefNames>Outputs a diagnostic list for Def Names from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_DefNames>
-  <Namae_DevOutputDesc_DefNamesAll>Outputs a diagnostic list for Def Names All from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_DefNamesAll>
-  <Namae_DevOutputDesc_DefLabels>Outputs a diagnostic list for Def Labels from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_DefLabels>
-  <Namae_DevOutputDesc_BestThingRequestGroup>Calculates and outputs a diagnostic report for Best Thing Request Group. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BestThingRequestGroup>
-  <Namae_DevOutputDesc_DamageTest>Runs a diagnostic sample or calculation for Damage Test and outputs the results. It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_DamageTest>
-  <Namae_DevOutputDesc_PlayerHasGravEngineTest>Runs a diagnostic sample or calculation for Player Has Grav Engine Test and outputs the results. It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_PlayerHasGravEngineTest>
-  <Namae_DevOutputDesc_Terrains>Outputs a diagnostic list for Terrains from the currently loaded definitions and game data. It reads the data without modifying it.</Namae_DevOutputDesc_Terrains>
-  <Namae_DevOutputDesc_TerrainAffordances>Calculates and outputs a diagnostic report for Terrain Affordances. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TerrainAffordances>
-  <Namae_DevOutputDesc_WildMissResults>Calculates and outputs a diagnostic report for Wild Miss Results. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_WildMissResults>
-  <Namae_DevOutputDesc_ThingPathCostsIgnoreRepeaters>Calculates and outputs a diagnostic report for Thing Path Costs Ignore Repeaters. It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingPathCostsIgnoreRepeaters>
-  <Namae_DevOutputDesc_GrowthMomentFlavor>Generates example text for Growth Moment Flavor and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_GrowthMomentFlavor>
-  <Namae_DevOutputDesc_PodContentsPossibleDefs>Calculates or samples incident data for Pod Contents Possible Defs and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_PodContentsPossibleDefs>
-  <Namae_DevOutputDesc_PodContentsTest>Calculates or samples incident data for Pod Contents Test and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_PodContentsTest>
-  <Namae_DevOutputDesc_PeaceTalksChances>Calculates or samples incident data for Peace Talks Chances and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_PeaceTalksChances>
-  <Namae_DevOutputDesc_MissionAncientComplex>Outputs a diagnostic report for Mission Ancient Complex from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_MissionAncientComplex>
-  <Namae_DevOutputDesc_Bossgroups>Outputs a diagnostic report for Bossgroups from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_Bossgroups>
-  <Namae_DevOutputDesc_ApparelByStuff>Outputs a diagnostic report for Apparel By Stuff from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_ApparelByStuff>
-  <Namae_DevOutputDesc_ApparelArmor>Outputs a diagnostic report for Apparel Armor from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_ApparelArmor>
-  <Namae_DevOutputDesc_ApparelInsulation>Outputs a diagnostic report for Apparel Insulation from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_ApparelInsulation>
-  <Namae_DevOutputDesc_ApparelCountsForNudity>Outputs a diagnostic report for Apparel Counts For Nudity from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_ApparelCountsForNudity>
-  <Namae_DevOutputDesc_RecipeSkills>Outputs a diagnostic report for Recipe Skills from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_RecipeSkills>
-  <Namae_DevOutputDesc_Drugs>Outputs a diagnostic report for Drugs from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_Drugs>
-  <Namae_DevOutputDesc_Wool>Outputs a diagnostic report for Wool from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_Wool>
-  <Namae_DevOutputDesc_AnimalEconomy>Outputs a diagnostic report for Animal Economy from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalEconomy>
-  <Namae_DevOutputDesc_AnimalBreeding>Outputs a diagnostic report for Animal Breeding from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalBreeding>
-  <Namae_DevOutputDesc_Buildings>Outputs a diagnostic report for Buildings from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_Buildings>
-  <Namae_DevOutputDesc_Crops>Outputs a diagnostic report for Crops from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_Crops>
-  <Namae_DevOutputDesc_ItemAndBuildingAcquisition>Outputs a diagnostic report for Item And Building Acquisition from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_ItemAndBuildingAcquisition>
-  <Namae_DevOutputDesc_ItemAccessibility>Outputs a diagnostic report for Item Accessibility from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_ItemAccessibility>
-  <Namae_DevOutputDesc_ThingSetMakerTags>Outputs a diagnostic report for Thing Set Maker Tags from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_ThingSetMakerTags>
-  <Namae_DevOutputDesc_ThingSmeltProducts>Outputs a diagnostic report for Thing Smelt Products from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_ThingSmeltProducts>
-  <Namae_DevOutputDesc_Recipes>Outputs a diagnostic report for Recipes from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_Recipes>
-  <Namae_DevOutputDesc_Floors>Outputs a diagnostic report for Floors from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_Floors>
-  <Namae_DevOutputDesc_HediffsPriceImpact>Outputs a diagnostic report for Hediffs Price Impact from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_HediffsPriceImpact>
-  <Namae_DevOutputDesc_RoamingVsEconomy>Outputs a diagnostic report for Roaming Vs Economy from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_RoamingVsEconomy>
-  <Namae_DevOutputDesc_ArchonexusAllowedItems>Outputs a diagnostic report for Archonexus Allowed Items from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_ArchonexusAllowedItems>
-  <Namae_DevOutputDesc_RewardTags>Outputs a diagnostic report for Reward Tags from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_RewardTags>
-  <Namae_DevOutputDesc_AllFactions>Outputs a diagnostic report for All Factions from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_AllFactions>
-  <Namae_DevOutputDesc_AllFactionsToRemove>Outputs a diagnostic report for All Factions To Remove from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_AllFactionsToRemove>
-  <Namae_DevOutputDesc_AllFactionsFromPawns>Outputs a diagnostic report for All Factions From Pawns from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_AllFactionsFromPawns>
-  <Namae_DevOutputDesc_IncidentChances>Calculates or samples incident data for Incident Chances and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_IncidentChances>
-  <Namae_DevOutputDesc_IncidentChancesSampled>Calculates or samples incident data for Incident Chances Sampled and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_IncidentChancesSampled>
-  <Namae_DevOutputDesc_FutureIncidents>Calculates or samples incident data for Future Incidents and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_FutureIncidents>
-  <Namae_DevOutputDesc_FutureIncidentsCurrentMap>Calculates or samples incident data for Future Incidents Current Map and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_FutureIncidentsCurrentMap>
-  <Namae_DevOutputDesc_IncidentTargetsList>Calculates or samples incident data for Incident Targets List and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_IncidentTargetsList>
-  <Namae_DevOutputDesc_MinThreatPoints>Calculates or samples incident data for Min Threat Points and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_MinThreatPoints>
-  <Namae_DevOutputDesc_CurrentThreatPoints>Calculates or samples incident data for Current Threat Points and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_CurrentThreatPoints>
-  <Namae_DevOutputDesc_PawnArrivalCandidates>Calculates or samples incident data for Pawn Arrival Candidates and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_PawnArrivalCandidates>
-  <Namae_DevOutputDesc_TraderKinds>Calculates or samples incident data for Trader Kinds and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_TraderKinds>
-  <Namae_DevOutputDesc_TraderKindThings>Calculates or samples incident data for Trader Kind Things and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_TraderKindThings>
-  <Namae_DevOutputDesc_TraderStockMarketValues>Calculates or samples incident data for Trader Stock Market Values and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_TraderStockMarketValues>
-  <Namae_DevOutputDesc_TraderStockGeneration>Calculates or samples incident data for Trader Stock Generation and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_TraderStockGeneration>
-  <Namae_DevOutputDesc_TraderStockGeneratorsDefs>Calculates or samples incident data for Trader Stock Generators Defs and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_TraderStockGeneratorsDefs>
-  <Namae_DevOutputDesc_TraderAnimalTags>Calculates or samples incident data for Trader Animal Tags and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_TraderAnimalTags>
-  <Namae_DevOutputDesc_PawnGroupGenSampled>Calculates or samples incident data for Pawn Group Gen Sampled and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_PawnGroupGenSampled>
-  <Namae_DevOutputDesc_RaidFactionSampled>Calculates or samples incident data for Raid Faction Sampled and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_RaidFactionSampled>
-  <Namae_DevOutputDesc_RaidStrategySampled>Calculates or samples incident data for Raid Strategy Sampled and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_RaidStrategySampled>
-  <Namae_DevOutputDesc_RaidArrivemodeSampled>Calculates or samples incident data for Raid Arrivemode Sampled and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_RaidArrivemodeSampled>
-  <Namae_DevOutputDesc_ThreatsGenerator>Calculates or samples incident data for Threats Generator and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_ThreatsGenerator>
-  <Namae_DevOutputDesc_RaidsInfoSampled>Calculates or samples incident data for Raids Info Sampled and outputs the result. It does not trigger the incident on the current map.</Namae_DevOutputDesc_RaidsInfoSampled>
-  <Namae_DevOutputDesc_PawnKindsBasics>Outputs a diagnostic report for Pawn Kinds Basics from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_PawnKindsBasics>
-  <Namae_DevOutputDesc_PawnKindsWeaponUsage>Outputs a diagnostic report for Pawn Kinds Weapon Usage from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_PawnKindsWeaponUsage>
-  <Namae_DevOutputDesc_PawnKindsApparelUsage>Outputs a diagnostic report for Pawn Kinds Apparel Usage from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_PawnKindsApparelUsage>
-  <Namae_DevOutputDesc_PawnKindsTechHediffUsage>Outputs a diagnostic report for Pawn Kinds Tech Hediff Usage from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_PawnKindsTechHediffUsage>
-  <Namae_DevOutputDesc_PawnKindGearSampled>Outputs a diagnostic report for Pawn Kind Gear Sampled from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_PawnKindGearSampled>
-  <Namae_DevOutputDesc_PawnWorkDisablesSampled>Outputs a diagnostic report for Pawn Work Disables Sampled from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_PawnWorkDisablesSampled>
-  <Namae_DevOutputDesc_LivePawnsInspirationChances>Outputs a diagnostic report for Live Pawns Inspiration Chances from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_LivePawnsInspirationChances>
-  <Namae_DevOutputDesc_RacesFoodConsumption>Outputs a diagnostic report for Races Food Consumption from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_RacesFoodConsumption>
-  <Namae_DevOutputDesc_RacesButchery>Outputs a diagnostic report for Races Butchery from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_RacesButchery>
-  <Namae_DevOutputDesc_AnimalsBasics>Outputs a diagnostic report for Animals Basics from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalsBasics>
-  <Namae_DevOutputDesc_AnimalPointsToHuntOrSlaughter>Outputs a diagnostic report for Animal Points To Hunt Or Slaughter from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalPointsToHuntOrSlaughter>
-  <Namae_DevOutputDesc_AnimalCombatBalance>Outputs a diagnostic report for Animal Combat Balance from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalCombatBalance>
-  <Namae_DevOutputDesc_Mechanoids>Outputs a diagnostic report for Mechanoids from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_Mechanoids>
-  <Namae_DevOutputDesc_AnimalTradeTags>Outputs a diagnostic report for Animal Trade Tags from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalTradeTags>
-  <Namae_DevOutputDesc_AnimalBehavior>Outputs a diagnostic report for Animal Behavior from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalBehavior>
-  <Namae_DevOutputDesc_AnimalsEcosystem>Outputs a diagnostic report for Animals Ecosystem from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalsEcosystem>
-  <Namae_DevOutputDesc_MentalBreaks>Outputs a diagnostic report for Mental Breaks from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_MentalBreaks>
-  <Namae_DevOutputDesc_Thoughts>Outputs a diagnostic report for Thoughts from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_Thoughts>
-  <Namae_DevOutputDesc_IdeoThoughts>Outputs a diagnostic report for Ideo Thoughts from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_IdeoThoughts>
-  <Namae_DevOutputDesc_TraitsSampled>Outputs a diagnostic report for Traits Sampled from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_TraitsSampled>
-  <Namae_DevOutputDesc_BackstoryCountsPerTag>Outputs a diagnostic report for Backstory Counts Per Tag from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_BackstoryCountsPerTag>
-  <Namae_DevOutputDesc_ListSolidBackstories>Outputs a diagnostic report for List Solid Backstories from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_ListSolidBackstories>
-  <Namae_DevOutputDesc_ShowBeardFrequency>Outputs a diagnostic report for Show Beard Frequency from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_ShowBeardFrequency>
-  <Namae_DevOutputDesc_Entities>Outputs a diagnostic report for Entities from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_Entities>
-  <Namae_DevOutputDesc_WorldPawnRelations>Outputs a diagnostic report for World Pawn Relations from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_WorldPawnRelations>
-  <Namae_DevOutputDesc_VirtualRecords>Outputs a diagnostic report for Virtual Records from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_VirtualRecords>
-  <Namae_DevOutputDesc_LoadedAssets>Collects or tests runtime diagnostics for Loaded Assets and outputs the result. It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_LoadedAssets>
-  <Namae_DevOutputDesc_DynamicDrawThingsList>Collects or tests runtime diagnostics for Dynamic Draw Things List and outputs the result. It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_DynamicDrawThingsList>
-  <Namae_DevOutputDesc_RandByCurveTests>Collects or tests runtime diagnostics for Rand By Curve Tests and outputs the result. It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_RandByCurveTests>
-  <Namae_DevOutputDesc_FlavorfulCombatTest>Generates example text for Flavorful Combat Test and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_FlavorfulCombatTest>
-  <Namae_DevOutputDesc_CubeDescriptions>Generates example text for Cube Descriptions and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_CubeDescriptions>
-  <Namae_DevOutputDesc_VoidSculptureDescriptions>Generates example text for Void Sculpture Descriptions and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_VoidSculptureDescriptions>
-  <Namae_DevOutputDesc_Books>Generates example text for Books and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_Books>
-  <Namae_DevOutputDesc_ArtDescsSpecificTale>Generates example text for Art Descs Specific Tale and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_ArtDescsSpecificTale>
-  <Namae_DevOutputDesc_NamesFromRulepack>Generates example text for Names From Rulepack and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_NamesFromRulepack>
-  <Namae_DevOutputDesc_LandmarkNames>Generates example text for Landmark Names and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_LandmarkNames>
-  <Namae_DevOutputDesc_DatabaseTalesList>Generates example text for Database Tales List and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_DatabaseTalesList>
-  <Namae_DevOutputDesc_DatabaseTalesInterest>Generates example text for Database Tales Interest and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_DatabaseTalesInterest>
-  <Namae_DevOutputDesc_ArtDescsDatabaseTales>Generates example text for Art Descs Database Tales and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_ArtDescsDatabaseTales>
-  <Namae_DevOutputDesc_ArtDescsRandomTales>Generates example text for Art Descs Random Tales and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_ArtDescsRandomTales>
-  <Namae_DevOutputDesc_ArtDescsTaleless>Generates example text for Art Descs Taleless and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_ArtDescsTaleless>
-  <Namae_DevOutputDesc_InteractionLogs>Generates example text for Interaction Logs and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_InteractionLogs>
-  <Namae_DevOutputDesc_WordCount>Generates example text for Word Count and outputs it for review. The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_WordCount>
-  <Namae_DevOutputDesc_ColonistRelativeChance>Outputs a diagnostic report for Colonist Relative Chance from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_ColonistRelativeChance>
-  <Namae_DevOutputDesc_KidnappedPawns>Outputs a diagnostic report for Kidnapped Pawns from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_KidnappedPawns>
-  <Namae_DevOutputDesc_WorldPawnList>Outputs a diagnostic report for World Pawn List from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_WorldPawnList>
-  <Namae_DevOutputDesc_WorldPawnMothballInfo>Outputs a diagnostic report for World Pawn Mothball Info from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_WorldPawnMothballInfo>
-  <Namae_DevOutputDesc_WorldPawnGcBreakdown>Outputs a diagnostic report for World Pawn Gc Breakdown from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_WorldPawnGcBreakdown>
-  <Namae_DevOutputDesc_WorldPawnDotgraph>Outputs a diagnostic report for World Pawn Dotgraph from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_WorldPawnDotgraph>
+  <Namae_DevOutputDesc_PermanentInjuryCalculations>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PermanentInjuryCalculations>
+  <Namae_DevOutputDesc_ManhunterResults>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ManhunterResults>
+  <Namae_DevOutputDesc_ApparelValidLifeStages>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ApparelValidLifeStages>
+  <Namae_DevOutputDesc_DifficultyDetails>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_DifficultyDetails>
+  <Namae_DevOutputDesc_MechClusterBuildingSelection>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_MechClusterBuildingSelection>
+  <Namae_DevOutputDesc_ApparelPairs>It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_ApparelPairs>
+  <Namae_DevOutputDesc_ApparelPairsByThing>It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_ApparelPairsByThing>
+  <Namae_DevOutputDesc_PawnGroupsMade>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PawnGroupsMade>
+  <Namae_DevOutputDesc_WeaponPairs>It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_WeaponPairs>
+  <Namae_DevOutputDesc_WeaponPairsByThing>It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_WeaponPairsByThing>
+  <Namae_DevOutputDesc_QualityGenerationData>It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_QualityGenerationData>
+  <Namae_DevOutputDesc_StockGenerationAnimals>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_StockGenerationAnimals>
+  <Namae_DevOutputDesc_PopulationIntents>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PopulationIntents>
+  <Namae_DevOutputDesc_TechprintsFromFactions>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TechprintsFromFactions>
+  <Namae_DevOutputDesc_TechprintsFromFactionsChances>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TechprintsFromFactionsChances>
+  <Namae_DevOutputDesc_VisitorGiftChance>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_VisitorGiftChance>
+  <Namae_DevOutputDesc_WallStuffs>It reads the data without modifying it.</Namae_DevOutputDesc_WallStuffs>
+  <Namae_DevOutputDesc_BeggarQuestItems>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BeggarQuestItems>
+  <Namae_DevOutputDesc_StunChances>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_StunChances>
+  <Namae_DevOutputDesc_QuestRewardsSampled>It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_QuestRewardsSampled>
+  <Namae_DevOutputDesc_QuestDefs>It reads the data without modifying it.</Namae_DevOutputDesc_QuestDefs>
+  <Namae_DevOutputDesc_QuestSelectionWeightsNow>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_QuestSelectionWeightsNow>
+  <Namae_DevOutputDesc_DecreeSelectionWeightsNow>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_DecreeSelectionWeightsNow>
+  <Namae_DevOutputDesc_RoyalTitles>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_RoyalTitles>
+  <Namae_DevOutputDesc_RoyalFavorAvailability>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_RoyalFavorAvailability>
+  <Namae_DevOutputDesc_Plants>It reads the data without modifying it.</Namae_DevOutputDesc_Plants>
+  <Namae_DevOutputDesc_PlantCurrentProportions>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PlantCurrentProportions>
+  <Namae_DevOutputDesc_Biomes>It reads the data without modifying it.</Namae_DevOutputDesc_Biomes>
+  <Namae_DevOutputDesc_BiomeAnimalsSpawnChances>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BiomeAnimalsSpawnChances>
+  <Namae_DevOutputDesc_BiomeAnimalsTypicalCounts>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BiomeAnimalsTypicalCounts>
+  <Namae_DevOutputDesc_BiomePlantsExpectedCount>It reads the data without modifying it.</Namae_DevOutputDesc_BiomePlantsExpectedCount>
+  <Namae_DevOutputDesc_AnimalWildCountsOnMap>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_AnimalWildCountsOnMap>
+  <Namae_DevOutputDesc_PlantCountsOnMap>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PlantCountsOnMap>
+  <Namae_DevOutputDesc_WeaponClasses>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_WeaponClasses>
+  <Namae_DevOutputDesc_WeaponsRanged>It reads the data without modifying it.</Namae_DevOutputDesc_WeaponsRanged>
+  <Namae_DevOutputDesc_Turrets>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_Turrets>
+  <Namae_DevOutputDesc_WeaponsMelee>It reads the data without modifying it.</Namae_DevOutputDesc_WeaponsMelee>
+  <Namae_DevOutputDesc_Tools>It reads the data without modifying it.</Namae_DevOutputDesc_Tools>
+  <Namae_DevOutputDesc_ResearchProjects>It reads the data without modifying it.</Namae_DevOutputDesc_ResearchProjects>
+  <Namae_DevOutputDesc_ThingsExistingList>It reads the data without modifying it.</Namae_DevOutputDesc_ThingsExistingList>
+  <Namae_DevOutputDesc_TickRates>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TickRates>
+  <Namae_DevOutputDesc_ThingFillageAndPassability>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingFillageAndPassability>
+  <Namae_DevOutputDesc_ThingPathCosts>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingPathCosts>
+  <Namae_DevOutputDesc_ThingDamageData>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingDamageData>
+  <Namae_DevOutputDesc_UnfinishedThings>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_UnfinishedThings>
+  <Namae_DevOutputDesc_ThingMasses>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingMasses>
+  <Namae_DevOutputDesc_ThingFillPercents>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingFillPercents>
+  <Namae_DevOutputDesc_ThingNutritions>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingNutritions>
+  <Namae_DevOutputDesc_Bodies>It reads the data without modifying it.</Namae_DevOutputDesc_Bodies>
+  <Namae_DevOutputDesc_InstallableBodyParts>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_InstallableBodyParts>
+  <Namae_DevOutputDesc_BodyParts>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BodyParts>
+  <Namae_DevOutputDesc_Surgeries>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_Surgeries>
+  <Namae_DevOutputDesc_HitsToKill>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_HitsToKill>
+  <Namae_DevOutputDesc_Prosthetics>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_Prosthetics>
+  <Namae_DevOutputDesc_TranshumanistBodyParts>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TranshumanistBodyParts>
+  <Namae_DevOutputDesc_Infections>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_Infections>
+  <Namae_DevOutputDesc_InfectionSimulator>It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_InfectionSimulator>
+  <Namae_DevOutputDesc_JoyGivers>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_JoyGivers>
+  <Namae_DevOutputDesc_JoyKinds>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_JoyKinds>
+  <Namae_DevOutputDesc_JoyJobs>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_JoyJobs>
+  <Namae_DevOutputDesc_DrawerTypes>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_DrawerTypes>
+  <Namae_DevOutputDesc_DynamicDrawnThingsNow>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_DynamicDrawnThingsNow>
+  <Namae_DevOutputDesc_DynamicDrawnThingsByCategoryNow>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_DynamicDrawnThingsByCategoryNow>
+  <Namae_DevOutputDesc_MiningResourceGeneration>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_MiningResourceGeneration>
+  <Namae_DevOutputDesc_NaturalRocks>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_NaturalRocks>
+  <Namae_DevOutputDesc_AncientJunk>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_AncientJunk>
+  <Namae_DevOutputDesc_MeditationFoci>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_MeditationFoci>
+  <Namae_DevOutputDesc_DefaultStuffs>It reads the data without modifying it.</Namae_DevOutputDesc_DefaultStuffs>
+  <Namae_DevOutputDesc_Beauties>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_Beauties>
+  <Namae_DevOutputDesc_StuffBeauty>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_StuffBeauty>
+  <Namae_DevOutputDesc_ThingsPowerAndHeat>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingsPowerAndHeat>
+  <Namae_DevOutputDesc_FoodPoisonChances>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_FoodPoisonChances>
+  <Namae_DevOutputDesc_TechLevels>It reads the data without modifying it.</Namae_DevOutputDesc_TechLevels>
+  <Namae_DevOutputDesc_Stuffs>It reads the data without modifying it.</Namae_DevOutputDesc_Stuffs>
+  <Namae_DevOutputDesc_BurningAndSmeltingThings>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BurningAndSmeltingThings>
+  <Namae_DevOutputDesc_Medicines>It reads the data without modifying it.</Namae_DevOutputDesc_Medicines>
+  <Namae_DevOutputDesc_ShootingAccuracy>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ShootingAccuracy>
+  <Namae_DevOutputDesc_TemperatureData>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TemperatureData>
+  <Namae_DevOutputDesc_TemperatureOverlayColors>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TemperatureOverlayColors>
+  <Namae_DevOutputDesc_WeatherChances>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_WeatherChances>
+  <Namae_DevOutputDesc_WeatherCommonalities>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_WeatherCommonalities>
+  <Namae_DevOutputDesc_CelestialGlow>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_CelestialGlow>
+  <Namae_DevOutputDesc_SunAngle>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_SunAngle>
+  <Namae_DevOutputDesc_FallColor>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_FallColor>
+  <Namae_DevOutputDesc_PawnsListAllOnMap>It reads the data without modifying it.</Namae_DevOutputDesc_PawnsListAllOnMap>
+  <Namae_DevOutputDesc_WindSpeeds>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_WindSpeeds>
+  <Namae_DevOutputDesc_MapPawnsList>It reads the data without modifying it.</Namae_DevOutputDesc_MapPawnsList>
+  <Namae_DevOutputDesc_Lords>It reads the data without modifying it.</Namae_DevOutputDesc_Lords>
+  <Namae_DevOutputDesc_LogEnroute>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_LogEnroute>
+  <Namae_DevOutputDesc_BodyPartTagGroups>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BodyPartTagGroups>
+  <Namae_DevOutputDesc_MinifiableTags>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_MinifiableTags>
+  <Namae_DevOutputDesc_ThingSetMakerTest>It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_ThingSetMakerTest>
+  <Namae_DevOutputDesc_ThingSetMakerPossibleDefs>It reads the data without modifying it.</Namae_DevOutputDesc_ThingSetMakerPossibleDefs>
+  <Namae_DevOutputDesc_ThingSetMakerSampled>It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_ThingSetMakerSampled>
+  <Namae_DevOutputDesc_RewardsGeneration>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_RewardsGeneration>
+  <Namae_DevOutputDesc_RewardsGenerationSampled>It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_RewardsGenerationSampled>
+  <Namae_DevOutputDesc_WorkDisables>It reads the data without modifying it.</Namae_DevOutputDesc_WorkDisables>
+  <Namae_DevOutputDesc_FoodPreferability>It reads the data without modifying it.</Namae_DevOutputDesc_FoodPreferability>
+  <Namae_DevOutputDesc_IngestibleMaxSatisfiedTitle>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_IngestibleMaxSatisfiedTitle>
+  <Namae_DevOutputDesc_AbilityCosts>It reads the data without modifying it.</Namae_DevOutputDesc_AbilityCosts>
+  <Namae_DevOutputDesc_SitePartDefs>It reads the data without modifying it.</Namae_DevOutputDesc_SitePartDefs>
+  <Namae_DevOutputDesc_MapDanger>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_MapDanger>
+  <Namae_DevOutputDesc_GenSteps>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_GenSteps>
+  <Namae_DevOutputDesc_WorldGenSteps>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_WorldGenSteps>
+  <Namae_DevOutputDesc_ShuttleDefsToAvoid>It reads the data without modifying it.</Namae_DevOutputDesc_ShuttleDefsToAvoid>
+  <Namae_DevOutputDesc_RitualDuration>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_RitualDuration>
+  <Namae_DevOutputDesc_PlayerWealth>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PlayerWealth>
+  <Namae_DevOutputDesc_MemesAndPrecepts>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_MemesAndPrecepts>
+  <Namae_DevOutputDesc_GenerateGeneSetsX10>It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_GenerateGeneSetsX10>
+  <Namae_DevOutputDesc_Genes>It reads the data without modifying it.</Namae_DevOutputDesc_Genes>
+  <Namae_DevOutputDesc_Xenotypes>It reads the data without modifying it.</Namae_DevOutputDesc_Xenotypes>
+  <Namae_DevOutputDesc_PreceptDefs>It reads the data without modifying it.</Namae_DevOutputDesc_PreceptDefs>
+  <Namae_DevOutputDesc_ThingTradeTags>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingTradeTags>
+  <Namae_DevOutputDesc_StructureColorDefs>It reads the data without modifying it.</Namae_DevOutputDesc_StructureColorDefs>
+  <Namae_DevOutputDesc_PsychicRituals>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_PsychicRituals>
+  <Namae_DevOutputDesc_AnalysisDetails>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_AnalysisDetails>
+  <Namae_DevOutputDesc_RelicThings>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_RelicThings>
+  <Namae_DevOutputDesc_RelicMarketValues>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_RelicMarketValues>
+  <Namae_DevOutputDesc_RelicStuffs>It reads the data without modifying it.</Namae_DevOutputDesc_RelicStuffs>
+  <Namae_DevOutputDesc_CollectionsMemoryUsage>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_CollectionsMemoryUsage>
+  <Namae_DevOutputDesc_Landmarks>It reads the data without modifying it.</Namae_DevOutputDesc_Landmarks>
+  <Namae_DevOutputDesc_AdjacentDistanceBetweenLayerTiles>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_AdjacentDistanceBetweenLayerTiles>
+  <Namae_DevOutputDesc_LogAnyPlayerHomeMap>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_LogAnyPlayerHomeMap>
+  <Namae_DevOutputDesc_GravshipBuildingChecklist>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_GravshipBuildingChecklist>
+  <Namae_DevOutputDesc_AnimalSpecialTrainables>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_AnimalSpecialTrainables>
+  <Namae_DevOutputDesc_KeyStrings>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_KeyStrings>
+  <Namae_DevOutputDesc_DefNames>It reads the data without modifying it.</Namae_DevOutputDesc_DefNames>
+  <Namae_DevOutputDesc_DefNamesAll>It reads the data without modifying it.</Namae_DevOutputDesc_DefNamesAll>
+  <Namae_DevOutputDesc_DefLabels>It reads the data without modifying it.</Namae_DevOutputDesc_DefLabels>
+  <Namae_DevOutputDesc_BestThingRequestGroup>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_BestThingRequestGroup>
+  <Namae_DevOutputDesc_DamageTest>It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_DamageTest>
+  <Namae_DevOutputDesc_PlayerHasGravEngineTest>It may take time, but the generated test data is not applied to the current save.</Namae_DevOutputDesc_PlayerHasGravEngineTest>
+  <Namae_DevOutputDesc_Terrains>It reads the data without modifying it.</Namae_DevOutputDesc_Terrains>
+  <Namae_DevOutputDesc_TerrainAffordances>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_TerrainAffordances>
+  <Namae_DevOutputDesc_WildMissResults>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_WildMissResults>
+  <Namae_DevOutputDesc_ThingPathCostsIgnoreRepeaters>It reports current definitions or game state without changing the save.</Namae_DevOutputDesc_ThingPathCostsIgnoreRepeaters>
+  <Namae_DevOutputDesc_GrowthMomentFlavor>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_GrowthMomentFlavor>
+  <Namae_DevOutputDesc_PodContentsPossibleDefs>It does not trigger the incident on the current map.</Namae_DevOutputDesc_PodContentsPossibleDefs>
+  <Namae_DevOutputDesc_PodContentsTest>It does not trigger the incident on the current map.</Namae_DevOutputDesc_PodContentsTest>
+  <Namae_DevOutputDesc_PeaceTalksChances>It does not trigger the incident on the current map.</Namae_DevOutputDesc_PeaceTalksChances>
+  <Namae_DevOutputDesc_MissionAncientComplex>It reads the source data without modifying it.</Namae_DevOutputDesc_MissionAncientComplex>
+  <Namae_DevOutputDesc_Bossgroups>It reads the source data without modifying it.</Namae_DevOutputDesc_Bossgroups>
+  <Namae_DevOutputDesc_ApparelByStuff>It reads the source data without modifying it.</Namae_DevOutputDesc_ApparelByStuff>
+  <Namae_DevOutputDesc_ApparelArmor>It reads the source data without modifying it.</Namae_DevOutputDesc_ApparelArmor>
+  <Namae_DevOutputDesc_ApparelInsulation>It reads the source data without modifying it.</Namae_DevOutputDesc_ApparelInsulation>
+  <Namae_DevOutputDesc_ApparelCountsForNudity>It reads the source data without modifying it.</Namae_DevOutputDesc_ApparelCountsForNudity>
+  <Namae_DevOutputDesc_RecipeSkills>It reads the source data without modifying it.</Namae_DevOutputDesc_RecipeSkills>
+  <Namae_DevOutputDesc_Drugs>It reads the source data without modifying it.</Namae_DevOutputDesc_Drugs>
+  <Namae_DevOutputDesc_Wool>It reads the source data without modifying it.</Namae_DevOutputDesc_Wool>
+  <Namae_DevOutputDesc_AnimalEconomy>It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalEconomy>
+  <Namae_DevOutputDesc_AnimalBreeding>It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalBreeding>
+  <Namae_DevOutputDesc_Buildings>It reads the source data without modifying it.</Namae_DevOutputDesc_Buildings>
+  <Namae_DevOutputDesc_Crops>It reads the source data without modifying it.</Namae_DevOutputDesc_Crops>
+  <Namae_DevOutputDesc_ItemAndBuildingAcquisition>It reads the source data without modifying it.</Namae_DevOutputDesc_ItemAndBuildingAcquisition>
+  <Namae_DevOutputDesc_ItemAccessibility>It reads the source data without modifying it.</Namae_DevOutputDesc_ItemAccessibility>
+  <Namae_DevOutputDesc_ThingSetMakerTags>It reads the source data without modifying it.</Namae_DevOutputDesc_ThingSetMakerTags>
+  <Namae_DevOutputDesc_ThingSmeltProducts>It reads the source data without modifying it.</Namae_DevOutputDesc_ThingSmeltProducts>
+  <Namae_DevOutputDesc_Recipes>It reads the source data without modifying it.</Namae_DevOutputDesc_Recipes>
+  <Namae_DevOutputDesc_Floors>It reads the source data without modifying it.</Namae_DevOutputDesc_Floors>
+  <Namae_DevOutputDesc_HediffsPriceImpact>It reads the source data without modifying it.</Namae_DevOutputDesc_HediffsPriceImpact>
+  <Namae_DevOutputDesc_RoamingVsEconomy>It reads the source data without modifying it.</Namae_DevOutputDesc_RoamingVsEconomy>
+  <Namae_DevOutputDesc_ArchonexusAllowedItems>It reads the source data without modifying it.</Namae_DevOutputDesc_ArchonexusAllowedItems>
+  <Namae_DevOutputDesc_RewardTags>It reads the source data without modifying it.</Namae_DevOutputDesc_RewardTags>
+  <Namae_DevOutputDesc_AllFactions>It reads the source data without modifying it.</Namae_DevOutputDesc_AllFactions>
+  <Namae_DevOutputDesc_AllFactionsToRemove>It reads the source data without modifying it.</Namae_DevOutputDesc_AllFactionsToRemove>
+  <Namae_DevOutputDesc_AllFactionsFromPawns>It reads the source data without modifying it.</Namae_DevOutputDesc_AllFactionsFromPawns>
+  <Namae_DevOutputDesc_IncidentChances>It does not trigger the incident on the current map.</Namae_DevOutputDesc_IncidentChances>
+  <Namae_DevOutputDesc_IncidentChancesSampled>It does not trigger the incident on the current map.</Namae_DevOutputDesc_IncidentChancesSampled>
+  <Namae_DevOutputDesc_FutureIncidents>It does not trigger the incident on the current map.</Namae_DevOutputDesc_FutureIncidents>
+  <Namae_DevOutputDesc_FutureIncidentsCurrentMap>It does not trigger the incident on the current map.</Namae_DevOutputDesc_FutureIncidentsCurrentMap>
+  <Namae_DevOutputDesc_IncidentTargetsList>It does not trigger the incident on the current map.</Namae_DevOutputDesc_IncidentTargetsList>
+  <Namae_DevOutputDesc_MinThreatPoints>It does not trigger the incident on the current map.</Namae_DevOutputDesc_MinThreatPoints>
+  <Namae_DevOutputDesc_CurrentThreatPoints>It does not trigger the incident on the current map.</Namae_DevOutputDesc_CurrentThreatPoints>
+  <Namae_DevOutputDesc_PawnArrivalCandidates>It does not trigger the incident on the current map.</Namae_DevOutputDesc_PawnArrivalCandidates>
+  <Namae_DevOutputDesc_TraderKinds>It does not trigger the incident on the current map.</Namae_DevOutputDesc_TraderKinds>
+  <Namae_DevOutputDesc_TraderKindThings>It does not trigger the incident on the current map.</Namae_DevOutputDesc_TraderKindThings>
+  <Namae_DevOutputDesc_TraderStockMarketValues>It does not trigger the incident on the current map.</Namae_DevOutputDesc_TraderStockMarketValues>
+  <Namae_DevOutputDesc_TraderStockGeneration>It does not trigger the incident on the current map.</Namae_DevOutputDesc_TraderStockGeneration>
+  <Namae_DevOutputDesc_TraderStockGeneratorsDefs>It does not trigger the incident on the current map.</Namae_DevOutputDesc_TraderStockGeneratorsDefs>
+  <Namae_DevOutputDesc_TraderAnimalTags>It does not trigger the incident on the current map.</Namae_DevOutputDesc_TraderAnimalTags>
+  <Namae_DevOutputDesc_PawnGroupGenSampled>It does not trigger the incident on the current map.</Namae_DevOutputDesc_PawnGroupGenSampled>
+  <Namae_DevOutputDesc_RaidFactionSampled>It does not trigger the incident on the current map.</Namae_DevOutputDesc_RaidFactionSampled>
+  <Namae_DevOutputDesc_RaidStrategySampled>It does not trigger the incident on the current map.</Namae_DevOutputDesc_RaidStrategySampled>
+  <Namae_DevOutputDesc_RaidArrivemodeSampled>It does not trigger the incident on the current map.</Namae_DevOutputDesc_RaidArrivemodeSampled>
+  <Namae_DevOutputDesc_ThreatsGenerator>It does not trigger the incident on the current map.</Namae_DevOutputDesc_ThreatsGenerator>
+  <Namae_DevOutputDesc_RaidsInfoSampled>It does not trigger the incident on the current map.</Namae_DevOutputDesc_RaidsInfoSampled>
+  <Namae_DevOutputDesc_PawnKindsBasics>It reads the source data without modifying it.</Namae_DevOutputDesc_PawnKindsBasics>
+  <Namae_DevOutputDesc_PawnKindsWeaponUsage>It reads the source data without modifying it.</Namae_DevOutputDesc_PawnKindsWeaponUsage>
+  <Namae_DevOutputDesc_PawnKindsApparelUsage>It reads the source data without modifying it.</Namae_DevOutputDesc_PawnKindsApparelUsage>
+  <Namae_DevOutputDesc_PawnKindsTechHediffUsage>It reads the source data without modifying it.</Namae_DevOutputDesc_PawnKindsTechHediffUsage>
+  <Namae_DevOutputDesc_PawnKindGearSampled>It reads the source data without modifying it.</Namae_DevOutputDesc_PawnKindGearSampled>
+  <Namae_DevOutputDesc_PawnWorkDisablesSampled>It reads the source data without modifying it.</Namae_DevOutputDesc_PawnWorkDisablesSampled>
+  <Namae_DevOutputDesc_LivePawnsInspirationChances>It reads the source data without modifying it.</Namae_DevOutputDesc_LivePawnsInspirationChances>
+  <Namae_DevOutputDesc_RacesFoodConsumption>It reads the source data without modifying it.</Namae_DevOutputDesc_RacesFoodConsumption>
+  <Namae_DevOutputDesc_RacesButchery>It reads the source data without modifying it.</Namae_DevOutputDesc_RacesButchery>
+  <Namae_DevOutputDesc_AnimalsBasics>It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalsBasics>
+  <Namae_DevOutputDesc_AnimalPointsToHuntOrSlaughter>It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalPointsToHuntOrSlaughter>
+  <Namae_DevOutputDesc_AnimalCombatBalance>It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalCombatBalance>
+  <Namae_DevOutputDesc_Mechanoids>It reads the source data without modifying it.</Namae_DevOutputDesc_Mechanoids>
+  <Namae_DevOutputDesc_AnimalTradeTags>It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalTradeTags>
+  <Namae_DevOutputDesc_AnimalBehavior>It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalBehavior>
+  <Namae_DevOutputDesc_AnimalsEcosystem>It reads the source data without modifying it.</Namae_DevOutputDesc_AnimalsEcosystem>
+  <Namae_DevOutputDesc_MentalBreaks>It reads the source data without modifying it.</Namae_DevOutputDesc_MentalBreaks>
+  <Namae_DevOutputDesc_Thoughts>It reads the source data without modifying it.</Namae_DevOutputDesc_Thoughts>
+  <Namae_DevOutputDesc_IdeoThoughts>It reads the source data without modifying it.</Namae_DevOutputDesc_IdeoThoughts>
+  <Namae_DevOutputDesc_TraitsSampled>It reads the source data without modifying it.</Namae_DevOutputDesc_TraitsSampled>
+  <Namae_DevOutputDesc_BackstoryCountsPerTag>It reads the source data without modifying it.</Namae_DevOutputDesc_BackstoryCountsPerTag>
+  <Namae_DevOutputDesc_ListSolidBackstories>It reads the source data without modifying it.</Namae_DevOutputDesc_ListSolidBackstories>
+  <Namae_DevOutputDesc_ShowBeardFrequency>It reads the source data without modifying it.</Namae_DevOutputDesc_ShowBeardFrequency>
+  <Namae_DevOutputDesc_Entities>It reads the source data without modifying it.</Namae_DevOutputDesc_Entities>
+  <Namae_DevOutputDesc_WorldPawnRelations>It reads the source data without modifying it.</Namae_DevOutputDesc_WorldPawnRelations>
+  <Namae_DevOutputDesc_VirtualRecords>It reads the source data without modifying it.</Namae_DevOutputDesc_VirtualRecords>
+  <Namae_DevOutputDesc_LoadedAssets>It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_LoadedAssets>
+  <Namae_DevOutputDesc_DynamicDrawThingsList>It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_DynamicDrawThingsList>
+  <Namae_DevOutputDesc_RandByCurveTests>It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_RandByCurveTests>
+  <Namae_DevOutputDesc_FlavorfulCombatTest>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_FlavorfulCombatTest>
+  <Namae_DevOutputDesc_CubeDescriptions>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_CubeDescriptions>
+  <Namae_DevOutputDesc_VoidSculptureDescriptions>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_VoidSculptureDescriptions>
+  <Namae_DevOutputDesc_Books>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_Books>
+  <Namae_DevOutputDesc_ArtDescsSpecificTale>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_ArtDescsSpecificTale>
+  <Namae_DevOutputDesc_NamesFromRulepack>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_NamesFromRulepack>
+  <Namae_DevOutputDesc_LandmarkNames>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_LandmarkNames>
+  <Namae_DevOutputDesc_DatabaseTalesList>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_DatabaseTalesList>
+  <Namae_DevOutputDesc_DatabaseTalesInterest>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_DatabaseTalesInterest>
+  <Namae_DevOutputDesc_ArtDescsDatabaseTales>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_ArtDescsDatabaseTales>
+  <Namae_DevOutputDesc_ArtDescsRandomTales>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_ArtDescsRandomTales>
+  <Namae_DevOutputDesc_ArtDescsTaleless>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_ArtDescsTaleless>
+  <Namae_DevOutputDesc_InteractionLogs>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_InteractionLogs>
+  <Namae_DevOutputDesc_WordCount>The generated text is diagnostic and is not added to the save.</Namae_DevOutputDesc_WordCount>
+  <Namae_DevOutputDesc_ColonistRelativeChance>It reads the source data without modifying it.</Namae_DevOutputDesc_ColonistRelativeChance>
+  <Namae_DevOutputDesc_KidnappedPawns>It reads the source data without modifying it.</Namae_DevOutputDesc_KidnappedPawns>
+  <Namae_DevOutputDesc_WorldPawnList>It reads the source data without modifying it.</Namae_DevOutputDesc_WorldPawnList>
+  <Namae_DevOutputDesc_WorldPawnMothballInfo>It reads the source data without modifying it.</Namae_DevOutputDesc_WorldPawnMothballInfo>
+  <Namae_DevOutputDesc_WorldPawnGcBreakdown>It reads the source data without modifying it.</Namae_DevOutputDesc_WorldPawnGcBreakdown>
+  <Namae_DevOutputDesc_WorldPawnDotgraph>It reads the source data without modifying it.</Namae_DevOutputDesc_WorldPawnDotgraph>
   <Namae_DevOutputDesc_RunWorldPawnGc>Runs world-pawn garbage collection immediately and outputs the result. Pawns judged unnecessary can be discarded from world-pawn storage, so this can change the current save.</Namae_DevOutputDesc_RunWorldPawnGc>
   <Namae_DevOutputDesc_RunWorldPawnMothball>Runs world-pawn mothballing immediately and outputs the result. It can move eligible pawns into a reduced-update state in the current save.</Namae_DevOutputDesc_RunWorldPawnMothball>
-  <Namae_DevOutputDesc_PawnColumnTest>Outputs a diagnostic report for Pawn Column Test from the currently loaded definitions or game state. It reads the source data without modifying it.</Namae_DevOutputDesc_PawnColumnTest>
+  <Namae_DevOutputDesc_PawnColumnTest>It reads the source data without modifying it.</Namae_DevOutputDesc_PawnColumnTest>
   <Namae_DevOutputDesc_TestMathPerf>Runs repeated math operations and outputs timing results. It can temporarily use significant CPU time but does not change the save.</Namae_DevOutputDesc_TestMathPerf>
-  <Namae_DevOutputDesc_AllGraphicsLoaded>Collects or tests runtime diagnostics for All Graphics Loaded and outputs the result. It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_AllGraphicsLoaded>
-  <Namae_DevOutputDesc_MaterialReport>Collects or tests runtime diagnostics for Material Report and outputs the result. It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_MaterialReport>
+  <Namae_DevOutputDesc_AllGraphicsLoaded>It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_AllGraphicsLoaded>
+  <Namae_DevOutputDesc_MaterialReport>It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_MaterialReport>
   <Namae_DevOutputDesc_MaterialSnapshot>Captures the current loaded-material counts as an in-memory comparison baseline. It does not change the save, but a later Material Delta report uses this snapshot.</Namae_DevOutputDesc_MaterialSnapshot>
   <Namae_DevOutputDesc_MaterialDelta>Compares current loaded materials with the last Material Snapshot and outputs additions and removals. A snapshot must be captured first.</Namae_DevOutputDesc_MaterialDelta>
-  <Namae_DevOutputDesc_MeshPoolStats>Collects or tests runtime diagnostics for Mesh Pool Stats and outputs the result. It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_MeshPoolStats>
+  <Namae_DevOutputDesc_MeshPoolStats>It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_MeshPoolStats>
   <Namae_DevOutputDesc_PawnGenerationHistogram>Generates a large diagnostic sample of pawns and outputs a timing or distribution histogram. It may take time; sampled pawns are not added to the save.</Namae_DevOutputDesc_PawnGenerationHistogram>
-  <Namae_DevOutputDesc_RandTests>Collects or tests runtime diagnostics for Rand Tests and outputs the result. It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_RandTests>
-  <Namae_DevOutputDesc_SteamWorkshopStatus>Collects or tests runtime diagnostics for Steam Workshop Status and outputs the result. It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_SteamWorkshopStatus>
+  <Namae_DevOutputDesc_RandTests>It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_RandTests>
+  <Namae_DevOutputDesc_SteamWorkshopStatus>It can take time or produce a large report, but does not normally change the save.</Namae_DevOutputDesc_SteamWorkshopStatus>
   <Namae_NaturalLineBreaksHeader>Natural line breaks</Namae_NaturalLineBreaksHeader>
   <Namae_NaturalLineBreaksEnable>Enable natural line breaks (experimental)</Namae_NaturalLineBreaksEnable>
   <Namae_NaturalLineBreaksEnableDesc>Improves line wrapping around punctuation and brackets in Japanese, Chinese, and Korean text.</Namae_NaturalLineBreaksEnableDesc>
