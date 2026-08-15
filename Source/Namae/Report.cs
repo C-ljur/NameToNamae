@@ -597,19 +597,6 @@ namespace Namae
 
     public static class MissingDevActions
     {
-        private sealed class Entry
-        {
-            public string PackageId;
-            public string AssemblyName;
-            public string TypeName;
-            public string MethodName;
-            public string Key;
-            public string Label;
-            public string Category;
-        }
-
-        private static readonly Dictionary<string, Entry> Entries =
-            new Dictionary<string, Entry>(StringComparer.Ordinal);
         private sealed class ReferenceComparer<T> : IEqualityComparer<T> where T : class
         {
             public static readonly ReferenceComparer<T> Instance = new ReferenceComparer<T>();
@@ -628,8 +615,6 @@ namespace Namae
             new Dictionary<string, string>(StringComparer.Ordinal);
         private static readonly Dictionary<string, string> DynamicDescriptions =
             new Dictionary<string, string>(StringComparer.Ordinal);
-
-        public static int Count => Entries.Count;
 
         public static string Observe(MethodInfo method, DebugActionAttribute attribute)
         {
@@ -657,7 +642,7 @@ namespace Namae
                 translatedLabel, new[] { method }, DescriptionKeyFor(effectiveKey),
                 StableTranslationKey.ForDeveloperCategory(category));
             MetadataByAttribute[attribute] = metadata;
-            DeveloperTranslationReport.Observe("action", metadata);
+DeveloperTranslationReport.Observe("action", metadata);
             DeveloperTranslationReport.ObserveCategory(metadata);
 
             if (translated)
@@ -666,20 +651,6 @@ namespace Namae
                 return metadata.TranslatedLabel;
             }
 
-            if (!Entries.ContainsKey(specificKey))
-            {
-                Assembly assembly = method.DeclaringType?.Assembly;
-                Entries.Add(specificKey, new Entry
-                {
-                    PackageId = PackageIdFor(assembly),
-                    AssemblyName = assembly?.GetName().Name ?? "unknown",
-                    TypeName = method.DeclaringType?.FullName ?? "unknown",
-                    MethodName = method.Name,
-                    Key = specificKey,
-                    Label = originalLabel,
-                    Category = attribute.category ?? "General"
-                });
-            }
             return null;
         }
 
@@ -793,27 +764,13 @@ namespace Namae
             string dynamicLabel = dynamicTranslated ? key.TranslateSimple() : null;
             SetMetadata(node, key, dynamicLabel, new[] { method }, node.category ?? "Dynamic");
             DeveloperActionMetadata dynamicMetadata = MetadataByNode[node];
-            DeveloperTranslationReport.Observe("dynamic-node", dynamicMetadata);
+DeveloperTranslationReport.Observe("dynamic-node", dynamicMetadata);
             if (dynamicTranslated)
             {
                 RegisterLabelKey(node.label, dynamicLabel, key);
                 return dynamicLabel;
             }
 
-            if (!Entries.ContainsKey(key))
-            {
-                Assembly assembly = method.DeclaringType?.Assembly;
-                Entries.Add(key, new Entry
-                {
-                    PackageId = PackageIdFor(assembly),
-                    AssemblyName = assembly?.GetName().Name ?? "unknown",
-                    TypeName = method.DeclaringType?.FullName ?? "unknown",
-                    MethodName = method.Name,
-                    Key = key,
-                    Label = node.label,
-                    Category = node.category ?? "Dynamic"
-                });
-            }
             return null;
         }
 
@@ -1017,38 +974,6 @@ namespace Namae
             return def == null ? null : def.LabelCap.ToString();
         }
 
-        public static string Export()
-        {
-            var rows = new List<Entry>(Entries.Values);
-            rows.Sort((a, b) => string.Compare(a.Key, b.Key, StringComparison.OrdinalIgnoreCase));
-
-            var sb = new StringBuilder();
-            sb.AppendLine("packageId,assembly,type,method,key,englishLabel,category,translation");
-            foreach (Entry e in rows)
-            {
-                sb.Append(CsvField.Quote(e.PackageId)).Append(',')
-                    .Append(CsvField.Quote(e.AssemblyName)).Append(',')
-                    .Append(CsvField.Quote(e.TypeName)).Append(',')
-                    .Append(CsvField.Quote(e.MethodName)).Append(',')
-                    .Append(CsvField.Quote(e.Key)).Append(',')
-                    .Append(CsvField.Quote(e.Label)).Append(',')
-                    .Append(CsvField.Quote(e.Category)).Append(',')
-                    .AppendLine(CsvField.Quote(string.Empty));
-            }
-
-            string path = Path.Combine(MissingNames.OutputFolder(), "NewDevActions.csv");
-            try
-            {
-                File.WriteAllText(path, sb.ToString(), new UTF8Encoding(true));
-                Log.Message($"[Namae] exported {rows.Count} untranslated developer actions to {path}");
-            }
-            catch (Exception e)
-            {
-                Log.Error("[Namae] developer-action export failed: " + e);
-            }
-            return path;
-        }
-
         private static string MakeKey(MethodInfo method)
         {
             Assembly assembly = method.DeclaringType?.Assembly;
@@ -1061,21 +986,6 @@ namespace Namae
         private static string MakeOutputKey(MethodInfo method)
         {
             return StableTranslationKey.ForDeveloperOutput(method);
-        }
-
-        private static string PackageIdFor(Assembly assembly)
-        {
-            if (assembly == null) return "unknown";
-            if (assembly.GetName().Name == "Assembly-CSharp") return "ludeon.rimworld";
-            foreach (ModContentPack mod in LoadedModManager.RunningMods)
-            {
-                if (mod?.assemblies?.loadedAssemblies != null
-                    && mod.assemblies.loadedAssemblies.Contains(assembly))
-                {
-                    return mod.PackageId;
-                }
-            }
-            return "unknown";
         }
 
         private static string Safe(string value)
@@ -1112,72 +1022,11 @@ namespace Namae
 
     public static class MissingDevTooltips
     {
-        private sealed class Entry
-        {
-            public string Tooltip;
-            public string TranslationKey;
-            public bool Translated;
-        }
-
-        private static readonly Dictionary<string, Entry> Entries =
-            new Dictionary<string, Entry>(StringComparer.Ordinal);
-
-        public static int Count => Entries.Count;
-
-        public static int UntranslatedCount
-        {
-            get
-            {
-                int count = 0;
-                foreach (Entry entry in Entries.Values)
-                    if (!entry.Translated) count++;
-                return count;
-            }
-        }
-
         public static void Observe(string tooltip, string translationKey, MethodInfo sourceMethod)
         {
             if (string.IsNullOrWhiteSpace(tooltip)) return;
-
-            string normalized = tooltip.Trim();
-            DeveloperTranslationReport.Observe("toolbar-tooltip", normalized, translationKey,
-                sourceMethod, null);
-            if (Entries.ContainsKey(normalized)) return;
-
-            Entries.Add(normalized, new Entry
-            {
-                Tooltip = normalized,
-                TranslationKey = translationKey ?? string.Empty,
-                Translated = !string.IsNullOrEmpty(translationKey) && translationKey.CanTranslate()
-            });
-        }
-
-        public static string Export()
-        {
-            var rows = new List<Entry>(Entries.Values);
-            rows.Sort((a, b) => string.Compare(a.Tooltip, b.Tooltip, StringComparison.OrdinalIgnoreCase));
-
-            var sb = new StringBuilder();
-            sb.AppendLine("tooltip,translationKey,status");
-            foreach (Entry entry in rows)
-            {
-                sb.Append(CsvField.Quote(entry.Tooltip)).Append(',')
-                    .Append(CsvField.Quote(entry.TranslationKey)).Append(',')
-                    .AppendLine(CsvField.Quote(entry.Translated ? "translated" : "untranslated"));
-            }
-
-            string path = Path.Combine(MissingNames.OutputFolder(), "DevTooltips.csv");
-            try
-            {
-                File.WriteAllText(path, sb.ToString(), new UTF8Encoding(true));
-                Log.Message($"[Namae] exported {rows.Count} developer tooltip(s) "
-                    + $"({UntranslatedCount} untranslated) to {path}");
-            }
-            catch (Exception e)
-            {
-                Log.Error("[Namae] developer-tooltip export failed: " + e);
-            }
-            return path;
+            DeveloperTranslationReport.Observe("toolbar-tooltip", tooltip.Trim(),
+                translationKey, sourceMethod, null);
         }
 
     }
