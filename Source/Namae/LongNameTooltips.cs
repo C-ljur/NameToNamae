@@ -16,13 +16,6 @@ namespace Namae
 
         internal static string FullLabel;
 
-        internal static bool ReferenceModIsActive()
-        {
-            return LoadedModManager.RunningModsListForReading.Any(mod =>
-                string.Equals(mod.PackageId, "reiquard.tooltippedlongnames",
-                    StringComparison.OrdinalIgnoreCase));
-        }
-
         internal static string CaptureAndTruncate(string text, float width,
             Dictionary<string, string> cache)
         {
@@ -42,11 +35,6 @@ namespace Namae
         private static readonly MethodInfo Capture = AccessTools.Method(
             typeof(LongNameTooltips), nameof(LongNameTooltips.CaptureAndTruncate));
 
-        static bool Prepare()
-        {
-            return !LongNameTooltips.ReferenceModIsActive();
-        }
-
         static IEnumerable<CodeInstruction> Transpiler(
             IEnumerable<CodeInstruction> instructions)
         {
@@ -64,11 +52,6 @@ namespace Namae
     [HarmonyPatch(typeof(MainTabWindow_Inspect), "GetLabel")]
     internal static class Patch_MainTabWindow_Inspect_GetLabel_LongNameTooltips
     {
-        static bool Prepare()
-        {
-            return !LongNameTooltips.ReferenceModIsActive();
-        }
-
         static void Postfix(Rect rect, string __result)
         {
             string fullLabel = LongNameTooltips.FullLabel;
