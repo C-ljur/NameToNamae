@@ -39,6 +39,7 @@ namespace Namae
         public bool disablePseudoTranslation = true;
         public bool devModeTooltips = true;
         public bool translateDevModeLabels = true;
+        public bool inspectLongNameTooltips = true;
         public bool naturalLineBreaks = false;
 
         public override void ExposeData()
@@ -50,6 +51,7 @@ namespace Namae
             Scribe_Values.Look(ref disablePseudoTranslation, "disablePseudoTranslation", true);
             Scribe_Values.Look(ref devModeTooltips, "devModeTooltips", true);
             Scribe_Values.Look(ref translateDevModeLabels, "translateDevModeLabels", true);
+            Scribe_Values.Look(ref inspectLongNameTooltips, "inspectLongNameTooltips", true);
             Scribe_Values.Look(ref naturalLineBreaks, "naturalLineBreaks", false);
             base.ExposeData();
         }
@@ -214,6 +216,14 @@ namespace Namae
                 lastExportPath = DeveloperTranslationReport.Export();
             }
             }
+
+            list.GapLine();
+            Text.Font = GameFont.Medium;
+            list.Label("Namae_UIImprovementsHeader".Translate());
+            Text.Font = GameFont.Small;
+            list.CheckboxLabeled("Namae_LongNameTooltipsEnable".Translate(),
+                ref s.inspectLongNameTooltips,
+                "Namae_LongNameTooltipsEnableDesc".Translate());
 
             list.GapLine();
             Text.Font = GameFont.Medium;
