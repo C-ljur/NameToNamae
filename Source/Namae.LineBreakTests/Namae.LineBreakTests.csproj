@@ -12,5 +12,6 @@
     <Compile Include="..\Namae\DeveloperTooltipSourceCache.cs" Link="DeveloperTooltipSourceCache.cs" />
     <Compile Include="..\Namae\DeveloperActionMetadata.cs" Link="DeveloperActionMetadata.cs" />
     <Compile Include="..\Namae\CsvField.cs" Link="CsvField.cs" />
+    <Compile Include="..\Namae\RichTextTruncator.cs" Link="RichTextTruncator.cs" />
   </ItemGroup>
 </Project>

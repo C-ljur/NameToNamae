@@ -51,6 +51,17 @@ Equal("A👩🏽‍💻日\n本語",
     NaturalLineBreaker.Format("A👩🏽‍💻日本語", 3, LineBreakMode.Japanese, Measure),
     "Grapheme cluster");
 
+Equal("日本...",
+    RichTextTruncator.Truncate("日本語の長い名前", 5, Measure),
+    "Plain text truncation");
+Equal("<color=#999999>日本</color>...",
+    RichTextTruncator.Truncate("<color=#999999>日本語の長い肩書</color>", 5, Measure),
+    "Rich text tags remain balanced");
+Equal("日本..., <color=#999999>科学者</color>",
+    RichTextTruncator.Truncate(
+        "日本語の長い名前, <color=#999999>科学者</color>", 10, Measure),
+    "Colored suffix remains visible");
+
 Equal("Namae_DevTooltip_unlimitedhugs_002Ehugslib_7B572BD0C1BE9272",
     StableTranslationKey.ForDeveloperTooltip("unlimitedhugs.hugslib",
         "Open the quickstart settings."),

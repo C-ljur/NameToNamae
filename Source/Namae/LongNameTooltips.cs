@@ -20,7 +20,23 @@ namespace Namae
             Dictionary<string, string> cache)
         {
             FullLabel = text;
-            return GenText.Truncate(text, width, cache);
+            return RichTextTruncator.Truncate(text, width,
+                value => Text.CalcSize(value).x, cache);
+        }
+    }
+
+    [HarmonyPatch(typeof(GenText), nameof(GenText.Truncate),
+        new[] { typeof(string), typeof(float), typeof(Dictionary<string, string>) })]
+    internal static class Patch_GenText_Truncate_RichText
+    {
+        static bool Prefix(string str, float width, Dictionary<string, string> cache,
+            ref string __result)
+        {
+            if (!RichTextTruncator.ContainsTags(str)) return true;
+
+            __result = RichTextTruncator.Truncate(str, width,
+                value => Text.CalcSize(value).x, cache);
+            return false;
         }
     }
 
