@@ -61,6 +61,10 @@ Equal("日本..., <color=#999999>科学者</color>",
     RichTextTruncator.Truncate(
         "日本語の長い名前, <color=#999999>科学者</color>", 10, Measure),
     "Colored suffix remains visible");
+Equal("日本...<color=#999999>, 科学者</color>",
+    RichTextTruncator.Truncate(
+        "日本語の長い名前<color=#999999>, 科学者</color>", 10, Measure),
+    "Vanilla LabelNoCount suffix remains visible");
 
 Equal("Namae_DevTooltip_unlimitedhugs_002Ehugslib_7B572BD0C1BE9272",
     StableTranslationKey.ForDeveloperTooltip("unlimitedhugs.hugslib",

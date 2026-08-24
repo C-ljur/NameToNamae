@@ -149,7 +149,15 @@ namespace Namae
                 return -1;
 
             int separator = text.LastIndexOf(", ", colorStart, StringComparison.Ordinal);
-            return separator >= 0 ? separator : -1;
+            if (separator >= 0)
+                return separator;
+
+            // Pawn.LabelNoCount colors ", title" together: name<color>, title</color>
+            int tagEnd = text.IndexOf('>', colorStart);
+            if (tagEnd >= 0 && tagEnd + 2 < text.Length
+                && text[tagEnd + 1] == ',' && text[tagEnd + 2] == ' ')
+                return colorStart;
+            return -1;
         }
 
         internal static bool ContainsTags(string text)
