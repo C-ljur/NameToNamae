@@ -12,61 +12,91 @@ using Verse;
 
 namespace Namae
 {
-    // Tracks English names with no translation in the active pack.
+    // Tracks English names with no translation in the active pack. Observation
+    // state only: what was seen where, never the pack data itself.
     public static class MissingNames
     {
-        public static readonly HashSet<string> FirstMale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> FirstFemale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> Last = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> NickMale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> NickFemale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> NickUnisex = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> NewFirstMale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> NewFirstFemale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> NewLast = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> NewNickMale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> NewNickFemale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> NewNickUnisex = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> RulePackFirstMale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> RulePackFirstFemale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> RulePackLast = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> RulePackNickMale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> RulePackNickFemale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> RulePackNickUnisex = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> AnimalMale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> AnimalFemale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> AnimalUnisex = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> NewAnimalMale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> NewAnimalFemale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> NewAnimalUnisex = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> SkippedFirstMale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> SkippedFirstFemale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> SkippedLast = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> SkippedNickMale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> SkippedNickFemale = new HashSet<string>(StringComparer.Ordinal);
-        public static readonly HashSet<string> SkippedNickUnisex = new HashSet<string>(StringComparer.Ordinal);
+        public enum Status
+        {
+            Untranslated,
+            New,
+            RulePackFragment,
+            Skipped
+        }
+
+        private sealed class ObservedSlot
+        {
+            public readonly NameSlot Slot;
+            public readonly HashSet<string>[] ByStatus =
+            {
+                new HashSet<string>(StringComparer.Ordinal),
+                new HashSet<string>(StringComparer.Ordinal),
+                new HashSet<string>(StringComparer.Ordinal),
+                new HashSet<string>(StringComparer.Ordinal)
+            };
+
+            public ObservedSlot(NameSlot slot) { Slot = slot; }
+        }
+
+        private static readonly ObservedSlot[] HumanSlots =
+        {
+            new ObservedSlot(new NameSlot(NameCategory.First, NameGender.Male)),
+            new ObservedSlot(new NameSlot(NameCategory.First, NameGender.Female)),
+            new ObservedSlot(new NameSlot(NameCategory.Last, NameGender.Unisex)),
+            new ObservedSlot(new NameSlot(NameCategory.Nick, NameGender.Male)),
+            new ObservedSlot(new NameSlot(NameCategory.Nick, NameGender.Female)),
+            new ObservedSlot(new NameSlot(NameCategory.Nick, NameGender.Unisex))
+        };
+
+        private static readonly ObservedSlot[] AnimalSlots =
+        {
+            new ObservedSlot(new NameSlot(NameCategory.Animal, NameGender.Male)),
+            new ObservedSlot(new NameSlot(NameCategory.Animal, NameGender.Female)),
+            new ObservedSlot(new NameSlot(NameCategory.Animal, NameGender.Unisex))
+        };
+
+        private static readonly Dictionary<NameSlot, ObservedSlot> SlotTable = BuildSlotTable();
+
+        private static Dictionary<NameSlot, ObservedSlot> BuildSlotTable()
+        {
+            var table = new Dictionary<NameSlot, ObservedSlot>();
+            foreach (ObservedSlot observed in HumanSlots) table[observed.Slot] = observed;
+            foreach (ObservedSlot observed in AnimalSlots) table[observed.Slot] = observed;
+            return table;
+        }
+
+        public static IReadOnlyCollection<string> Observed(Status status, NameSlot slot)
+        {
+            return SlotTable[slot].ByStatus[(int)status];
+        }
+
+        private static HashSet<string> Set(NameSlot slot, Status status)
+        {
+            return SlotTable[slot].ByStatus[(int)status];
+        }
+
+        private static int Sum(IEnumerable<ObservedSlot> slots, Status status)
+        {
+            int total = 0;
+            foreach (ObservedSlot observed in slots) total += observed.ByStatus[(int)status].Count;
+            return total;
+        }
 
         public static HashSet<string> SkippedNames()
         {
             var all = new HashSet<string>(StringComparer.Ordinal);
-            all.UnionWith(SkippedFirstMale); all.UnionWith(SkippedFirstFemale); all.UnionWith(SkippedLast);
-            all.UnionWith(SkippedNickMale); all.UnionWith(SkippedNickFemale); all.UnionWith(SkippedNickUnisex);
+            foreach (ObservedSlot observed in HumanSlots)
+                all.UnionWith(observed.ByStatus[(int)Status.Skipped]);
             return all;
         }
 
-        public static int SkippedTotal =>
-            SkippedFirstMale.Count + SkippedFirstFemale.Count + SkippedLast.Count
-            + SkippedNickMale.Count + SkippedNickFemale.Count + SkippedNickUnisex.Count;
+        public static int SkippedTotal => Sum(HumanSlots, Status.Skipped);
 
-        public static int Total =>
-            FirstMale.Count + FirstFemale.Count + Last.Count + NickMale.Count + NickFemale.Count + NickUnisex.Count;
-        public static int NewTotal =>
-            NewFirstMale.Count + NewFirstFemale.Count + NewLast.Count + NewNickMale.Count + NewNickFemale.Count + NewNickUnisex.Count;
-        public static int RulePackTotal =>
-            RulePackFirstMale.Count + RulePackFirstFemale.Count + RulePackLast.Count
-            + RulePackNickMale.Count + RulePackNickFemale.Count + RulePackNickUnisex.Count;
-        public static int AnimalTotal => AnimalMale.Count + AnimalFemale.Count + AnimalUnisex.Count;
-        public static int NewAnimalTotal => NewAnimalMale.Count + NewAnimalFemale.Count + NewAnimalUnisex.Count;
+        public static int Total => Sum(HumanSlots, Status.Untranslated);
+        public static int NewTotal => Sum(HumanSlots, Status.New);
+        public static int RulePackTotal => Sum(HumanSlots, Status.RulePackFragment);
+        public static int AnimalTotal => Sum(AnimalSlots, Status.Untranslated);
+        public static int NewAnimalTotal => Sum(AnimalSlots, Status.New);
 
         // NameBank.NamesFor is non-public; access it via reflection.
         private static readonly MethodInfo NamesForMethod =
@@ -127,8 +157,12 @@ namespace Namae
                 if (NewTotal > 0)
                 {
                     Log.Warning($"[Namae] {NewTotal} new name row(s) not present in XML "
-                        + $"(FM={NewFirstMale.Count} FF={NewFirstFemale.Count} Last={NewLast.Count} "
-                        + $"NM={NewNickMale.Count} NF={NewNickFemale.Count} NU={NewNickUnisex.Count}).");
+                        + $"(FM={Count(new NameSlot(NameCategory.First, NameGender.Male), Status.New)} "
+                        + $"FF={Count(new NameSlot(NameCategory.First, NameGender.Female), Status.New)} "
+                        + $"Last={Count(new NameSlot(NameCategory.Last, NameGender.Unisex), Status.New)} "
+                        + $"NM={Count(new NameSlot(NameCategory.Nick, NameGender.Male), Status.New)} "
+                        + $"NF={Count(new NameSlot(NameCategory.Nick, NameGender.Female), Status.New)} "
+                        + $"NU={Count(new NameSlot(NameCategory.Nick, NameGender.Unisex), Status.New)}).");
                 }
                 if (RulePackTotal > 0)
                 {
@@ -139,8 +173,12 @@ namespace Namae
                 if (Total > 0)
                 {
                     Log.Warning($"[Namae] {Total} untranslated name(s) detected in loaded content "
-                        + $"(FM={FirstMale.Count} FF={FirstFemale.Count} Last={Last.Count} "
-                        + $"NM={NickMale.Count} NF={NickFemale.Count} NU={NickUnisex.Count}). "
+                        + $"(FM={Count(new NameSlot(NameCategory.First, NameGender.Male), Status.Untranslated)} "
+                        + $"FF={Count(new NameSlot(NameCategory.First, NameGender.Female), Status.Untranslated)} "
+                        + $"Last={Count(new NameSlot(NameCategory.Last, NameGender.Unisex), Status.Untranslated)} "
+                        + $"NM={Count(new NameSlot(NameCategory.Nick, NameGender.Male), Status.Untranslated)} "
+                        + $"NF={Count(new NameSlot(NameCategory.Nick, NameGender.Female), Status.Untranslated)} "
+                        + $"NU={Count(new NameSlot(NameCategory.Nick, NameGender.Unisex), Status.Untranslated)}). "
                         + "Mod settings > Name to Namae > 'Export untranslated names' to dump the list.");
                 }
             }
@@ -172,15 +210,16 @@ namespace Namae
 
         private static void Clear()
         {
-            FirstMale.Clear(); FirstFemale.Clear(); Last.Clear(); NickMale.Clear(); NickFemale.Clear(); NickUnisex.Clear();
-            NewFirstMale.Clear(); NewFirstFemale.Clear(); NewLast.Clear(); NewNickMale.Clear(); NewNickFemale.Clear(); NewNickUnisex.Clear();
-            RulePackFirstMale.Clear(); RulePackFirstFemale.Clear(); RulePackLast.Clear();
-            RulePackNickMale.Clear(); RulePackNickFemale.Clear(); RulePackNickUnisex.Clear();
-            AnimalMale.Clear(); AnimalFemale.Clear(); AnimalUnisex.Clear();
-            NewAnimalMale.Clear(); NewAnimalFemale.Clear(); NewAnimalUnisex.Clear();
-            SkippedFirstMale.Clear(); SkippedFirstFemale.Clear(); SkippedLast.Clear();
-            SkippedNickMale.Clear(); SkippedNickFemale.Clear(); SkippedNickUnisex.Clear();
+            foreach (ObservedSlot observed in System.Linq.Enumerable.Concat(HumanSlots, AnimalSlots))
+            {
+                foreach (HashSet<string> set in observed.ByStatus) set.Clear();
+            }
             foreach (NameDictionaries.SkipRule rule in NameDictionaries.SkipRules) rule.Matches = 0;
+        }
+
+        private static int Count(NameSlot slot, Status status)
+        {
+            return Set(slot, status).Count;
         }
 
         private static NickGender NickGenderOf(GenderPossibility g)
@@ -211,25 +250,21 @@ namespace Namae
         {
             LoadedLanguage english = LanguageDatabase.defaultLanguage;
             if (english == null) return;
-            ScanAnimalFile(english, "Names/Animal_Male", "AnimalMale", NameDictionaries.AnimalMale,
-                NameDictionaries.AnimalMaleRows, AnimalMale, NewAnimalMale);
-            ScanAnimalFile(english, "Names/Animal_Female", "AnimalFemale", NameDictionaries.AnimalFemale,
-                NameDictionaries.AnimalFemaleRows, AnimalFemale, NewAnimalFemale);
-            ScanAnimalFile(english, "Names/Animal_Unisex", "AnimalUnisex", NameDictionaries.AnimalUnisex,
-                NameDictionaries.AnimalUnisexRows, AnimalUnisex, NewAnimalUnisex);
+            ScanAnimalFile(english, "Names/Animal_Male", new NameSlot(NameCategory.Animal, NameGender.Male));
+            ScanAnimalFile(english, "Names/Animal_Female", new NameSlot(NameCategory.Animal, NameGender.Female));
+            ScanAnimalFile(english, "Names/Animal_Unisex", new NameSlot(NameCategory.Animal, NameGender.Unisex));
         }
 
-        private static void ScanAnimalFile(LoadedLanguage english, string file, string category,
-            Dictionary<string, string> translated, HashSet<string> rows,
-            HashSet<string> untranslated, HashSet<string> newNames)
+        private static void ScanAnimalFile(LoadedLanguage english, string file, NameSlot slot)
         {
             if (!english.TryGetStringsFromFile(file, out List<string> names)) return;
             foreach (string name in names)
             {
                 if (!HasAsciiLetter(name)) continue;
-                NameSourceIndex.AddBaseName(category, name);
-                if (!rows.Contains(name)) newNames.Add(name);
-                else if (!translated.ContainsKey(name)) untranslated.Add(name);
+                NameSourceIndex.AddBaseName(slot.Id, name);
+                if (!NameDictionaries.HasRow(slot, name)) Set(slot, Status.New).Add(name);
+                else if (!NameDictionaries.HasTranslation(slot.Category, slot.Gender, name))
+                    Set(slot, Status.Untranslated).Add(name);
             }
         }
 
@@ -243,78 +278,79 @@ namespace Namae
 
         private static void NoteFirst(string v, bool female)
         {
-            if (!HasAsciiLetter(v) || NameDictionaries.HumanTranslationValues.Contains(v)) return;
+            if (!HasAsciiLetter(v) || NameDictionaries.IsHumanReading(v)) return;
+            NameSlot slot = new NameSlot(NameCategory.First,
+                female ? NameGender.Female : NameGender.Male);
             if (NameDictionaries.IsSkipped(v))
             {
-                (female ? SkippedFirstFemale : SkippedFirstMale).Add(v);
+                Set(slot, Status.Skipped).Add(v);
                 return;
             }
-            if (female)
-            {
-                if (NameDictionaries.FirstFemaleValues.Contains(v)) return;
-                if (!NameDictionaries.FirstFemaleRows.Contains(v)) AddNew("FirstFemale", v, NewFirstFemale, RulePackFirstFemale);
-                else if (!NameDictionaries.FirstFemale.ContainsKey(v)) FirstFemale.Add(v);
-            }
-            else
-            {
-                if (NameDictionaries.FirstMaleValues.Contains(v)) return;
-                if (!NameDictionaries.FirstMaleRows.Contains(v)) AddNew("FirstMale", v, NewFirstMale, RulePackFirstMale);
-                else if (!NameDictionaries.FirstMale.ContainsKey(v)) FirstMale.Add(v);
-            }
+            if (NameDictionaries.HasReading(slot.Category, slot.Gender, v)) return;
+            Classify(slot, v);
         }
 
         private static void NoteNick(string v, NickGender g)
         {
-            if (!HasAsciiLetter(v) || NameDictionaries.HumanTranslationValues.Contains(v)) return;
-            if (g == NickGender.Male && NameDictionaries.NickMaleValues.Contains(v)) return;
-            if (g == NickGender.Female && NameDictionaries.NickFemaleValues.Contains(v)) return;
+            if (!HasAsciiLetter(v) || NameDictionaries.IsHumanReading(v)) return;
+            if (g == NickGender.Male && NameDictionaries.HasReading(NameCategory.Nick, NameGender.Male, v)) return;
+            if (g == NickGender.Female && NameDictionaries.HasReading(NameCategory.Nick, NameGender.Female, v)) return;
             if (NickCoveredCommon(v)) return;
+            NameSlot slot = NickSlot(g);
             if (NameDictionaries.IsSkipped(v))
             {
-                if (g == NickGender.Male) SkippedNickMale.Add(v);
-                else if (g == NickGender.Female) SkippedNickFemale.Add(v);
-                else SkippedNickUnisex.Add(v);
+                Set(slot, Status.Skipped).Add(v);
                 return;
             }
+            if (g != NickGender.Unisex)
+            {
+                Classify(slot, v);
+                return;
+            }
+            // Unisex nicks count as untranslated whenever the pack has the row,
+            // even when a translation is already present.
+            if (!NameDictionaries.HasRow(slot, v)) AddNew(slot, v);
+            else Set(slot, Status.Untranslated).Add(v);
+        }
+
+        private static NameSlot NickSlot(NickGender g)
+        {
             switch (g)
             {
-                case NickGender.Male:
-                    if (!NameDictionaries.NickMaleRows.Contains(v)) AddNew("NickMale", v, NewNickMale, RulePackNickMale);
-                    else if (!NameDictionaries.NickMale.ContainsKey(v)) NickMale.Add(v);
-                    break;
-                case NickGender.Female:
-                    if (!NameDictionaries.NickFemaleRows.Contains(v)) AddNew("NickFemale", v, NewNickFemale, RulePackNickFemale);
-                    else if (!NameDictionaries.NickFemale.ContainsKey(v)) NickFemale.Add(v);
-                    break;
-                default:
-                    if (!NameDictionaries.NickUnisexRows.Contains(v)) AddNew("NickUnisex", v, NewNickUnisex, RulePackNickUnisex);
-                    else NickUnisex.Add(v);
-                    break;
+                case NickGender.Male: return new NameSlot(NameCategory.Nick, NameGender.Male);
+                case NickGender.Female: return new NameSlot(NameCategory.Nick, NameGender.Female);
+                default: return new NameSlot(NameCategory.Nick, NameGender.Unisex);
             }
         }
 
         // Covered without a gendered nick entry.
         private static bool NickCoveredCommon(string v)
         {
-            return NameDictionaries.NickUnisex.ContainsKey(v)
-                || NameDictionaries.Last.ContainsKey(v)
-                || NameDictionaries.FirstMale.ContainsKey(v)
-                || NameDictionaries.FirstFemale.ContainsKey(v);
+            return NameDictionaries.HasTranslation(NameCategory.Nick, NameGender.Unisex, v)
+                || NameDictionaries.HasTranslation(NameCategory.Last, NameGender.Unisex, v)
+                || NameDictionaries.HasTranslation(NameCategory.First, NameGender.Male, v)
+                || NameDictionaries.HasTranslation(NameCategory.First, NameGender.Female, v);
         }
 
         private static void NoteLast(string v)
         {
-            if (!HasAsciiLetter(v) || NameDictionaries.HumanTranslationValues.Contains(v)) return;
-            if (NameDictionaries.IsSkipped(v)) { SkippedLast.Add(v); return; }
-            if (!NameDictionaries.LastRows.Contains(v)) AddNew("Last", v, NewLast, RulePackLast);
-            else if (!NameDictionaries.Last.ContainsKey(v)) Last.Add(v);
+            if (!HasAsciiLetter(v) || NameDictionaries.IsHumanReading(v)) return;
+            var slot = new NameSlot(NameCategory.Last, NameGender.Unisex);
+            if (NameDictionaries.IsSkipped(v)) { Set(slot, Status.Skipped).Add(v); return; }
+            Classify(slot, v);
         }
 
-        private static void AddNew(string category, string value, HashSet<string> fullNames,
-            HashSet<string> rulePackParts)
+        private static void Classify(NameSlot slot, string value)
         {
-            if (NameSourceIndex.IsRulePackPart(category, value)) rulePackParts.Add(value);
-            else fullNames.Add(value);
+            if (!NameDictionaries.HasRow(slot, value)) AddNew(slot, value);
+            else if (!NameDictionaries.HasTranslation(slot.Category, slot.Gender, value))
+                Set(slot, Status.Untranslated).Add(value);
+        }
+
+        private static void AddNew(NameSlot slot, string value)
+        {
+            if (NameSourceIndex.IsRulePackPart(slot.Id, value)) Set(slot, Status.RulePackFragment).Add(value);
+            else Set(slot, Status.New).Add(value);
         }
 
         public static string Export()
@@ -322,12 +358,12 @@ namespace Namae
             var sb = new StringBuilder();
             AppendReportHeader(sb);
             var folder = new RowFolder();
-            folder.Add("FirstMale", FirstMale, "untranslated");
-            folder.Add("FirstFemale", FirstFemale, "untranslated");
-            folder.Add("Last", Last, "untranslated");
-            folder.Add("NickMale", NickMale, "untranslated");
-            folder.Add("NickFemale", NickFemale, "untranslated");
-            folder.Add("NickUnisex", NickUnisex, "untranslated");
+            folder.Add("FirstMale", Set(new NameSlot(NameCategory.First, NameGender.Male), Status.Untranslated), "untranslated");
+            folder.Add("FirstFemale", Set(new NameSlot(NameCategory.First, NameGender.Female), Status.Untranslated), "untranslated");
+            folder.Add("Last", Set(new NameSlot(NameCategory.Last, NameGender.Unisex), Status.Untranslated), "untranslated");
+            folder.Add("NickMale", Set(new NameSlot(NameCategory.Nick, NameGender.Male), Status.Untranslated), "untranslated");
+            folder.Add("NickFemale", Set(new NameSlot(NameCategory.Nick, NameGender.Female), Status.Untranslated), "untranslated");
+            folder.Add("NickUnisex", Set(new NameSlot(NameCategory.Nick, NameGender.Unisex), Status.Untranslated), "untranslated");
             folder.Write(sb);
 
             string path = Path.Combine(OutputFolder(), "UntranslatedNames.csv");
@@ -348,24 +384,24 @@ namespace Namae
             var sb = new StringBuilder();
             AppendReportHeader(sb);
             var folder = new RowFolder();
-            folder.Add("FirstMale", NewFirstMale, "new");
-            folder.Add("FirstFemale", NewFirstFemale, "new");
-            folder.Add("Last", NewLast, "new");
-            folder.Add("NickMale", NewNickMale, "new");
-            folder.Add("NickFemale", NewNickFemale, "new");
-            folder.Add("NickUnisex", NewNickUnisex, "new");
-            folder.Add("FirstMale", RulePackFirstMale, "generated-fragment");
-            folder.Add("FirstFemale", RulePackFirstFemale, "generated-fragment");
-            folder.Add("Last", RulePackLast, "generated-fragment");
-            folder.Add("NickMale", RulePackNickMale, "generated-fragment");
-            folder.Add("NickFemale", RulePackNickFemale, "generated-fragment");
-            folder.Add("NickUnisex", RulePackNickUnisex, "generated-fragment");
-            folder.Add("FirstMale", SkippedFirstMale, "skipped-by-pack");
-            folder.Add("FirstFemale", SkippedFirstFemale, "skipped-by-pack");
-            folder.Add("Last", SkippedLast, "skipped-by-pack");
-            folder.Add("NickMale", SkippedNickMale, "skipped-by-pack");
-            folder.Add("NickFemale", SkippedNickFemale, "skipped-by-pack");
-            folder.Add("NickUnisex", SkippedNickUnisex, "skipped-by-pack");
+            folder.Add("FirstMale", Set(new NameSlot(NameCategory.First, NameGender.Male), Status.New), "new");
+            folder.Add("FirstFemale", Set(new NameSlot(NameCategory.First, NameGender.Female), Status.New), "new");
+            folder.Add("Last", Set(new NameSlot(NameCategory.Last, NameGender.Unisex), Status.New), "new");
+            folder.Add("NickMale", Set(new NameSlot(NameCategory.Nick, NameGender.Male), Status.New), "new");
+            folder.Add("NickFemale", Set(new NameSlot(NameCategory.Nick, NameGender.Female), Status.New), "new");
+            folder.Add("NickUnisex", Set(new NameSlot(NameCategory.Nick, NameGender.Unisex), Status.New), "new");
+            folder.Add("FirstMale", Set(new NameSlot(NameCategory.First, NameGender.Male), Status.RulePackFragment), "generated-fragment");
+            folder.Add("FirstFemale", Set(new NameSlot(NameCategory.First, NameGender.Female), Status.RulePackFragment), "generated-fragment");
+            folder.Add("Last", Set(new NameSlot(NameCategory.Last, NameGender.Unisex), Status.RulePackFragment), "generated-fragment");
+            folder.Add("NickMale", Set(new NameSlot(NameCategory.Nick, NameGender.Male), Status.RulePackFragment), "generated-fragment");
+            folder.Add("NickFemale", Set(new NameSlot(NameCategory.Nick, NameGender.Female), Status.RulePackFragment), "generated-fragment");
+            folder.Add("NickUnisex", Set(new NameSlot(NameCategory.Nick, NameGender.Unisex), Status.RulePackFragment), "generated-fragment");
+            folder.Add("FirstMale", Set(new NameSlot(NameCategory.First, NameGender.Male), Status.Skipped), "skipped-by-pack");
+            folder.Add("FirstFemale", Set(new NameSlot(NameCategory.First, NameGender.Female), Status.Skipped), "skipped-by-pack");
+            folder.Add("Last", Set(new NameSlot(NameCategory.Last, NameGender.Unisex), Status.Skipped), "skipped-by-pack");
+            folder.Add("NickMale", Set(new NameSlot(NameCategory.Nick, NameGender.Male), Status.Skipped), "skipped-by-pack");
+            folder.Add("NickFemale", Set(new NameSlot(NameCategory.Nick, NameGender.Female), Status.Skipped), "skipped-by-pack");
+            folder.Add("NickUnisex", Set(new NameSlot(NameCategory.Nick, NameGender.Unisex), Status.Skipped), "skipped-by-pack");
             folder.Write(sb);
 
             string path = Path.Combine(OutputFolder(), "NewNames.csv");
@@ -387,9 +423,12 @@ namespace Namae
             AppendReportHeader(sb);
             string status = untranslated ? "untranslated" : "new";
             var folder = new RowFolder();
-            folder.Add("AnimalMale", untranslated ? AnimalMale : NewAnimalMale, status);
-            folder.Add("AnimalFemale", untranslated ? AnimalFemale : NewAnimalFemale, status);
-            folder.Add("AnimalUnisex", untranslated ? AnimalUnisex : NewAnimalUnisex, status);
+            folder.Add("AnimalMale", Set(new NameSlot(NameCategory.Animal, NameGender.Male),
+                untranslated ? Status.Untranslated : Status.New), status);
+            folder.Add("AnimalFemale", Set(new NameSlot(NameCategory.Animal, NameGender.Female),
+                untranslated ? Status.Untranslated : Status.New), status);
+            folder.Add("AnimalUnisex", Set(new NameSlot(NameCategory.Animal, NameGender.Unisex),
+                untranslated ? Status.Untranslated : Status.New), status);
             folder.Write(sb);
             string file = untranslated ? "UntranslatedAnimalNames.csv" : "NewAnimalNames.csv";
             string path = Path.Combine(OutputFolder(), file);
