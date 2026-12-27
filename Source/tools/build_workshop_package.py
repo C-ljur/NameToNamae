@@ -10,7 +10,7 @@ STEAM_OUTPUT = OUTPUT_ROOT / "Steam" / "Namae"
 STAGING_ROOT = MOD_ROOT / "dist.building"
 BACKUP_ROOT = MOD_ROOT / "dist.previous"
 
-STEAM_DIRECTORIES = ("About", "Data", "Defs", "Languages", "v1.6")
+STEAM_DIRECTORIES = ("About", "Data", "Defs", "Languages", "v1.6", "v1.7")
 STEAM_FILES = ("LoadFolders.xml", "LICENSE", "LICENSE-CONTENT")
 
 GITHUB_DIRECTORIES = (
@@ -21,6 +21,7 @@ GITHUB_DIRECTORIES = (
     "NamaePackExample",
     "Source",
     "v1.6",
+    "v1.7",
 )
 GITHUB_FILES = (
     ".gitignore",

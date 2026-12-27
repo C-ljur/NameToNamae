@@ -7,12 +7,12 @@ translations for developer-mode labels.
 
 ## Requirements
 
-- RimWorld 1.6
+- RimWorld 1.6 or 1.7
 - Harmony
 
 ## Build
 
-Set `RIMWORLD_MANAGED_DIR` to RimWorld's managed-assembly directory, then run:
+For RimWorld 1.6, set `RIMWORLD_MANAGED_DIR` to its managed-assembly directory:
 
 ```text
 dotnet build Source/Namae/Namae.csproj -c Release
@@ -20,6 +20,17 @@ dotnet build Source/Namae/Namae.csproj -c Release
 
 The build uses the `Lib.Harmony` compile-time package and does not copy
 `0Harmony.dll` into the mod.
+
+For RimWorld 1.7, use the .NET 10 SDK. Set `RIMWORLD_DIR` to the 1.7 game
+directory and `HARMONY_ASSEMBLIES_DIR` to Harmony's `1.7/Assemblies` directory:
+
+```text
+dotnet build Source/Namae.1.7/Namae.1.7.csproj -c Release
+```
+
+The projects write to `v1.6/Assemblies` and `v1.7/Assemblies` separately.
+`LoadFolders.xml` selects the DLL for the running game version. Both versions
+share the name and translation data.
 
 Build the Steam Workshop folder with:
 
