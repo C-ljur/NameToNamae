@@ -3,7 +3,9 @@ Namaé replaces RimWorld's built-in English pawn and animal names when they are 
 The included Japanese name pack contains kana readings for 27,914 pawn names and 1,962 animal names. Separate name-pack mods can add other languages.
 
 [b]Pawns[/b]
-First names, last names, and nicknames are replaced on generation. Existing names are left alone unless you use the one-way conversion in the mod settings. Back up the save before converting them.
+First names, last names, and nicknames are replaced on generation. Existing names are left alone unless you convert them from the mod settings. Back up the save before converting them.
+
+On RimWorld 1.7, preview and filter conversions, protect individual names, register custom readings, and undo the most recent batch. Optional automatic baby naming is also available with Biotech.
 
 [b]Animals[/b]
 Colony animals can receive proper names when they are born, hatched, tamed, self-tamed, or join the colony. Player-entered names and existing proper names are left alone. Automatic naming and duplicate avoidance have separate settings.

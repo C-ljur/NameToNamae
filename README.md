@@ -53,8 +53,34 @@ Namaé replaces first names, last names, and nicknames when a pawn is generated.
 RimWorld stores the result in the save file, so installing the mod does not
 change existing pawns.
 
-Existing pawn names can be converted from the mod settings. This cannot be
-undone automatically; back up the save first.
+Existing pawn names can be converted from the mod settings. Back up the save first.
+On RimWorld 1.7, preview the proposed names and select which pawns or animals to
+convert. Protect individual names to exclude them from bulk conversion; these
+choices are saved with the game. Apply commits both the selected conversions and
+protection choices. Cancel discards both. Protection does not prevent manual
+renaming or changes made by other mods.
+
+On RimWorld 1.7, search the preview by current or proposed name, or filter by
+colonists, current map, and protected names. Hidden names are deselected.
+Undo last name conversion restores the most recent batch across pawns and
+animals. It leaves names alone if they were renamed or protected afterward.
+This single undo batch is saved with the game; it is not a replacement for a backup.
+
+Custom name readings can be added, updated, or deleted in the mod settings on
+RimWorld 1.7. Readings are stored separately for each language and name category
+and take priority over name packs. Registering a reading does not rename existing
+pawns. Use the preview to apply it; for an already translated name, register its
+current spelling as the original name.
+
+On RimWorld 1.7, optional automatic baby naming gives colony newborns a name
+while retaining the game's chosen surname. It is off by default and requires
+Biotech. Birth letters and manual renaming remain available; the naming prompt
+does not open automatically. Existing pawns are unchanged. This option yields
+to Auto Name Babies when that mod is active.
+
+When name translation is active, surnames selected during family-relation
+generation are applied to the newly generated pawn without changing its first
+name or nickname.
 
 ## Animal names
 
@@ -67,6 +93,9 @@ name. It leaves player-entered names and existing proper names unchanged.
 
 By default, animals of the same species receive unused names when possible.
 Automatic naming and duplicate avoidance can be disabled separately.
+On RimWorld 1.7, automatic naming also has separate switches for birth/hatching/game start,
+taming/other joins, and trader purchases. All three are enabled by default.
+Changing a switch does not rename animals already in the colony.
 
 ## Reading data
 

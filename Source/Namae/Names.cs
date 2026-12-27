@@ -32,9 +32,14 @@ namespace Namae
 
     public class NamaeSettings : ModSettings
     {
+        public List<CustomReading> customReadings = new List<CustomReading>();
         public bool translateNames = true;
+        public bool autoNameBabies = false;
         public bool translateAnimalNames = true;
         public bool autoNameColonyAnimals = true;
+        public bool autoNameGeneratedAnimals = true;
+        public bool autoNameJoiningAnimals = true;
+        public bool autoNamePurchasedAnimals = true;
         public bool avoidDuplicateAnimalNames = true;
         public bool disablePseudoTranslation = true;
         public bool devModeTooltips = true;
@@ -45,14 +50,21 @@ namespace Namae
         public override void ExposeData()
         {
             Scribe_Values.Look(ref translateNames, "translateNames", true);
+            Scribe_Values.Look(ref autoNameBabies, "autoNameBabies", false);
             Scribe_Values.Look(ref translateAnimalNames, "translateAnimalNames", true);
             Scribe_Values.Look(ref autoNameColonyAnimals, "autoNameColonyAnimals", true);
+            Scribe_Values.Look(ref autoNameGeneratedAnimals, "autoNameGeneratedAnimals", true);
+            Scribe_Values.Look(ref autoNameJoiningAnimals, "autoNameJoiningAnimals", true);
+            Scribe_Values.Look(ref autoNamePurchasedAnimals, "autoNamePurchasedAnimals", true);
             Scribe_Values.Look(ref avoidDuplicateAnimalNames, "avoidDuplicateAnimalNames", true);
             Scribe_Values.Look(ref disablePseudoTranslation, "disablePseudoTranslation", true);
             Scribe_Values.Look(ref devModeTooltips, "devModeTooltips", true);
             Scribe_Values.Look(ref translateDevModeLabels, "translateDevModeLabels", true);
             Scribe_Values.Look(ref inspectLongNameTooltips, "inspectLongNameTooltips", true);
             Scribe_Values.Look(ref naturalLineBreaks, "naturalLineBreaks", false);
+            Scribe_Collections.Look(ref customReadings, "customReadings", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && customReadings == null)
+                customReadings = new List<CustomReading>();
             base.ExposeData();
         }
     }
@@ -101,26 +113,29 @@ namespace Namae
             Text.Font = GameFont.Small;
             list.CheckboxLabeled("Namae_NamesEnable".Translate(), ref s.translateNames,
                 "Namae_NamesEnableDesc".Translate());
+            if (ModsConfig.BiotechActive)
+                list.CheckboxLabeled("Namae_AutoNameBabies".Translate(), ref s.autoNameBabies,
+                    "Namae_AutoNameBabiesDesc".Translate());
             list.Gap();
             if (Current.Game != null)
             {
                 if (list.ButtonText("Namae_RetranslateButton".Translate()))
-                {
-                    Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
-                        "Namae_RetranslateConfirm".Translate(),
-                        () =>
-                        {
-                            int n = NameDictionaries.RetranslateExisting();
-                            Messages.Message("Namae_RetranslateResult".Translate(n),
-                                MessageTypeDefOf.TaskCompletion, false);
-                        },
-                        destructive: true));
-                }
+                    Find.WindowStack.Add(new Dialog_Retranslation(false));
             }
             else
             {
                 list.Label("Namae_PlayingOnly".Translate());
             }
+
+            if (list.ButtonText("Namae_CustomReadings".Translate()))
+                Find.WindowStack.Add(new Dialog_CustomReadings(WriteSettings));
+            NameUndo undo = Current.Game?.GetComponent<NameUndo>();
+            if (undo?.Available == true && list.ButtonText("Namae_UndoNames".Translate()))
+                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("Namae_UndoNamesConfirm".Translate(), () =>
+                {
+                    int restored = undo.Undo(out int skipped);
+                    Messages.Message("Namae_UndoNamesResult".Translate(restored, skipped), MessageTypeDefOf.TaskCompletion, false);
+                }));
 
             list.GapLine();
             Text.Font = GameFont.Medium;
@@ -130,23 +145,22 @@ namespace Namae
                 "Namae_AnimalNamesEnableDesc".Translate());
             list.CheckboxLabeled("Namae_AutoNameColonyAnimals".Translate(), ref s.autoNameColonyAnimals,
                 "Namae_AutoNameColonyAnimalsDesc".Translate());
+            if (s.translateAnimalNames && s.autoNameColonyAnimals)
+            {
+                list.CheckboxLabeled("Namae_AutoNameGeneratedAnimals".Translate(), ref s.autoNameGeneratedAnimals,
+                    "Namae_AutoNameGeneratedAnimalsDesc".Translate());
+                list.CheckboxLabeled("Namae_AutoNameJoiningAnimals".Translate(), ref s.autoNameJoiningAnimals,
+                    "Namae_AutoNameJoiningAnimalsDesc".Translate());
+                list.CheckboxLabeled("Namae_AutoNamePurchasedAnimals".Translate(), ref s.autoNamePurchasedAnimals,
+                    "Namae_AutoNamePurchasedAnimalsDesc".Translate());
+            }
             list.CheckboxLabeled("Namae_AvoidDuplicateAnimalNames".Translate(), ref s.avoidDuplicateAnimalNames,
                 "Namae_AvoidDuplicateAnimalNamesDesc".Translate());
             list.Gap();
             if (Current.Game != null)
             {
                 if (list.ButtonText("Namae_RetranslateAnimalsButton".Translate()))
-                {
-                    Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
-                        "Namae_RetranslateAnimalsConfirm".Translate(),
-                        () =>
-                        {
-                            int n = NameDictionaries.RetranslateExistingAnimals();
-                            Messages.Message("Namae_RetranslateAnimalsResult".Translate(n),
-                                MessageTypeDefOf.TaskCompletion, false);
-                        },
-                        destructive: true));
-                }
+                    Find.WindowStack.Add(new Dialog_Retranslation(true));
             }
             else
             {
@@ -745,6 +759,7 @@ namespace Namae
     public static class NameDictionaries
     {
         public static bool Active;
+        internal static bool CanTranslate => Active || CustomReadings.HasEntries;
 
         // Pack info for one slot: spelling -> kana, the spellings seen in pack
         // rows, and (human slots only) the kana readings this pack produces.
@@ -988,7 +1003,7 @@ namespace Namae
 
         public static void Translate(Pawn pawn, ref Name name)
         {
-            if (!Active || !(name is NameTriple nt)) return;
+            if (!CanTranslate || !(name is NameTriple nt)) return;
             if (NamaeMod.Settings != null && !NamaeMod.Settings.translateNames) return;
 
             bool female = pawn != null && pawn.gender == Gender.Female;
@@ -1006,7 +1021,7 @@ namespace Namae
         public static bool TryGenerateAnimalName(Pawn pawn, NameStyle style, out Name name)
         {
             name = null;
-            if (!Active || pawn?.RaceProps?.Animal != true || style != NameStyle.Full) return false;
+            if (!CanTranslate || pawn?.RaceProps?.Animal != true || style != NameStyle.Full) return false;
             if (NamaeMod.Settings != null && !NamaeMod.Settings.translateAnimalNames) return false;
 
             List<string> candidates = AnimalNameCandidates(pawn,
@@ -1019,10 +1034,18 @@ namespace Namae
 
         public static void TryAutoNameColonyAnimal(Pawn pawn)
         {
+            TryAutoNameColonyAnimal(pawn, AnimalNamingReason.Joined);
+        }
+
+        internal static void TryAutoNameColonyAnimal(Pawn pawn, AnimalNamingReason reason)
+        {
             if (pawn?.RaceProps?.Animal != true || pawn.Faction != Faction.OfPlayer) return;
             if (pawn.Name == null || !pawn.Name.Numerical) return;
             if (NamaeMod.Settings == null || !NamaeMod.Settings.autoNameColonyAnimals) return;
             if (!NamaeMod.Settings.translateAnimalNames) return;
+            if (reason == AnimalNamingReason.Generated && !NamaeMod.Settings.autoNameGeneratedAnimals) return;
+            if (reason == AnimalNamingReason.Joined && !NamaeMod.Settings.autoNameJoiningAnimals) return;
+            if (reason == AnimalNamingReason.Purchased && !NamaeMod.Settings.autoNamePurchasedAnimals) return;
             List<string> candidates = AnimalNameCandidates(pawn,
                 NamaeMod.Settings.avoidDuplicateAnimalNames);
             if (candidates.Count > 0)
@@ -1031,11 +1054,9 @@ namespace Namae
 
         private static List<string> AnimalNameCandidates(Pawn pawn, bool avoidDuplicates)
         {
-            PackSlot gendered = pawn.gender == Gender.Female
-                ? Slot(NameCategory.Animal, NameGender.Female)
-                : Slot(NameCategory.Animal, NameGender.Male);
-            PackSlot unisex = Slot(NameCategory.Animal, NameGender.Unisex);
-            List<string> candidates = gendered.Translations.Values.Concat(unisex.Translations.Values)
+            NameSlot gendered = new NameSlot(NameCategory.Animal, GenderOf(pawn.gender == Gender.Female));
+            NameSlot unisex = new NameSlot(NameCategory.Animal, NameGender.Unisex);
+            List<string> candidates = EffectiveReadings(gendered).Concat(EffectiveReadings(unisex))
                 .Distinct(StringComparer.Ordinal).ToList();
             if (!avoidDuplicates || candidates.Count == 0) return candidates;
 
@@ -1049,62 +1070,71 @@ namespace Namae
             return unused.Count > 0 ? unused : candidates;
         }
 
-        // One-time pass over existing pawns in the loaded game. Names are baked into
-        // the save as plain strings, so pawns made before the mod stay English until this runs.
         public static int RetranslateExisting()
         {
-            if (!Active) return 0;
-            int changed = 0;
-            foreach (Pawn p in PawnsFinder.All_AliveOrDead)
-            {
-                if (p == null || !(p.Name is NameTriple nt)) continue;
-                bool female = p.gender == Gender.Female;
-
-                string first = Lookup(new NameSlot(NameCategory.First, GenderOf(female)), nt.First);
-                string last = Lookup(new NameSlot(NameCategory.Last, NameGender.Unisex), nt.Last);
-                string nick = LookupNick(female, nt.Nick);
-                if (first == nt.First && last == nt.Last && nick == nt.Nick) continue;
-
-                p.Name = new NameTriple(first, nick, last);
-                changed++;
-            }
-            return changed;
+            return new RetranslationPlan(false).Apply(out _);
         }
 
         public static int RetranslateExistingAnimals()
         {
-            if (!Active) return 0;
-            int changed = 0;
-            foreach (Pawn p in PawnsFinder.All_AliveOrDead)
+            return new RetranslationPlan(true).Apply(out _);
+        }
+
+        internal static List<NameChange> PreviewExisting(bool animals)
+        {
+            var rows = new List<NameChange>();
+            foreach (Pawn p in PawnsFinder.All_AliveOrDead.Where(p => p?.Name != null).Distinct().OrderBy(p => p.thingIDNumber))
             {
-                if (p?.RaceProps?.Animal != true || !(p.Name is NameSingle ns)) continue;
-
-                if (p.Name.Numerical && p.Faction == Faction.OfPlayer)
+                Name after = null;
+                if (!animals)
                 {
-                    List<string> candidates = AnimalNameCandidates(p,
-                        NamaeMod.Settings?.avoidDuplicateAnimalNames == true);
-                    if (candidates.Count == 0) continue;
-                    p.Name = new NameSingle(candidates[Rand.Range(0, candidates.Count)]);
-                    changed++;
-                    continue;
+                    if (!(p.Name is NameTriple nt)) continue;
+                    if (CanTranslate)
+                    {
+                        bool female = p.gender == Gender.Female;
+                        string first = Lookup(new NameSlot(NameCategory.First, GenderOf(female)), nt.First);
+                        string last = Lookup(new NameSlot(NameCategory.Last, NameGender.Unisex), nt.Last);
+                        string nick = LookupNick(female, nt.Nick);
+                        if (first != nt.First || last != nt.Last || nick != nt.Nick)
+                            after = new NameTriple(first, nick, last);
+                    }
                 }
-
-                NameSlot gendered = p.gender == Gender.Female
-                    ? new NameSlot(NameCategory.Animal, NameGender.Female)
-                    : new NameSlot(NameCategory.Animal, NameGender.Male);
-                string original = ns.Name;
-                string translated = Lookup(gendered, original);
-                if (translated == original) translated = Lookup(new NameSlot(NameCategory.Animal, NameGender.Unisex), original);
-                if (translated == original)
+                else
                 {
-                    translated = LookupLocalizedAnimalName(p.gender, original);
+                    if (p.RaceProps?.Animal != true || !(p.Name is NameSingle ns)) continue;
+                    if (CanTranslate && !ns.Numerical)
+                    {
+                        NameSlot gendered = new NameSlot(NameCategory.Animal, GenderOf(p.gender == Gender.Female));
+                        if (!TryLookup(gendered, ns.Name, out string translated)
+                            && !TryLookup(new NameSlot(NameCategory.Animal, NameGender.Unisex), ns.Name, out translated))
+                            translated = LookupLocalizedAnimalName(p.gender, ns.Name);
+                        if (translated != ns.Name) after = new NameSingle(translated);
+                    }
                 }
-                if (translated == original) continue;
-
-                p.Name = new NameSingle(translated);
-                changed++;
+                rows.Add(new NameChange(p, after));
             }
-            return changed;
+            if (animals && CanTranslate)
+            {
+                for (int i = 0; i < rows.Count; i++)
+                {
+                    NameChange row = rows[i];
+                    Pawn p = row.Pawn;
+                    if (!p.Name.Numerical || p.Faction != Faction.OfPlayer) continue;
+                    List<string> candidates = AnimalNameCandidates(p, NamaeMod.Settings?.avoidDuplicateAnimalNames == true);
+                    if (NamaeMod.Settings?.avoidDuplicateAnimalNames == true)
+                    {
+                        var reserved = new HashSet<string>(rows.Where(other => other.Pawn != p &&
+                            other.Pawn.def == p.def && other.Pawn.Faction == Faction.OfPlayer)
+                            .Select(other => other.After?.ToStringFull));
+                        List<string> unused = candidates.Where(name => !reserved.Contains(name)).ToList();
+                        if (unused.Count > 0) candidates = unused;
+                    }
+                    if (candidates.Count > 0)
+                        rows[i] = new NameChange(p, new NameSingle(candidates.OrderBy(name => name, StringComparer.Ordinal).First()));
+                }
+            }
+            return rows.OrderByDescending(row => row.Changes).ThenByDescending(row => row.Protected)
+                .ThenByDescending(row => row.Pawn.Faction == Faction.OfPlayer).ToList();
         }
 
         private static string LookupLocalizedAnimalName(Gender gender, string value)
@@ -1150,21 +1180,40 @@ namespace Namae
             return female ? NameGender.Female : NameGender.Male;
         }
 
+        internal static string TranslateSurname(string value)
+        {
+            return Lookup(new NameSlot(NameCategory.Last, NameGender.Unisex), value);
+        }
+
+        private static bool TryLookup(NameSlot slot, string value, out string translated)
+        {
+            return CustomReadings.TryLookup(slot, value, out translated)
+                || SlotTable[slot].Translations.TryGetValue(value, out translated);
+        }
+
+        private static IEnumerable<string> EffectiveReadings(NameSlot slot)
+        {
+            var entries = new Dictionary<string, string>(SlotTable[slot].Translations, StringComparer.Ordinal);
+            foreach (CustomReading row in CustomReadings.Current.Where(r => r.Category == slot.Category && r.Gender == slot.Gender))
+                entries[row.Original] = row.Reading;
+            return entries.Values;
+        }
+
         private static string Lookup(NameSlot slot, string value)
         {
             if (string.IsNullOrEmpty(value)) return value;
-            return SlotTable[slot].Translations.TryGetValue(value, out string t) ? t : value;
+            return TryLookup(slot, value, out string t) ? t : value;
         }
 
         private static string LookupNick(bool female, string value)
         {
             if (string.IsNullOrEmpty(value)) return value;
             string t;
-            if (SlotTable[new NameSlot(NameCategory.Nick, GenderOf(female))].Translations.TryGetValue(value, out t)) return t;
-            if (SlotTable[new NameSlot(NameCategory.Nick, NameGender.Unisex)].Translations.TryGetValue(value, out t)) return t;
-            if (SlotTable[new NameSlot(NameCategory.Last, NameGender.Unisex)].Translations.TryGetValue(value, out t)) return t;
-            if (SlotTable[new NameSlot(NameCategory.First, NameGender.Male)].Translations.TryGetValue(value, out t)) return t;
-            if (SlotTable[new NameSlot(NameCategory.First, NameGender.Female)].Translations.TryGetValue(value, out t)) return t;
+            if (TryLookup(new NameSlot(NameCategory.Nick, GenderOf(female)), value, out t)) return t;
+            if (TryLookup(new NameSlot(NameCategory.Nick, NameGender.Unisex), value, out t)) return t;
+            if (TryLookup(new NameSlot(NameCategory.Last, NameGender.Unisex), value, out t)) return t;
+            if (TryLookup(new NameSlot(NameCategory.First, NameGender.Male), value, out t)) return t;
+            if (TryLookup(new NameSlot(NameCategory.First, NameGender.Female), value, out t)) return t;
             return value;
         }
     }
@@ -1204,9 +1253,10 @@ namespace Namae
         new[] { typeof(PawnGenerationRequest) })]
     internal static class Patch_PawnGenerator_GeneratePawn
     {
-        static void Postfix(Pawn __result)
+        static void Postfix(Pawn __result, PawnGenerationRequest request)
         {
-            NameDictionaries.TryAutoNameColonyAnimal(__result);
+            NameDictionaries.TryAutoNameColonyAnimal(__result, AnimalNamingReason.Generated);
+            BabyNaming.TryName(__result, request);
         }
     }
 
@@ -1214,9 +1264,17 @@ namespace Namae
         new[] { typeof(Faction), typeof(Pawn) })]
     internal static class Patch_Pawn_SetFaction
     {
-        static void Postfix(Pawn __instance)
+        static void Prefix(Pawn __instance, out Faction __state)
         {
-            NameDictionaries.TryAutoNameColonyAnimal(__instance);
+            __state = __instance.Faction;
+        }
+
+        static void Postfix(Pawn __instance, Faction __state)
+        {
+            if (__state == __instance.Faction) return;
+            NameDictionaries.TryAutoNameColonyAnimal(__instance,
+                Patch_Pawn_PreTraded.PurchasedPawn == __instance
+                    ? AnimalNamingReason.Purchased : AnimalNamingReason.Joined);
         }
     }
 

@@ -10,7 +10,7 @@
   <Namae_AnimalNamesEnableDesc>Use ordinary katakana pet names instead of localized concept words or untranslated English names. Numeric animal labels and names entered by the player are unchanged.</Namae_AnimalNamesEnableDesc>
   <Namae_AnimalNamesEnable>Translate automatically generated animal names</Namae_AnimalNamesEnable>
   <Namae_AutoNameColonyAnimals>Give colony animals proper names immediately</Namae_AutoNameColonyAnimals>
-  <Namae_AutoNameColonyAnimalsDesc>Replace a colony animal's numeric label with a proper name when it is born, hatched, tamed, self-tamed, or joins the colony. Existing proper names and player-entered names are unchanged.</Namae_AutoNameColonyAnimalsDesc>
+  <Namae_AutoNameColonyAnimalsDesc>Give numbered colony animals proper names. Existing proper names and player-entered names are unchanged. Changing these settings does not rename existing animals.</Namae_AutoNameColonyAnimalsDesc>
   <Namae_AvoidDuplicateAnimalNames>Avoid duplicate names within the same animal species</Namae_AvoidDuplicateAnimalNames>
   <Namae_AvoidDuplicateAnimalNamesDesc>Choose a name not currently used by another colony animal of the same species. If every available name is already in use, duplicates are allowed.</Namae_AvoidDuplicateAnimalNamesDesc>
   <Namae_RetranslateAnimalsButton>Convert existing animal names</Namae_RetranslateAnimalsButton>
@@ -939,4 +939,52 @@
   <Namae_NaturalLineBreaksPreviewEnabled>If the text below wraps without punctuation on a line by itself, the feature is working.</Namae_NaturalLineBreaksPreviewEnabled>
   <Namae_NaturalLineBreaksPreviewDisabled>Enable the option to test line wrapping in the box below.</Namae_NaturalLineBreaksPreviewDisabled>
   <Namae_NaturalLineBreaksPreviewText>This preview contains Japanese text「括弧と句読点を含む文章です。」It should wrap naturally.</Namae_NaturalLineBreaksPreviewText>
+  <Namae_AutoNameGeneratedAnimals>Name animals at birth, hatching, and game start</Namae_AutoNameGeneratedAnimals>
+  <Namae_AutoNameGeneratedAnimalsDesc>Replace numeric names on animals generated in the player faction, including newborns, hatchlings, and starting animals.</Namae_AutoNameGeneratedAnimalsDesc>
+  <Namae_AutoNameJoiningAnimals>Name animals when tamed or otherwise joining</Namae_AutoNameJoiningAnimals>
+  <Namae_AutoNameJoiningAnimalsDesc>Replace numeric names when taming, self-taming, or another event brings an animal into the player faction. Trader purchases have a separate setting.</Namae_AutoNameJoiningAnimalsDesc>
+  <Namae_AutoNamePurchasedAnimals>Name animals purchased from traders</Namae_AutoNamePurchasedAnimals>
+  <Namae_AutoNamePurchasedAnimalsDesc>Replace numeric names when animals are purchased from traders. Animals that already have proper names are unchanged.</Namae_AutoNamePurchasedAnimalsDesc>
+  <Namae_AutoNameBabies>Automatically name newborn babies</Namae_AutoNameBabies>
+  <Namae_AutoNameBabiesDesc>Give future colony newborns a generated name while keeping the surname selected by the game. Birth letters remain, without automatically opening the naming prompt. Existing pawns are unchanged. Disabled while Auto Name Babies is active.</Namae_AutoNameBabiesDesc>
+  <Namae_BabyNamed>{PAWN_nameFull} has been named automatically.</Namae_BabyNamed>
+  <Namae_PreviewHelp>Select names from the visible list. Filtering deselects hidden names. Apply also saves protection choices; Cancel discards changes. The protected filter uses the choices in effect when this window opened.</Namae_PreviewHelp>
+  <Namae_SelectAll>Select all</Namae_SelectAll>
+  <Namae_SelectNone>Select none</Namae_SelectNone>
+  <Namae_Select>Apply</Namae_Select>
+  <Namae_NameBefore>Current name</Namae_NameBefore>
+  <Namae_NameAfter>Proposed name</Namae_NameAfter>
+  <Namae_Protect>Protect</Namae_Protect>
+  <Namae_NoNameChange>No change</Namae_NoNameChange>
+  <Namae_NoNames>No names to display.</Namae_NoNames>
+  <Namae_ApplyNames>Apply ({0} names) and save protection</Namae_ApplyNames>
+  <Namae_PreviewResult>Converted {0} names and saved protection choices.</Namae_PreviewResult>
+  <Namae_PreviewSkipped>Skipped {0} entries changed since preview.</Namae_PreviewSkipped>
+  <Namae_CancelPreview>Cancel</Namae_CancelPreview>
+  <Namae_CustomReadings>Custom name readings</Namae_CustomReadings>
+  <Namae_ReadingsHelp>Register readings for the current language ({0}). Existing names do not change until you apply a conversion. To change an already translated name, enter its current spelling as the original name.</Namae_ReadingsHelp>
+  <Namae_OriginalName>Original name</Namae_OriginalName>
+  <Namae_CustomReading>Reading</Namae_CustomReading>
+  <Namae_SaveReading>Save / update</Namae_SaveReading>
+  <Namae_EditReading>Edit</Namae_EditReading>
+  <Namae_DeleteReading>Delete</Namae_DeleteReading>
+  <Namae_DeleteReadingConfirm>Delete the reading for "{0}"? Existing names will not change.</Namae_DeleteReadingConfirm>
+  <Namae_NoReadings>No readings registered for this language.</Namae_NoReadings>
+  <Namae_InvalidReading>Enter an original name and reading of 1–128 characters. Line breaks and angle brackets are not allowed.</Namae_InvalidReading>
+  <Namae_SearchNames>Search</Namae_SearchNames>
+  <Namae_FilterColonists>Colonists only</Namae_FilterColonists>
+  <Namae_FilterMap>Current map only</Namae_FilterMap>
+  <Namae_FilterProtected>Protected only</Namae_FilterProtected>
+  <Namae_UndoNames>Undo last name conversion</Namae_UndoNames>
+  <Namae_UndoNamesConfirm>Undo the last bulk name conversion? Names renamed or protected since then will be left alone. Only the most recent batch, across both pawns and animals, can be undone.</Namae_UndoNamesConfirm>
+  <Namae_UndoNamesResult>Restored {0} names. Left {1} names unchanged because their state had changed.</Namae_UndoNamesResult>
+  <Namae_Slot_FirstMale>First name (male)</Namae_Slot_FirstMale>
+  <Namae_Slot_FirstFemale>First name (female)</Namae_Slot_FirstFemale>
+  <Namae_Slot_Last>Last name</Namae_Slot_Last>
+  <Namae_Slot_NickMale>Nickname (male)</Namae_Slot_NickMale>
+  <Namae_Slot_NickFemale>Nickname (female)</Namae_Slot_NickFemale>
+  <Namae_Slot_NickUnisex>Nickname (unisex)</Namae_Slot_NickUnisex>
+  <Namae_Slot_AnimalMale>Animal (male)</Namae_Slot_AnimalMale>
+  <Namae_Slot_AnimalFemale>Animal (female)</Namae_Slot_AnimalFemale>
+  <Namae_Slot_AnimalUnisex>Animal (unisex)</Namae_Slot_AnimalUnisex>
 </LanguageData>
