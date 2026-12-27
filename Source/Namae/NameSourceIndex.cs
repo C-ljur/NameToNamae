@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Xml;
+using HarmonyLib;
 using Verse;
 using Verse.Grammar;
 
@@ -60,7 +62,7 @@ namespace Namae
         {
             foreach (RulePackDef def in DefDatabase<RulePackDef>.AllDefsListForReading)
             {
-                if (def?.modContentPack == null) continue;
+                if (def?.modContentPack == null || !HasNameRules(def, new HashSet<RulePackDef>())) continue;
                 List<Rule> rulesForDef = def.UntranslatedRulesPlusIncludes;
                 AddRules(rulesForDef, def.modContentPack);
                 var rules = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
@@ -68,6 +70,50 @@ namespace Namae
                 ExpandPawnNameRules(def.modContentPack, rules);
             }
         }
+
+        private static readonly FieldInfo RulePackField = AccessTools.Field(typeof(RulePackDef), "rulePack");
+        private static readonly FieldInfo StringsField = AccessTools.Field(typeof(RulePack), "untranslatedRulesStrings");
+        private static readonly FieldInfo FilesField = AccessTools.Field(typeof(RulePack), "untranslatedRulesFiles");
+        private static readonly FieldInfo RawField = AccessTools.Field(typeof(RulePack), "untranslatedRulesRaw");
+
+        private static bool HasNameRules(RulePackDef def, HashSet<RulePackDef> visited)
+        {
+            if (def == null || !visited.Add(def)) return false;
+            var pack = (RulePack)RulePackField.GetValue(def);
+            if (pack != null)
+            {
+                // Resolved rule getters initialize file rules, including unrelated missing files.
+                foreach (FieldInfo field in new[] { StringsField, FilesField })
+                {
+                    var entries = (List<string>)field.GetValue(pack);
+                    if (entries == null) continue;
+                    foreach (string entry in entries)
+                    {
+                        if (entry == null) continue;
+                        int arrow = entry.IndexOf("->", StringComparison.Ordinal);
+                        if (arrow < 0) continue;
+                        string keyword = entry.Substring(0, arrow).Trim();
+                        int parameter = keyword.IndexOf('(');
+                        if (parameter >= 0) keyword = keyword.Substring(0, parameter).TrimEnd();
+                        if (IsNameKeyword(keyword)) return true;
+                    }
+                }
+                var raw = (List<Rule>)RawField.GetValue(pack);
+                if (raw != null)
+                    foreach (Rule rule in raw)
+                        if (IsNameKeyword(rule?.keyword)) return true;
+                if (pack.include != null)
+                    foreach (RulePackDef included in pack.include)
+                        if (HasNameRules(included, visited)) return true;
+            }
+            if (def.include != null)
+                foreach (RulePackDef included in def.include)
+                    if (HasNameRules(included, visited)) return true;
+            return false;
+        }
+
+        private static bool IsNameKeyword(string keyword) =>
+            !string.IsNullOrEmpty(keyword) && (keyword.Equals("r_name", StringComparison.OrdinalIgnoreCase) || CategoryForKeyword(keyword) != null);
 
         // Rule_File.cachedStrings holds the active language's file content, so reading it mixes
         // translated lines into the English index. Resolve the paths against English instead.
