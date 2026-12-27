@@ -14,7 +14,7 @@ Colony animals can receive proper names when they are born, hatched, tamed, self
 • Experimental line breaking for Japanese, Chinese, and Korean (off by default)
 
 [b]Requires[/b]
-• RimWorld 1.6
+• RimWorld 1.6 or 1.7
 • [url=https://steamcommunity.com/workshop/filedetails/?id=2009463077]Harmony[/url]
 
 Name-pack mods must depend on Namaé and load after it.
