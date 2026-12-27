@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -29,14 +30,33 @@ namespace Namae
         new[] { typeof(string), typeof(float), typeof(Dictionary<string, string>) })]
     internal static class Patch_GenText_Truncate_RichText
     {
-        static bool Prefix(string str, float width, Dictionary<string, string> cache,
-            ref string __result)
+        static IEnumerable<CodeInstruction> Transpiler(
+            IEnumerable<CodeInstruction> instructions, ILGenerator generator)
         {
-            if (!RichTextTruncator.ContainsTags(str)) return true;
+            var list = instructions.ToList();
+            Label plainText = generator.DefineLabel();
+            list[0].labels.Add(plainText);
 
-            __result = RichTextTruncator.Truncate(str, width,
+            // Keep other mods' prefix/postfix state intact by branching inside the body.
+            return new[]
+            {
+                new CodeInstruction(OpCodes.Ldarg_0),
+                new CodeInstruction(OpCodes.Call, AccessTools.Method(
+                    typeof(RichTextTruncator), nameof(RichTextTruncator.ContainsTags))),
+                new CodeInstruction(OpCodes.Brfalse, plainText),
+                new CodeInstruction(OpCodes.Ldarg_0),
+                new CodeInstruction(OpCodes.Ldarg_1),
+                new CodeInstruction(OpCodes.Ldarg_2),
+                new CodeInstruction(OpCodes.Call, AccessTools.Method(
+                    typeof(Patch_GenText_Truncate_RichText), nameof(Truncate))),
+                new CodeInstruction(OpCodes.Ret)
+            }.Concat(list);
+        }
+
+        static string Truncate(string str, float width, Dictionary<string, string> cache)
+        {
+            return RichTextTruncator.Truncate(str, width,
                 value => Text.CalcSize(value).x, cache);
-            return false;
         }
     }
 
